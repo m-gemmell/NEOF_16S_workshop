@@ -1,0 +1,15 @@
+{
+  "hash": "d79df9fed038a7e096c96fd195a21a31",
+  "result": {
+    "engine": "knitr",
+    "markdown": "---\nengine: knitr\n---\n\n# Supplemental introduction {#supp_intro}\n![](images/qiime2_supplement.png){style=\"width:200px\" fig-align=\"center\"}\n\nThis is a supplemental part of this course. \nIt contains some workflows and tools that are not part of the core QIIME2 workflow. However, they may prove useful depending on your needs.\n\nThe sections in this supplement will cover:\n\n- [Exporting QIIME2 artifacts to text files](#export)\n- [Handy QIIME2 commands](#handy)\n\nEnsure you have the QIIME2 environment activated for all of these materials. For convenience the command is:\n\n\n::: {.cell}\n\n```{.bash .cell-code}\n. useqiime2-amplicon-2025.10\n```\n:::\n\n\n## Table of contents {-}\n\n<center>\n<div class=\"grid-container-two-equal\">\n<div class=\"g-col\">\n[__Exporting QIIME2 artifacts__](#export)\n\n[![](images/artefact_to_tsv.png){height=\"150\"}](#differential)\n</div>\n<div class=\"g-col\">\n[__Handy QIIME2 commands__](#handy)\n\n[![](images/tools.png){height=\"150\"}](#final)\n</div>\n</div>\n</center>",
+    "supporting": [],
+    "filters": [
+      "rmarkdown/pagebreak.lua"
+    ],
+    "includes": {},
+    "engineDependencies": {},
+    "preserve": {},
+    "postProcess": true
+  }
+}

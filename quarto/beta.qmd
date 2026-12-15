@@ -1,0 +1,135 @@
+# Beta diversity statistical analysis {#beta_stats}
+![](images/beta_div_2.png){style="width:300px; border-radius: 5px ; background: white; border: 5px solid white" fig-align="center"}
+
+We'll now carry out statistical analysis of the <u id='beta_tip'>beta</u> diversity ordination plots. 
+We'll use __'PERMANOVA'__ analysis to determine if the separation of samples by metadata groups has statistical significance or if it may have just originated by chance.
+
+## Beta diversity: PCoA
+![](images/Scatterplot_2.png){style="width:200px; background:white; border-radius:5px" fig-align="center"}
+
+Before running some statistical analysis let's look at one of the PCoA plots created in the the [`qiime diversity core-metrics-phylogenetic`](#diversity) command.
+
+1. Open the file `weighted_uinifrac_emperor.qzv` in QIIME2 view.
+2. Set the __"Select a Color Category"__ drop down to __"Location"__.
+3. Clicking and dragging on the plot, manipulate your view of the 3-D plot until you separate the __"Corridor"__ and __"Toilet"__ samples.
+
+We are able to visually separate these two groups in the plot, especially on Axis 2. However, will some statistics back this up?
+
+## Beta diversity: run 
+![](images/play_green.png){style="width:150px; border-radius: 5px ; background: white; border: 5px solid white" fig-align="center"}
+
+For our first __'PERMANOVA'__ analysis we will use the `weighted_unifrac_distance_matrix.qza` file. It contains all the sample pairwise __weighted unifrac__ dissimilarity distances.
+
+The __'Location'__ metadata column with the __weighted UniFrac__ metric will be used as there appears to be a separation between the Corridor and Toilet samples.
+
+```{bash, eval=FALSE}
+qiime diversity beta-group-significance \
+--i-distance-matrix weighted_unifrac_distance_matrix.qza \
+--m-metadata-file ../metadata.file.txt \
+--m-metadata-column Location \
+--p-method permanova \
+--p-pairwise \
+--p-permutations 999 \
+--o-visualization weighted-unifrac-significance.location.qzv
+```
+
+#### Parameters {-}
+![](images/parameter_green.png){style="width:100px; border-radius: 5px ; background: white; border: 5px solid white" fig-align="center"}
+
+- __`--i-distance-matrix`__: Input <u id='artifact_tip'>artifact</u> files containing the <u id='beta_tip'>beta</u> diversity values.
+- __`--m-metadata-file`__: [Metadata file](#metadata.file.txt) for our samples.
+- __`--m-metadata-column`__: Metadata column within the metadata file to use for the statistical comparison.
+- __`--p-method`__: The group significance test to be applied.
+  - `permanova` is the default. `anosim` and `permdisp` are the other 2 options.
+- __`--p-pairwise`__: This means all pairwise tests between all pairs of groups in addition to the test across all groups will be carried out.
+  - The other parameter choice is `--p-no-pairwise` meaning only the test across all groups will be carried out. This can be used if there are a lot of groups in the metadata column that may make cause the command to take too long to run.
+- __`--p-permutations`__: The number of permutations to run when computing p-values.
+  - The default is `999`.
+- __`--o-visualization`__: The output <u id='artifact_tip'>artifact</u> containing the visualisation.
+
+[QIIME2 docs on `qiime diversity beta-group-significance`](https://amplicon-docs.qiime2.org/en/latest/references/plugins/diversity.html#q2-action-diversity-beta-group-significance)
+
+## Beta diversity: visualise
+![](images/eye_green.png){style="width:150px; border-radius: 5px ; background: white; border: 5px solid white" fig-align="center"}
+
+Load the resulting visualisation (`weighted-unifrac-significance.location.qzv`) file in QIIME2 view. You will see the following sections:
+
+- __Overview__: An overview of the statistical analysis for the metadata column.
+- __Group significance plot__: These boxplots represent all the pairwise distances between the samples in the specified groups.
+   - Example: Distances to Corridor plot
+      - Corridor boxplot: This boxplot represents all the pairwise distances within the Corridor samples. If you had 3 corridor samples (C1-3) the boxplot would consist of the distances between C1-C2, C1-C3, and C2-C3.
+      - Toilet boxplot: This boxplot represents the pairwise distances between all the corridor samples and toilet samples. If you had 3 corridor samples (C1-3) and 2 toilet samples (T1-2) the boxplot would consist of the distances between C1-T1, C1-T2, C2-T1, C2-T2, C3-T1, and C3-T2.
+   - With these plots you can see if the distances within a group are smaller than the distances between that group and other groups.
+- __Pairwise results__: This section shows the statistical results comparing the different groups in pairwise fashion. The best values to look at are:
+   - Sample size: Good to determine if there are enough samples for statistical strength.
+   - q-value: Always go for q-values over p-values.
+   
+[Example with more groups in the metadata column](https://view.qiime2.org/visualization/?type=html&src=https%3A%2F%2Fdocs.qiime2.org%2F2023.5%2Fdata%2Ftutorials%2Fmoving-pictures%2Fcore-metrics-results%2Funweighted-unifrac-body-site-significance.qzv)
+
+### Beta diversity: MCQs
+![](images/question_bubble_green.png){style="width:150px; border-radius: 5px ; background: white; border: 5px solid white" fig-align="center"}
+
+Attempt the below questions.
+
+__Note__: You will need to run the `qiime diversity beta-group-significance` with different options and view the new files to answer some of the questions.
+
+```{r, echo = FALSE}
+opts_p <- c(answer="__Yes__", "__No__")
+```
+1. Is there a significant difference (q-value <0.05) between __Corridor and Toilet (Location)__ for the __weighted unifrac__ distances when using __PERMANOVA__? `r longmcq(opts_p)`
+
+```{r, echo = FALSE}
+opts_p <- c("__Corridor__", answer="__Toilet__")
+```
+2. Which sample group, Corridor or Toilet, has larger __weighted unifrac__ distances within the group? I.e. which boxplot has the IQR with the largest values: "Distances to Corridor" - "Corridor" box plot, or "Distances to Toilet", "Toilet" box plot? `r longmcq(opts_p)`
+
+```{r, echo = FALSE}
+opts_p <- c(answer="__Corridor__", "__Toilet__")
+```
+3. In the __weighted unifrac__ distances "Distances to Corridor" box plots, which box plot has lower values? `r longmcq(opts_p)`
+
+```{r, echo = FALSE}
+opts_p <- c(answer="__Yes__", "__No__")
+```
+4. Is there a significant difference (q-value <0.05) between __Corridor and Toilet (Location)__ for the __Bray Curtis__ distances when using __PERMANOVA__? `r longmcq(opts_p)`
+
+```{r, echo = FALSE}
+opts_p <- c("__Yes__", answer="__No__")
+```
+5. Is there a significant difference (q-value <0.05) between __Entrance and MainBuilding (Place)__ for the __Unweighted Unifrac__ distances when using __ANOSIM__? `r longmcq(opts_p)`
+
+### Beta diversity: summary
+![](images/sum_green.png){style="width:150px; border-radius: 5px ; background: white; border: 5px solid white" fig-align="center"}
+
+Viewing the <u id='beta_tip'>beta</u> diversity ordination plots and the statistical output we can see there is a difference between the Corridor and Toilet samples. However, there does not appear to be a difference between the Entrance and MainBuilding samples from our quick look.
+
+Additionally, the distances within the Corridor samples are smaller than the distances within the Toilet samples. This indicates that the Corridor samples have less variation than the Toilet samples.
+
+If you want to carry out multi-way ADONIS tests you can use the [`qiime diversity adonis` plugin](https://amplicon-docs.qiime2.org/en/latest/references/plugins/diversity.html#q2-action-diversity-adonis).
+
+We know there is a difference between Corridor and Toilet samples, but are there particular organisms associated with this difference? We are going to try to determine that in the next chapter.
+
+```{r, echo=FALSE}
+#Tippy tooltips
+tippy::tippy_this(elementId = "s_tip", 
+                  tooltip = "16S ribosomal RNA",
+                  arrow = TRUE, placement = "bottom")
+tippy::tippy_this(elementId = "otu_tip", 
+                  tooltip = "Operational Taxonomy Unit",
+                  arrow = TRUE, placement = "bottom")
+tippy::tippy_this(elementId = "asv_tip", 
+                  tooltip = "Amplicon Sequence Variant",
+                  arrow = TRUE, placement = "bottom")
+tippy::tippy_this(elementId = "alpha_tip", 
+                  tooltip = "Alpha diversity values are based on single samples",
+                  arrow = TRUE, placement = "bottom")
+tippy::tippy_this(elementId = "beta_tip", 
+                  tooltip = "Beta diversity values based on pairwise comparisons",
+                  arrow = TRUE, placement = "bottom")
+tippy::tippy_this(elementId = "artifact_tip", 
+                  tooltip = "Artifact files are specific to QIIME2 and can contain data (.qza) or visualisations (.qzv)",
+                  arrow = TRUE, placement = "bottom")
+tippy::tippy_this(elementId = "amplicon_tip", 
+                  tooltip = "Sequences created by amplifying (e.g. PCR) and sequencing (e.g. Illumina) a targeted region of DNA (e.g. 16S rRNA region)",
+                  arrow = TRUE, placement = "bottom")
+```

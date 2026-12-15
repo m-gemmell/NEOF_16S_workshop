@@ -1,0 +1,80 @@
+project:
+  type: book
+editor:
+  render-on-save: true
+book:
+  bread-crumbs: false
+  title: NEOF Bacterial 16S metabarcoding
+  favicon: /images//NEOF_favicon.png
+  author: Matthew R. Gemmell & Luca Lenzi
+  date: 15/12/2026
+  navbar:
+    title: NEOF Bacterial 16S metabarcoding
+    right:
+    - icon: house-fill
+      href: https://neof.org.uk/training/
+      aria-label: Neof website
+    - icon: bluesky
+      href: https://bsky.app/profile/nerc-eof.bsky.social
+      aria-label: bluesky
+  page-footer:
+    left: |
+      [![](https://i.creativecommons.org/l/by-nc-sa/4.0/88x31.png){fig-alt="CC BY-SA 4.0" height=30px}](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+    center: |
+      [![](/images//NEOF_rounded_corners.png){fig-alt="NEOF" height=60px}](https://neof.org.uk/)
+  chapters:
+  - index.qmd
+  - background.qmd
+  - qiime2.qmd
+  - cluster.qmd
+  - data.qmd
+  - workflow.qmd
+  - part: "Preprocessing of data"
+    chapters:
+    - seq_import.qmd
+    - trim_pcr.qmd
+  - part: "ASVs, Taxonomy, and phylogeny"
+    chapters:
+    - dada2.qmd
+    - taxa.qmd
+    - phylo_tree.qmd
+  - part: "Analysis"
+    chapters:
+    - rarefaction.qmd
+    - diversity.qmd
+    - alpha.qmd
+    - beta.qmd
+    - diff_abund.qmd
+  - final.qmd
+  - part: "Supplemental"
+    chapters: 
+    - supp_intro.qmd
+    - export_artifacts.qmd
+    - handy.qmd
+  appendices:
+    - neof.qmd
+    - resources.qmd
+    - mamba.qmd
+    - diversity_values.qmd
+    - qiime2_resources.qmd
+    - r_packages.qmd
+bibliography: references.bib
+format:
+  html:
+    toc: true
+    grid:
+      sidebar-width: 200px
+      body-width: 1200px
+      margin-width: 150px
+      gutter-width: 10px
+    highlight-style: a11y
+    code-overflow: scroll
+    theme:
+      dark:
+      - darkly
+      - styles_dark.scss
+      light: styles_light.scss
+    mainfont: Lexend
+    monofont: Fira Mono
+    css: include/webex.css
+    include-after-body: include/webex.js

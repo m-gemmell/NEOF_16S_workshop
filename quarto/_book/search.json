@@ -1,0 +1,1325 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "NEOF Bacterial 16S metabarcoding",
+    "section": "",
+    "text": "1 Introduction\nSequencing of the 16S rRNA gene is a well established method of determining the bacterial taxonomic composition of microbiomes. This has been used for human and animal body sites, soil, sewage, clouds, deserts, permafrost and many other environments. This course will give you the ability to describe the advantages and disadvantages of 16S rRNA sequencing, and analyse 16S rRNA datasets with the QIIME2 bioinformatics platform.\nSessions will start with a brief presentation followed by self-paced computer practicals guided by this online interactive book. This book will contain theory and practice code. Multiple choice questions will guide the interpretation of results.\nAt the end of the course learners will be able to:\nThere are supplementary materials including exporting of QIIME2 artifacts, various handy QIIME2 commands, and introduction to some useful R packages. These can be run through after the course.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Introduction</span>"
+    ]
+  },
+  {
+    "objectID": "intro.html",
+    "href": "intro.html",
+    "title": "1  Introduction",
+    "section": "",
+    "text": "This is a book created from markdown and executable code.\nSee Knuth (1984) for additional discussion of literate programming.\n\n\n\n\nKnuth, Donald E. 1984. “Literate Programming.” Comput. J. (USA) 27 (2): 97–111. https://doi.org/10.1093/comjnl/27.2.97.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Introduction</span>"
+    ]
+  },
+  {
+    "objectID": "summary.html",
+    "href": "summary.html",
+    "title": "2  Summary",
+    "section": "",
+    "text": "In summary, this book has no content whatsoever.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Summary</span>"
+    ]
+  },
+  {
+    "objectID": "references.html",
+    "href": "references.html",
+    "title": "References",
+    "section": "",
+    "text": "Knuth, Donald E. 1984. “Literate Programming.” Comput.\nJ. (USA) 27 (2): 97–111. https://doi.org/10.1093/comjnl/27.2.97.",
+    "crumbs": [
+      "References"
+    ]
+  },
+  {
+    "objectID": "index.html#table-of-contents",
+    "href": "index.html#table-of-contents",
+    "title": "NEOF Bacterial 16S metabarcoding",
+    "section": "Table of contents",
+    "text": "Table of contents\n\n\n\nBackground on the biology\n\n\n\n\n\nCluster and webVNC information\n\nQIIME2 analysis workflow\n\nPCR primer trimming\n\nTaxonomic classification\n\nRarefaction curve\n\nDifferential abundance analysis\n\nSupplemental\n\n\n\nIntroduction to QIIME2\n\n\n\n\n\nData\n\nSequence import\n\nDADA2 denoising\n\nPhylogenetic tree construction\n\nAlpha and beta diversity analysis\n\nFinal considerations\n\nAppendix\n\n\n\n\nThis work is licensed under a Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Introduction</span>"
+    ]
+  },
+  {
+    "objectID": "background.html",
+    "href": "background.html",
+    "title": "2  Background",
+    "section": "",
+    "text": "2.1 16S rRNA\nOne of the most common aims of metagenomic analyses is to quantify the composition and diversity of a community (usually a community of prokaryotes). This can be done in several ways. A common approach is high-throughput amplicon sequencing, usually of a region of the bacterial 16S SSU rRNA gene.\nIn the amplicon sequencing approach, amplicons act as ‘tags’ identifying the different bacterial species present in the sample. These can be both identified and quantified to describe the composition of the bacterial community (also called metagenetics or metaprofiling).\nIn this workshop, we will analyse amplicon sequencing data, obtained by amplification of the variable region 4 of the 16S gene, using primer 515FB-806RB (Caporaso et al, 2011). The sequences were obtained from the Illumina MiSeq platform, 2x250bp reads, and the analysis process will be based on the software package QIIME2 (“Quantitative Insights Into Microbial Ecology”, https://qiime2.org). We will explore the bacterial populations sampled at various locations in the University of Liverpool’s Bioscience building: toilets and corridors from different floors.\nA different approach to metagenetics/amplicons sequencing is shotgun metagenomic sequencing, where the whole genomic content of a sample is sequenced. In this approach, whole genomes, rather than just representative amplicons, are sequenced (shotgun metagenomics). This DNA can be assembled, or the source of the reads can be identified and quantified in a broadly similar way to 16S analysis. This is not covered in the workshop but we (NEOF) do have a Shotgun Metagenomic workshop. Please check our training page to see if registration is open for our next Shotgun metagenomics course.\n16S ribosomal RNA is a structural RNA which is a component of the prokaryotic ribosome. Ribosomes are the site of protein synthesis, therefore all prokaryotes have at least a 16S rRNA gene that codes for the 16S ribosomal RNA.\nThe 16S rRNA gene is utilised in reconstructing phylogenies due to its slow rate of evolution, its size and its functional constancy. If the function of 16S rRNA changed then the cell could not synthesise proteins correctly and so will not survive.\nThe 16S rRNA gene is ~1,500bp long and consists of 9 variable regions separated by conserved regions. The variable regions evolve at a faster rate allowing differentiation between bacterial taxa. The conserved regions evolve at a slower rate which allows areas to carry out universal amplification on the gene, allowing for amplicon sequencing. The nine variable regions are generally called V1, V2, V3 etc.\nSecondary structure of 16S rRNA of Esherichia coli (Yarza et al, 2014)",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Background</span>"
+    ]
+  },
+  {
+    "objectID": "background.html#its-and-other-possible-marker-genes",
+    "href": "background.html#its-and-other-possible-marker-genes",
+    "title": "2  Background",
+    "section": "2.2 ITS and other possible marker genes",
+    "text": "2.2 ITS and other possible marker genes\n\n\n\n\n\nIt is very common to perform analysis with marker genes other than 16S, e.g. to study communities of fungi, insects or other eukaryote species. From the perspective of the bioinformatics analysis, the same overall pipeline can be used for most of the marker genes.\nITS (Internal Transcribed Spacer) is a commonly used marker alternative to 16S. QIIME2 can be used to analyse ITS with a few steps and commands required which are unnecessary for 16S rRNA data. In this tutorial, locations will be highlighted where you should consider a pipeline variation if you are using ITS. In general, we recommend searching the literature so you can be aware of the state-of-the-art methods for the analysis of your marker of interest.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Background</span>"
+    ]
+  },
+  {
+    "objectID": "background.html#amplicon-sequencing",
+    "href": "background.html#amplicon-sequencing",
+    "title": "2  Background",
+    "section": "2.3 Amplicon sequencing",
+    "text": "2.3 Amplicon sequencing\nThe use of high-throughput amplicon-sequencing has proven to be powerful and accurate for microbial community analysis. It is currently the preferred choice used to investigate biological communities (bacterial or eukaryotic) in many samples and conditions.\nSome of the reasons for this method’s popularity are:\n\nIt is relatively easy to perform.\nIt can be performed with many samples.\nIt is relatively fast and cheap.\n\nOn the negative side, there are many steps which may potentially introduce biases in the final result:\n\nExperimental design, sampling, storage and DNA extraction methods are known to potentially reduce the initial bacterial population processed and sequenced.\nAny reagent used may add exogenous bacterial population to the samples (potentially contaminating or changing the initial bacterial amount).\nSeveral papers discuss how the PCR protocol used for the amplification of the DNA material may affect the final results (such as the creation of chimeric sequences or by preferentially amplifying certain bacterial species).\nThe choice of sequencing platform may result in the identification of different species in the same samples by having its own characteristic error-profile.\nFrom the bioinformatics perspective, the length of the sequences, and the pipeline used for the analysis are also able to add variability to the final results.\nThe identification of the species in the samples can be affected by the quality and completeness of the database used for the analysis. Additionally, it may become less precise at lower taxonomy levels such as ‘genus’ and ‘species’ (Hugerth and Andersson, 2017).\n\nAll these aspects need to be taken into account in the discussion of the results.\n\n\n\n\n\nAbove shows a representation of amplicon sequencing.\n\nDifferent species are shown as different colours, with the indication of which species are in the site under investigation. Some species may be excluded from the sequencing because they are:\n\nMissed by the sampling methods (purple dots)\nLost during the sample preparation (outside green square)\nLost by the extraction technique (outside green square)\nNot amplified in the PCR step (outside red square)\n\nRepresentation of the number of sequences obtained for a sample, showing that increasing the number of sequences increases the probability to retrieve low-abundant species in the samples. The main purpose for this analysis is to infer the number and type of species in the initial sampling site by the abundance of the sequences obtained by the sequencing experiment. In order to do this effectively, the use of mock communities and negative controls is strongly suggested to evaluate the effect of any possibly introduced bias. Additionally, normalisation of the data is absolutely necessary to compare the diversity between sample groups.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Background</span>"
+    ]
+  },
+  {
+    "objectID": "qiime2.html",
+    "href": "qiime2.html",
+    "title": "3  Introduction to QIIME2",
+    "section": "",
+    "text": "3.1 Artifacts\nSince January 2018, the QIIME project released the QIIME2 (qiime2.org, Bolyen et al., 2018) pipeline to analyse amplicon sequencing data. In the following practical we will use the QIIME2 version released on October 2025 (given the active development on the tool this may not be the most recent release at the time of this workshop).\nIf you want to install QIIME2 on your own machine, please refer to: https://library.qiime2.org/quickstart/amplicon\nThe QIIME2 pipeline produces and uses artifact files. These contain data and metadata and may be of two types: result or visualisation.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Introduction to QIIME2</span>"
+    ]
+  },
+  {
+    "objectID": "qiime2.html#artifacts",
+    "href": "qiime2.html#artifacts",
+    "title": "3  Introduction to QIIME2",
+    "section": "",
+    "text": "Result files (.qza): This file type contains the results of a method, which accepts other artifacts and specific settings as input, in order to apply a procedure creating a new artifact (e.g. loading sequences, error correction, alpha- or beta-diversity).\nVisualisation files (.qzv): This file type contains the results of a specific procedure to obtain an object that can only be used to visualize the results. These files can be loaded into the following web-site https://view.qiime2.org, where the interactive visualisations can be viewed. Please note that only chrome and Firefox are supported by this QIIME2 view website.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Introduction to QIIME2</span>"
+    ]
+  },
+  {
+    "objectID": "qiime2.html#workflow",
+    "href": "qiime2.html#workflow",
+    "title": "3  Introduction to QIIME2",
+    "section": "3.2 Workflow",
+    "text": "3.2 Workflow\n\n\n\n\n\nThe steps for the analysis are listed below.\n\n\n\n\n\nRepresentation of the steps proposed for the analysis (Source)\n\nPrepare the sequence dataset\n\nRemove PCR primers\n\nAmplicon Sequence Variants identification\nAssign a taxonomic classification to each ASV\n\nTrain naive-classifier for assignment\nTaxonomy assignment of the identified ASVs\n\nMake a phylogeny tree for the ASVs\n\nAlignment of the ASV representative sequences\nMasking low quality alignment\nCreating the un-rooted phylogenetic tree\nCreating the rooted phylogenetic tree\n\nSummarise the taxonomy data for each sample and plot results\nEstimate and plot alpha diversity\nEstimate and plot beta diversity\nDifferential abundance analysis",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Introduction to QIIME2</span>"
+    ]
+  },
+  {
+    "objectID": "qiime2.html#prepare-the-sequence-dataset",
+    "href": "qiime2.html#prepare-the-sequence-dataset",
+    "title": "3  Introduction to QIIME2",
+    "section": "3.3 Prepare the sequence dataset",
+    "text": "3.3 Prepare the sequence dataset\n\n\n\n\n\nYou will be using a raw dataset as the tutorial data. It still includes low quality sequences, Illumina sequencing adapters as well as PCR primers. Before proceeding with the analysis, it is a good strategy to investigate the quality of the sequences.\nThe PCR primers used for the amplification may have degenerate positions (required for annealing to the large variety of species in the samples). This adds ‘random’ variability outside the target region. These unknown sequences may affect the subsequent taxonomy identification as well as the error-correction step. We will use Cutadapt to remove the PCR primers before any other step.\nIf the analysis is based on a marker gene different than 16S, other quality trimming may be required. In the case of the ITS marker gene, the common practice is to trim off the conserved regions (SSU, 5.8S or LSU) that may be contained in the final amplicon. The ‘ITSxpress’ software (Rivers et al., 2018) is designed for this specific task and it is available as a QIIME2 plug-in, though it requires specific installation steps because it is not installed with the basic (core) installation process. Plugins page for ITSxpress: (https://old-library.qiime2.org/plugins/q2-itsxpress/8/)\nFor all plugins see the following 2 pages:\n\nPlugins webpage of new QIIME2 site (not all plugins transferred to new site): https://library.qiime2.org/plugins.\nPlugins webpage of old QIIME2 site (These should still work for newer version of QIIME2): https://old-library.qiime2.org/plugins/.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Introduction to QIIME2</span>"
+    ]
+  },
+  {
+    "objectID": "qiime2.html#amplicon-sequence-variants-identification",
+    "href": "qiime2.html#amplicon-sequence-variants-identification",
+    "title": "3  Introduction to QIIME2",
+    "section": "3.4 Amplicon Sequence Variants identification",
+    "text": "3.4 Amplicon Sequence Variants identification\nThe key element of this type of metagenomic analysis is the identification of the different rRNA variants in the sample.\n\n3.4.1 OTUs\n\n\n\n\n\nThe most used procedure to identify OTUs is through the clustering of reads into groups that are sufficiently similar to one another. These grouped reads are likely to come from the same rRNA gene, genome or taxa group.\nThe identified OTUs are a feature of the sequence dataset, heavily dependent on the similarity level used for OTU identification. The most commonly used threshold was 3% dissimilarity (i.e 97% similarity) to group reads into species OTUs. Therefore, de novo OTUs identified in two different data sets cannot be compared.\nThere is no single perfect tool for this step; but a few of the most widely used were:\n\nUCLUST\nVSEARCH\nCD-Hit\nSWARM\n\nThe number of reads in each OTU should reflect the number of copies of the gene in the sample, thus providing a quantitative measure of diversity.\n\n\n3.4.2 ASVs\n\n\n\n\n\nThere are now many bioinformatic methods to resolve ASVs from Illumina data. These methods do not impose the arbitrary dissimilarity thresholds that define molecular OTUs. Due to this we recommend using ASVs over OTU clustering for metagenetic analysis (unless you have a good reason to use OTU clustering). The two methods available in QIIME2 are DADA2 and deblur.\nASV methods infer the biological sequences in the sample prior to the introduction of amplification and sequencing errors, and distinguish sequence variants differing by as little as one nucleotide. The methods use a de novo process in which biological sequences are discriminated from errors on the basis of, in part, the expectation that biological sequences are more likely to be repeatedly observed than error-containing sequences.\nUnlike de novo OTUs, ASVs are consistent labels because ASVs represent a biological reality that exists outside of the data being analysed: the DNA sequence of the assayed organism. Thus, ASVs inferred independently from different studies or different samples can be compared.\nThe following picture shows how DADA2 (an ASV method) and OTU processes compare to each other. This shows how the canonical creation of OTUs by clustering may lead to an overestimation of the size of the OTUs due to the presence of errors, from either PCR or sequencing.\n\n\n\n\n\nMuch of the work involved in the analysis of amplicon-based metagenomic data is that of separating true variants from errors introduced by sequencing. These errors include miscalling of nucleotides and the generation of chimeric sequences.\nFor sequencing purposes, an aliquot of PhiX phage DNA is added to each sample before sequencing, both DADA2 and deblur include a step aimed to exclude any PhiX associated reads. To remove PCR chimeric artefacts, a further filter step is applied by both.\nQIIME 2 Authors suggest using DADA2 for read pairs and ‘deblur’ for already paired (stitched/joined) sequences. Please note that it is good practice to remove/trim out sequences containing Ns before the error correction step. It is not suggested to denoise with DADA2 samples from different sequencing lanes, because each lane may introduce different sequencing biases. It is possible to collate the denoised abundance tables and representative sequences afterwards, recording the sequencing lane for each sample in a specific metadata column. The ‘deblur’ denoise tool may be used in this case because it should be less sensitive to these possible biases, however it is good practice to keep the lane of origin in the metadata (with the second benefit that ‘deblur’ is also faster than ‘DADA2’).",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Introduction to QIIME2</span>"
+    ]
+  },
+  {
+    "objectID": "qiime2.html#assign-a-taxonomic-classification-to-each-asv",
+    "href": "qiime2.html#assign-a-taxonomic-classification-to-each-asv",
+    "title": "3  Introduction to QIIME2",
+    "section": "3.5 Assign a taxonomic classification to each ASV",
+    "text": "3.5 Assign a taxonomic classification to each ASV\n\n\n\n\n\nThe sequence of each ASV is compared with the selected database, to identify the most likely taxonomy for each ASV. Unfortunately different parts of the taxonomic identification step may lead to different results for the same ASV.\nDifferent databases may result in different taxonomic classification for the same ASV. The choice of tool used for taxonomic assignment may also impact the results in a similar way. The current version of QIIME2 allows you to select from either the Scikit-learn classifier (a classifier which applies a machine learning approach and therefore needs training before use) or BLAST+ and VSEARCH (for a global alignment approach followed by a last common ancestor search) for this step.\nIn the practical we will use Scikit-learn (similar to the RDP tool widely used so far). It has been shown that (at least in the case of 16S analysis) taxonomic classification accuracy improves when the classifier is trained with sequences derived from the amplicon region only (Werner et al., 2012).",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Introduction to QIIME2</span>"
+    ]
+  },
+  {
+    "objectID": "qiime2.html#phylogenetic-tree-creation",
+    "href": "qiime2.html#phylogenetic-tree-creation",
+    "title": "3  Introduction to QIIME2",
+    "section": "3.6 Phylogenetic tree creation",
+    "text": "3.6 Phylogenetic tree creation\n\n\n\n\n\nTo include phylogenetic diversity metrics in the diversity analysis, such as UniFrac distance metrics, the construction of a phylogenetic tree for the identified ASVs is required. QIIME2 supports MAFFT for the alignment and MASK to mask the alignment sections that are not phylogenetically informative. Unrooted and rooted trees may be created.\nFor some marker genes it is not possible to build a phylogenetic tree (ITS is among these), and it is therefore important to know the properties of the marker in use. Consequently, it is not possible to use any diversity metrics that requires the phylogenetic distance as input.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Introduction to QIIME2</span>"
+    ]
+  },
+  {
+    "objectID": "qiime2.html#data-normalisation",
+    "href": "qiime2.html#data-normalisation",
+    "title": "3  Introduction to QIIME2",
+    "section": "3.7 Data normalisation",
+    "text": "3.7 Data normalisation\n\n\n\n\n\nAny further analyses to compare the identified ASVs among sample groups (either alpha- or beta-diversity or differential abundance) should account for the features of the abundance table that can cause erroneous results (Weiss et al., 2017). These features are:\n\nThe microbial community in each sample may be represented by different numbers of sequences (i.e. sequencing depth for each sample).\nThe abundance table is usually sparse. That is, most of the ASVs are present only in a few samples and therefore the abundance table contains many ‘0’ values (it is also possible that a particular species is present in a sample but below the detection limit of the methods).\nThe total number of sequences obtained reflect the relative abundance of species sequenced rather that the absolute abundance of the species present in the sample (this is commonly referred as ‘compositional nature’ of the data). The relative abundances for the taxa are therefore not independent as in the underlying assumption of many frequently used statistical methods (Gloor et al., 2017).\n\nA normalisation step for the data is required to mitigate these effects and to allow easier data interpretation. The most used normalisation methods are:\n\nNormalisation by rarefaction. This is performed by reducing all the samples to the same sequence count, by random sub-sampling of the sequences.\n\nThis method may lead to a potential reduction of the species in your dataset (alpha-diversity) and to the exclusion of any samples not reaching the selected total count per sample.\n\nDESeq method (borrowed from transcriptomic research)\nScaling the abundance table by a fixed value or proportion.\nApplying a log-ratio transformation proposed by Aitchinson (1982) in analogy of compositional dataset.\n\nThis is aimed to convert the abundance data into scales on which it is possible to apply conventional statistical procedures.\n\n\nMethods b-d convert the abundance table into a normalised-abundance table with different strengths and pitfalls, therefore they can affect results for beta-diversity and differential abundant analysis.\nThese normalisation methods were compared by Weiss and colleagues (2017), but their simulations show that different methods may result in different sensitivity and different false discovery rates.\nIn this tutorial, following the QIIME2 current tutorial and other literature, we will apply the ‘rarefaction’ method, in the context of the alpha- and beta-diversity analysis.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Introduction to QIIME2</span>"
+    ]
+  },
+  {
+    "objectID": "qiime2.html#alpha-diversity",
+    "href": "qiime2.html#alpha-diversity",
+    "title": "3  Introduction to QIIME2",
+    "section": "3.8 Alpha-diversity",
+    "text": "3.8 Alpha-diversity\n\n\n\n\n\nAlpha-diversity is used to measure the diversity within a sample. It is calculated as a value for each sample. Different metrics were developed to calculate diversity in different ways. It combines richness (a measure of the number of features in the sample) and evenness (a measure of the relative abundances of different features that make up the richness of that sample).\nAlpha diversity measures cannot be compared unless they have been normalised for the difference in sequencing depth between samples. The QIIME2 release we will use supports the following alpha-diversity measures, amongst others: Chao1, Shannon, Simpson, Simpson evenness, Faith’s Phylogenetic Diversity (the only one considering the phylogenetic relationships among the ASVs).\nThe alpha-diversity metric used for the analysis must be chosen carefully, considering its mathematical definition in relation to the behaviour of the tools used for the previous steps. An important point to consider is whether the chosen metric uses ASVs with only 1 sequence (‘singletons’) to perform some estimation on the dataset or not. The Chao1 metric, as one example for this, uses the number of singletons in the dataset to infer the total number of singletons in the population. However, the DADA2 denoising step excludes ‘singletons’ from the final output, making Chao1 measures not applicable to its resulting abundance tables. A second consideration regards if the phylogenetic tree is available enabling the use of the Faith’s Phylogenetic Diversity metric, for markers such as ITS this metric would not be possible.\nMore details of alpha diversity measures can be found in the appendix.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Introduction to QIIME2</span>"
+    ]
+  },
+  {
+    "objectID": "qiime2.html#beta-diversity",
+    "href": "qiime2.html#beta-diversity",
+    "title": "3  Introduction to QIIME2",
+    "section": "3.9 Beta-diversity",
+    "text": "3.9 Beta-diversity\n\n\n\n\n\nBeta-diversity is a term for the comparison of samples to each other. It is also referred to as beta-diversity ordination, because it uses one (or more) technique/s to arrange samples along axes on the basis of their composition to highlight the differences. The starting point of the analysis is a dissimilarity matrix, which is used to perform a Principal Component Analysis (PCA) to reduce the dimension for display purpose. The axes obtained from the PCA analysis are then compared with the categories in the metadata file to identify patterns.\nA few of the commonly used beta diversity metrics supported by QIIME2 are:\n\nJaccard: A non-phylogeny based method that takes into account the presence/absence of ASVs to measure the distance between two samples.\nBray-Curtis: A non-phylogeny based method that takes into account the number of ASVs and their abundance to determine the distance between two samples.\nUn-weighted UniFrac: Uses the presence and absence of ASVs and their phylogenies.\nWeighted UniFrac: Uses the abundance information of ASVs and their phylogenies.\n\nAs discussed for the alpha-diversity, before proceeding with the beta-diversity analysis the raw abundance table for the identified ASVs needs to be normalised. QIIME2 suggests using the rarefaction methods at the same rarefaction threshold used for the alpha diversity.\nThe choice of the beta-diversity distance metric to use will strongly affect the results. Therefore it is common practice to compare the results obtained with different metrics. Again, not all the metrics may be applicable to all the marker genes. E.g. the UniFrac distances could not be easily used in the case of ITS, because ITS sequences are quite difficult to align onto phylogenetic trees.\nMore details of beta diversity measures can be found in the appendix.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Introduction to QIIME2</span>"
+    ]
+  },
+  {
+    "objectID": "qiime2.html#differential-abundance-analysis",
+    "href": "qiime2.html#differential-abundance-analysis",
+    "title": "3  Introduction to QIIME2",
+    "section": "3.10 Differential Abundance Analysis",
+    "text": "3.10 Differential Abundance Analysis\n\n\n\n\n\nThe identification of taxa that are differentially abundant across experimental conditions may be an important result for many types of metagenetics analyses. This step is extremely dependent on the normalization methods used to compare the samples: using different normalisation methods may lead to different results (consequently this is another active area of research).\nQIIME2 supports two methods to investigate differentially abundant taxa across experimental conditions: ANCOM-BC (Lin & Peddada, 2020) and GNEISS (Morton et al, 2017). Both methods are based on the conversion of the abundance values using the clr-transformation method prior to any comparison. Because the conversion is based on a logarithmic transformation, all the values in the abundance table will be increased by ‘1’ to avoid ‘0’ counts (adding pseudo-counts). These methods may therefore artificially increase the alpha-diversity for the samples as well as decrease the beta-diversity distances in the dataset.\nIn this analysis we will use the ANCOM-BC2 method following the current QIIME2 tutorial. This method computes the log-ratio for every possible pair of the identified taxa (using the mean group values for the clr-transformed abundance) and reports how many times the hypothesis “H 0 = X is not differentially abundant” is rejected for each taxa ‘X’. That is the ‘W’ statistic, the higher this value is the more significant the ASV/taxa X is differentially abundant between the tested groups. This test assumes that a large number of ASVs did not change in abundances between groups. If, in the results, more than 25% of the ASVs changes in the examined contrasts, the underlying hypothesis for the ANCOM-BC2 test may be not fulfilled, and there is the chance that the results may be misleading.\nImportant to note is that ANCOM-BC2 has its own sample-wise normalisation. Therefore the unnormalised (i.e. pre rarefaction) abundance table shoudd be provided to ANCOM-BC2.\nExamples of questions to answer:\n\nAre there differences in taxa at various levels of taxonomy?\nWhat are the most abundant ASVs (or species)?\nWhat are the rare ASVs present (either real or still retained sequencing error)?\nWhere are the rare ASVs present (if not sequencing error)?\nASVs correlation: is there a correlation between ASVs and other attributes of samples, like pH or other environmental conditions?",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Introduction to QIIME2</span>"
+    ]
+  },
+  {
+    "objectID": "cluster.html",
+    "href": "cluster.html",
+    "title": "4  Cluster Introduction",
+    "section": "",
+    "text": "4.1 Logon instructions\nFor this workshop we will be using Virtual Network Computing (VNC). Connect to the VNC with a browser by using the webVNC link you were sent.\nYou will now be in a logged-in Linux VNC desktop with two terminals. You will see something as below (there may be only one terminal which is fine). If you do not see something similar please ask for assistance.\nIf the VNC is taking up too much/little space of your browser you can use the zoom of your browser to adjust the size. Ensure you can see one whole terminal.\nThese instructions will not work outside of this workshop. If you would like to install your own Linux OS on your desktop or laptop we would recommend Mint Linux\nThe following link is a guide to install Mint Linux:\nhttps://linuxmint-installation-guide.readthedocs.io/en/latest/\nIf you have a windows machine and would like to install linux on it you can install Windows Subsystem for Linux (WSL).\nThe following link is a guide to install linux via (WSL): https://learn.microsoft.com/en-us/windows/wsl/install",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Cluster Introduction</span>"
+    ]
+  },
+  {
+    "objectID": "cluster.html#logon-instructions",
+    "href": "cluster.html#logon-instructions",
+    "title": "4  Cluster Introduction",
+    "section": "",
+    "text": "How to zoom with your browser\n\nYou may need to zoom out with your browser so you can see the full webVNC window.\n\nChrome: Click on the three dots in vertical line (\n\n\n\n      \n\n\n) on the top left for a dropdown menu which includes zoom options. - Edge: Click on the three horizontal lines (\n\n\n      \n\n\n) on the top left for a dropdown menu which includes zoom options. - Firefox: Click on the three dots in horizontal line (\n\n\n  \n\n\n) on the top left for a dropdown menu which includes zoom options.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Cluster Introduction</span>"
+    ]
+  },
+  {
+    "objectID": "cluster.html#the-terminal-window",
+    "href": "cluster.html#the-terminal-window",
+    "title": "4  Cluster Introduction",
+    "section": "4.2 The Terminal Window",
+    "text": "4.2 The Terminal Window\nIn our case the terminal window looks like the picture below. We are using the terminal window as our shell to interpret our commands to the kernel. Depending on your system and preferences it may look different.\n\n\n\n\n\nAlready there is useful information for us on the terminal window.\n\nnsc206: This is the login name, also known as the username. In this case nsc206 is a demonstrator’s account. Your screen should show a different account name which will be your username for the Linux machine/cluster you are logged into.\nada02: This is the machine name the user is logged into.\n~: This represents the current directory of the user, or the directory a command was run in. In the Linux (OS) and others ‘~’ is a shortcut to the user’s home directory.\nEverything after the ‘$’ is where commands are typed into the terminal. This is also referred to as the command line.\n\nTo open a new terminal window, right click on the main screen, choose Terminal.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Cluster Introduction</span>"
+    ]
+  },
+  {
+    "objectID": "data.html",
+    "href": "data.html",
+    "title": "5  Data",
+    "section": "",
+    "text": "5.1 PairedEndFastqManifestPhred33.csv\nPrior to starting analysis you will need three files. To acquire these three files run the following commands.\nLook at the contents of your current directory and then continue reading for explanations on their contents.\nThis “manifest” file contains three columns that are separated by commas (.csv = comma separated values). This is vital for importing your sequencing data into QIIME2.\nEach column has a header and contains the following information:\nFor paired end read datasets there will be two lines for each sample. One for the forward read file and one for the reverse read file. These two lines must have the same sample-id.\nHave a look at the “manifest” file. You will see the header followed by all the forward reads then the reverse reads.\nTip: Type q to quit less\nless PairedEndFastqManifestPhred33.csv\nThis file will be used in chapter 7.",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Data</span>"
+    ]
+  },
+  {
+    "objectID": "data.html#manifestfile",
+    "href": "data.html#manifestfile",
+    "title": "5  Data",
+    "section": "",
+    "text": "sample-id\n\nUser specified sample-id.\nThis is how the sample will be named in all downstream QIIME2 files.\nThese must match the sample ids in the metadata file.\nRecommendations for sample ids/identifiers can be found lower down in this bookdown page.\n\nabsolute-filepath\n\nFull path of sequencing file.\n\ndirection\n\nDirection of the sequencing reads\nFor paired end reads this will be “forward” (R1) or “reverse” (R2).",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Data</span>"
+    ]
+  },
+  {
+    "objectID": "data.html#metadatafile",
+    "href": "data.html#metadatafile",
+    "title": "5  Data",
+    "section": "5.2 metadata.file.txt",
+    "text": "5.2 metadata.file.txt\n\n\n\n\n\nThis file contains metadata. It consists of columns separated by tabs.\nIt is vital that the “sample-id” column contains the same info as the “sample-id” column in “PairedEndFastqManifestPhred33.csv”.\nThis file can contain as many columns as you would like (minimum of 2). The first column must be the “sample-id” column.\nThe first 2 rows must be:\n\nHeaders\n\nName of metadata fields.\nThese are chosen by the user (except the sample-id column). Ensure these are informative and concise.\nWe suggest to only use letters and not to use spaces.\n\nColumn type\n\nThe value “#q2:types” must be used for the 1st column.\nFor all other columns the value must be:\n\n“categorical”: For categorical metadata. This will be the most common choice.\n“numeric”: For numerical metadata.\n\n\n\nHave a look at the top 10 lines of the metadata file:\n\nhead metadata.file.txt\n\nFor more information on QIIME2 metadata please see: https://use.qiime2.org/en/latest/references/metadata.html\nThe above link includes:\n\nMetadata Formatting Requirements\nInfo on empty rows\nRecommendations for identifiers\nInfo on column types and number formatting\nMore",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Data</span>"
+    ]
+  },
+  {
+    "objectID": "data.html#primers_seqs.fasta",
+    "href": "data.html#primers_seqs.fasta",
+    "title": "5  Data",
+    "section": "5.3 primers_seqs.fasta",
+    "text": "5.3 primers_seqs.fasta\nThis is a fasta file containing the forward and reverse 16S rRNA primer sequences. These are needed for the PCR trimming step (chapter 8) and the classifier training step (chapter 10).\nThis file has been provided so you can copy and paste the sequences from within the webVNC. It is never advisable to try to type sequences.\nFor your own projects you will need to ask the lab that carried out the sequencing preparation for the primer sequences.",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Data</span>"
+    ]
+  },
+  {
+    "objectID": "workflow.html",
+    "href": "workflow.html",
+    "title": "6  QIIME2 analysis workflow",
+    "section": "",
+    "text": "6.1 Workflow\nThe ‘QIIME2’ analysis workflow comprises of nine steps:",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>QIIME2 analysis workflow</span>"
+    ]
+  },
+  {
+    "objectID": "workflow.html#workflow",
+    "href": "workflow.html#workflow",
+    "title": "6  QIIME2 analysis workflow",
+    "section": "",
+    "text": "Import sequences into QIIME2 artifact\nTrim the PCR primer sequences\nDe-novo amplicon sequence variants identifications\nAssign taxonomic classification to each ASV\nCreate a phylogenetic tree of the identified ASVs\nSequencing depth evaluation: rarefaction plot\nDiversity analysis: alpha and beta\nDifferential abundance analysis of ASVs across different conditions",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>QIIME2 analysis workflow</span>"
+    ]
+  },
+  {
+    "objectID": "workflow.html#activate-environment",
+    "href": "workflow.html#activate-environment",
+    "title": "6  QIIME2 analysis workflow",
+    "section": "6.2 Activate environment",
+    "text": "6.2 Activate environment\n\n\n\n\n\nYou will need to activate the QIIME2 mamba environment before continuing. Carry this out with the following command.\nNote: Ensure you include the dot and space (.) at the start before useqiime2-amplicon-2025.10\n\n. useqiime2-amplicon-2025.10\n\nInformation on installing mamba and creating the environment are in the appendix",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>QIIME2 analysis workflow</span>"
+    ]
+  },
+  {
+    "objectID": "seq_import.html",
+    "href": "seq_import.html",
+    "title": "7  Sequence import",
+    "section": "",
+    "text": "7.1 Import: run\nBefore we can work with our data in QIIME2 we need to import the data into a QIIME2 artifact.\nImport our read pairs into a QIIME2 artifact.\nNote: It is quite easy to make typos in the following command. Ensure to read any errors carefully to try to figure out where a typo is, if any.\nNote 2: If you are not familiar with the back slashes (\\) in the below command please check our explanation of Bash escape. Please also ask for a demonstration if you would like or you can watch a video demonstration on YouTube.\nqiime tools import \\\n--type 'SampleData[PairedEndSequencesWithQuality]' \\\n--input-path PairedEndFastqManifestPhred33.csv \\\n--output-path paired-end-demux.qza \\\n--input-format PairedEndFastqManifestPhred33",
+    "crumbs": [
+      "Preprocessing of data",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Sequence import</span>"
+    ]
+  },
+  {
+    "objectID": "seq_import.html#import-run",
+    "href": "seq_import.html#import-run",
+    "title": "7  Sequence import",
+    "section": "",
+    "text": "QIIME2 warning\nWhen you run the QIIME2 commands in this book you will get the below warning for every/most commands. The commands are still functioning and we can ignore this warning.\n/pub14/tea/nsc206/miniforge3/envs/qiime2-amplicon-2025.10/lib/python3.10/site-packages/emperor/__init__.py:9: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools&lt;81.   import pkg_resources\nThe warning is due to a deprecated, but still functioning, tool in the conda/mamba installation. This conda environment was created by the QIIME2 developers who will hopefully fix the issue in a future version.\n\nParameters\n\n\n\n\n\n\n--type: The type of data being imported.\n\n'SampleData[PairedEndSequencesWithQuality]' specifies we are importing Paired end sequence data that contains quality information. I.e. normal Illumina paired end fastq data.\n\n--input-path: The input manifest file.\n--output-path: Output QIIME2 artifact file containing your sequence data.\n\nThe “demux” part of the file name indicates that the samples are already demultiplexed (i.e. sequences have been separated by samples).\nQIIME2 artifacts use “-” as word separators in file names. This is not mandatory but it is a good practice to keep consistent with the QIIME2 developers.\n\n--input-format: The format of the input files.\n\nPairedEndFastqManifestPhred33: Our input file is a Manifest file with information on paired fastq files. Our fastq files have quality encoding of Phred33, the most commonly used for Illumina data now. More information about fastq quality encoding can be found on wikipedia.\n\n\nQIIME2 docs on importing data",
+    "crumbs": [
+      "Preprocessing of data",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Sequence import</span>"
+    ]
+  },
+  {
+    "objectID": "seq_import.html#chap7_vis",
+    "href": "seq_import.html#chap7_vis",
+    "title": "7  Sequence import",
+    "section": "7.2 Import: visualise",
+    "text": "7.2 Import: visualise\n\n\n\n\n\nTo visualise the samples loaded, the following command will create a visualisation artifact.\n\nqiime demux summarize \\\n--i-data paired-end-demux.qza \\\n--o-visualization paired-end-demux.qzv\n\n\nParameters\n\n\n\n\n\n\n--i-data: Input data artifact (.qza) to be summarised and visualised.\n--o-visualization: Output visualisation artifact (qzv).\n\nQIIME2 docs on qiime demux summarize\n\n\nFirefox\n\n\n\n\n\nWe have created our visualistion file, now we need to visualise it. We carry this out with the website view.qiime2.org.\nFirst we need to open up Firefox. Right click on the main screen (greyish background) and choose firefox from the dropdown menu.\nThen:\n\nNavigate to the following web-site on firefox: ‘https://view.qiime2.org’.\nClick on the ‘Drag and drop or click here’ grey box.\nUse the file browser to find and select the file ‘paired-end-demux.qzv’.\n\nTip: click “Home” on the top left, from there you can navigate to “Metagenetics” and choose your file.\n\n\nOutput\n\n\n\n\n\nThe visualisation will have two tabs:\n\nOverview: This contains 3 main sections relating to the sequence count of samples.\n\nDemultiplexxed sequence counts summary: Summary table of number of sequences per sample divided by forward and reverse reads.\nRead frequency histograms: Forward and Reverse reads histograms showing how many samples have various numbers of sequences.\nPer-sample sequence counts: Table showing the number of forward and reverse reads in samples.\n\nInteractive Quality Plots: Contains similar information as fastQC analysis.\n\nInteractive quality plots: These show the quality of your forward and reverse reads using a random sampling of 10000 reads. You can click on a part of the plot to get info in the below “Parametric seven-number summary” table.\nDemultiplexed sequence length summary: Table showing summary of sequence lengths for the forward and reverse reads.",
+    "crumbs": [
+      "Preprocessing of data",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Sequence import</span>"
+    ]
+  },
+  {
+    "objectID": "seq_import.html#import-mcqs",
+    "href": "seq_import.html#import-mcqs",
+    "title": "7  Sequence import",
+    "section": "7.3 Import: MCQs",
+    "text": "7.3 Import: MCQs\n\n\n\n\n\n\nWhat is the minimum number of forward reads across the samples?\n\n 42,853 126,670 174,951\n\n\n\nWhat is the maximum number of forward reads across the samples?\n\n 42,853 126,670 174,951\n\n\n\nWhat is the mean number of forward reads across the samples?\n\n 42,853 126,670 174,951\n\n\n\nWhich sample has 134,737 forward reads?\n\n 1TM 3K2E 3K1M\n\n\n\nWhich sample has 86,083 forward reads?\n\n 1TM 3K2E 3K1M\n\n\n\nIs most of the read quality for the forward reads above Q30?\n\n TRUE FALSE\n\n\n\nIs most of the read quality for the reverse reads above Q30?\n\n TRUE FALSE",
+    "crumbs": [
+      "Preprocessing of data",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Sequence import</span>"
+    ]
+  },
+  {
+    "objectID": "seq_import.html#import-summary",
+    "href": "seq_import.html#import-summary",
+    "title": "7  Sequence import",
+    "section": "7.4 Import: summary",
+    "text": "7.4 Import: summary\n\n\n\n\n\nBrilliant! We have imported our read data and checked the number of reads per sample which looks good. The next step is to remove data from the sequence data we do not need any more.",
+    "crumbs": [
+      "Preprocessing of data",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Sequence import</span>"
+    ]
+  },
+  {
+    "objectID": "trim_pcr.html",
+    "href": "trim_pcr.html",
+    "title": "8  Trim the PCR primer sequences",
+    "section": "",
+    "text": "8.1 Cutadapt: run\nReads are paired-end (R1 and R2) and may overlap in the middle, depending on the size of the sequenced amplicon and the size of the paired reads. Our sequencing data is of the 16S rRNA V4 region (length: ~250bp). Therefore, our 250bp x 2 paired end reads should overlap. If R1 and R2 overlap, we can use this to reconstruct the V4 region by aligning and merging the forward and reverse reads of each pair.\nHowever, before we carry this out we will need to remove any sequence data that is not biologically relevant. This includes the primer sequences that were used in the Illumina sequencing.\nWe will use the “cutadapt” (Martin, 2011) tool to remove the PCR primer sequences from R1 and R2.\nNote: You can copy and paste (using right click) the forward and reverse primer from the fasta file “primers_seqs.fasta”.\n#Print primer sequences to screen for copying and pasting\ncat primers_seqs.fasta\n\n#Run cutadapt command\nqiime cutadapt trim-paired \\\n--i-demultiplexed-sequences paired-end-demux.qza \\\n--p-front-f NNNNNGTGCCAGCMGCCGCGGTAA \\\n--p-front-r GGACTACHVGGGTWTCTAAT \\\n--o-trimmed-sequences paired-end-demux.trim.qza",
+    "crumbs": [
+      "Preprocessing of data",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Trim the PCR primer sequences</span>"
+    ]
+  },
+  {
+    "objectID": "trim_pcr.html#cutadapt-run",
+    "href": "trim_pcr.html#cutadapt-run",
+    "title": "8  Trim the PCR primer sequences",
+    "section": "",
+    "text": "Parameters\n\n\n\n\n\n\n--i-demultiplexed-sequences: The input demultiplexed sequence artifact.\n--p-front-f: Sequence for the forward primer (f). The sequence is ligated to the 5 prime end (front), this is normal.\n--p-front-r: Sequence for the reverse primer (r). The sequence is ligated to the 5 prime end (front), this is normal.\n--o-trimmed-sequences: The output artifact containing the trimmed sequence data.\n\nQIIME2 docs on qiime cutadapt trim-paired",
+    "crumbs": [
+      "Preprocessing of data",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Trim the PCR primer sequences</span>"
+    ]
+  },
+  {
+    "objectID": "trim_pcr.html#cutadapt-visualise",
+    "href": "trim_pcr.html#cutadapt-visualise",
+    "title": "8  Trim the PCR primer sequences",
+    "section": "8.2 Cutadapt: visualise",
+    "text": "8.2 Cutadapt: visualise\n\n\n\n\n\nTo visualise information on the trimmed samples, the following command will create a visualisation artifact associated with the main sample artifact. This is the same visualisation command as in chapter 7 with a different input and output.\n\nqiime demux summarize \\\n--i-data paired-end-demux.trim.qza \\\n--o-visualization paired-end-demux.trim.qzv\n\nQIIME2 docs on qiime demux summarize\nNow load the obtained paired-end-demux.trim.qzv into the ‘view.qiime2.org’ website.\nThis visualisation contains the same sections as paired-end-demux.qzv but contains information on the PCR trimmed data.\nIf you are working with the ITS region, to trim off the conserved regions from the sequences you can use the ‘q2-itsxpress’ plug in. To install and use this plug-in, please see its specific manual: https://github.com/USDA-ARS-GBRU/itsxpress/tree/main\nDepending on your experimental design, you may have to perform the trimming of the PCR primer, sequencing adapters and/or using the conserved region using the ‘itsxpress’ trimming only.",
+    "crumbs": [
+      "Preprocessing of data",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Trim the PCR primer sequences</span>"
+    ]
+  },
+  {
+    "objectID": "trim_pcr.html#cutadapt-mcqs",
+    "href": "trim_pcr.html#cutadapt-mcqs",
+    "title": "8  Trim the PCR primer sequences",
+    "section": "8.3 Cutadapt: MCQs",
+    "text": "8.3 Cutadapt: MCQs\n\n\n\n\n\n\nWhich sample has the lowest number of forward reads?\n\n 1TE 2K2E 3K1E\n\n\n\nWhich sample has the highest number of forward reads?\n\n 1TE 2K2E 3K1E\n\n\n\nApproximately, at which base position do you see a drastic drop of quality in the forward reads (thick bars drop below Q20)?\n\n &lt;200 200-220 &gt;220\n\n\n\nApproximately, at which base position do you see a drastic drop of quality in the reverse reads (thick bars drop below Q20)?\n\n &lt;200 200-220 &gt;220\n\n\n\nWhat is the median length of the forward reads?\n\n 226 230 250",
+    "crumbs": [
+      "Preprocessing of data",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Trim the PCR primer sequences</span>"
+    ]
+  },
+  {
+    "objectID": "trim_pcr.html#cutadapt-summary",
+    "href": "trim_pcr.html#cutadapt-summary",
+    "title": "8  Trim the PCR primer sequences",
+    "section": "8.4 Cutadapt: summary",
+    "text": "8.4 Cutadapt: summary\n\n\n\n\n\nSuperb! We have trimmed the adapters from our sequences. This has made the majority of reads shorter going from a length of 250 to &gt;=226. This is expected. We have also kept a good amount of reads and the quality looks good so we can move to denoising.",
+    "crumbs": [
+      "Preprocessing of data",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Trim the PCR primer sequences</span>"
+    ]
+  },
+  {
+    "objectID": "dada2.html",
+    "href": "dada2.html",
+    "title": "9  De-novo amplicon sequence variants identification",
+    "section": "",
+    "text": "9.1 DADA2: run\nWe will use DADA2 to denoise and identify the ASVs among all the samples.\nTo perform the variant sequence identification step with DADA2, the command is (don’t run this command, see below command):\nqiime dada2 denoise-paired \\\n--i-demultiplexed-seqs paired-end-demux.trim.qza \\\n--p-trunc-len-f 220 \\\n--p-trunc-len-r 220 \\\n--o-representative-sequences rep-seqs-dada2.qza \\\n--o-table table-dada2.qza \\\n--o-denoising-stats dada2-stats.qza \\\n--o-base-transition-stats dada2-base-transition-stats.qza \\\n--verbose",
+    "crumbs": [
+      "ASVs, Taxonomy, and phylogeny",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>De-novo amplicon sequence variants identification</span>"
+    ]
+  },
+  {
+    "objectID": "dada2.html#dada2-run",
+    "href": "dada2.html#dada2-run",
+    "title": "9  De-novo amplicon sequence variants identification",
+    "section": "",
+    "text": "Parameters\n\n\n\n\n\n\n--i-demultiplexed-seqs: Input artifact file containing the trimmed demultiplexed sequences.\n--p-trunc-len-f: This will truncate (trim) the forward sequences to retain only the first 220 bases.\n--p-trunc-len-r: This will truncate (trim) the reverse sequences to retain only the first 220 bases.\n--o-representative-sequences: Output artifact containing the identified sequence variants.\n--o-table: Output artifact containing the abundance table for the identified variants.\n--o-denoising-stats: Output artifact containing the sequence numbers pre- and post- trimming and denoising.\n--base-transition-stats: Output artifact containing a table listing the transition rates of each ordered pair of nucleotides at each quality score.\n--verbose: Causes command to display verbose output to screen.\n\nQIIME2 docs on qiime dada2 denoise-paired\n\n\n9.1.1 Truncation length\n\n\n\n\n\nWe chose 220 for --p-trunc-len-f & --p-trunc-len-r as the read quality was very good up to the 220 bp position for both the forward and reverse reads. Additionally, our amplicon length is ~291bp. The combined length of our forward and reverse reads is 440bp, therefore we would have an overlap greater than 100bp which is very good (440 - 291 = 149bp).\nAs a reminder we are using the primer 515FB-806RB for the V4 16S rRNA gene. The name 515FB-806RB represents the location within an E.coli 16S gene that the primers will hit (515 for the forward, 806 for the reverse). Therefore the amplicon length for E.coli will be 806 - 515 = 291bp. As with all genes this size will vary in length across all the bacterial taxa but only by a few base pairs.\n\n\n9.1.2 Copy DADA2 output\n\n\n\n\n\nThe command will take a long time, so stop the command (ctrl+c), if you started it, and copy the final output files, which have been previously made, to your current directory:\n\n#Copy the files from the specified directory to your working directory\ncp /pub14/tea/nsc206/NEOF/16s_workshop/chapter_9/* ~/Metagenetics\n\nThrough the above command you will now have the following three files:\n\nrep-seqs-dada2.qza: Artifact containing the identified sequence variants.\ntable-dada2.qza: Artifact containing the ASV abundance table.\ndada2-stats.qza: Artifact which summarises the statistics after the denoising steps.\n\n\n\n9.1.3 DADA2 considerations\n\n\n\n\n\nThis may be one of the longest steps of the whole pipeline. The running time is proportional to the complexity of the sequences (how many ASVs are in the dataset) and to the quality of the sequences (how many errors are present). If this step is taking too long in one of your future projects, you may try to use ‘deblur’ to de-noise your data (after joining the reads with vsearch), which is generally faster.\nIn the case of a marker gene with a high variability in amplicon sequence lengths, as in the case of ITS amplicon sequencing, a possible alternative denoising strategy is to disable the filtering by truncation length using the options: --p-trunc-len-f 0 and --p-trunc-len-r 0. To exclude the low quality tails the --p-trunc-q 20 option is now required, this option will trim all the sequences after the first base with quality below ‘20’ (this may be very stringent, so you may want to try with lower values as well). A further possibility may be to use only either the forward or reverse read file, for this the qiime dada2 denoise-single should be used instead of the above dada2 command.",
+    "crumbs": [
+      "ASVs, Taxonomy, and phylogeny",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>De-novo amplicon sequence variants identification</span>"
+    ]
+  },
+  {
+    "objectID": "dada2.html#tabledada2qzv",
+    "href": "dada2.html#tabledada2qzv",
+    "title": "9  De-novo amplicon sequence variants identification",
+    "section": "9.2 table-dada2.qzv",
+    "text": "9.2 table-dada2.qzv\n\n\n\n\n\nTo visualise information on the ASV table we will run:\n\nqiime feature-table summarize \\\n--i-table table-dada2.qza \\\n--o-visualization table-dada2.qzv \\\n--m-sample-metadata-file metadata.file.txt\n\n\nParameters\n\n\n\n\n\n\n--i-table: Input artifact file containing the abundance table of the ASVs.\n--o-visualization: Output visualisation artifact.\n--m-sample-metadata-file: Metadata file for our samples.\n\nQIIME2 docs on qiime feature-table summarize\n\n\nOutput\n\n\n\n\n\nNow load the obtained table-dada2.qzv into the ‘view.qiime2.org’ website.\nThe page opened with table-dada2.qzv contains 3 tabs:\n\nOverview: An overview page with various information.\n\nTable summary\n\nNumber of samples\nNumber of features: In this case features are ASVs. If this was a taxa table features would be the number of taxa.\nTotal frequency: Total number of sequences (i.e. total abundance across all samples and ASVs).\n\nFrequency per sample: Summary of number of sequences.\n\nIQR table: Table showing the Interquartile range of sample frequencies.\nHistogram of frequency per sample: This gives a rough view as the start and end of the histogram is based on the minimum and maximum sample frequencies.\n\nFrequency per feature: Summary of number of sequences per feature (ASV/taxa).\n\nIQR table: Table showing the Interquartile range of feature frequencies.\nHistogram of frequency per sample: This shows a rough view of the number of features (y axis) with different frequencies (x axis). Note that the scales are logarithmic. The left side of the plot shows how many rare ASVs there are (ASVs represented by a low amount of sequences, i.e. low abundance ASVs). The right side of the plot shows the amount of high abundance ASVs.\n\n\nInteractive Sample Detail: This interactive section allows you to explore sampling depth. Experiment using the Plot Controls.\n\nPlot: This shows the number of samples per metadata category.\nFeature count table: Table showing feature count per sample.\nPlot Controls: Controls to change and update the plot and table.\n\nSave as..: Controls to save the current plot.\nMetadata Category: This allows you to change the values on the x axis of the plot.\nSampling Depth: Choosing a sampling depth will update the following.\n\nPlot: The plot will be updated to grey out the tops of the bars by removing samples with a depth lower than the chosen sampling depth.\nFeature count table: Samples with a lower depth than the sampling depth will be highlighted red.\nPlot Controls: Below the controls is a section of text showing the number of features and samples retained by the chosen sampling depth.\n\n\n\nFeature detail: This is a table with 3 columns.\n\n1st column: This is the ASV id. This ID represents the exact ASV. This is useful as if this ASV id is in another sequencing experiment it means they are identical between the two studies. This allows for easy merging of multiple ASV tables.\nFrequency: Number of sequences representing the ASV across all samples. I.e. the total abundance of the ASV.\n# of Samples Observed in: Number of samples the ASVs was detected in.\n\n\n\n\n9.2.1 table-dada2.qzv: MCQs\n\n\n\n\n\nAttempt the below MCQs.\n\nHow many ASVs (features) were detected in the dataset?\n\n 2,138 118,704 258,440\n\n\n\nWhat is the median number of sequences per sample?\n\n 2,138 118,704 258,440\n\n\n\nWhat is the maximum number of sequences per ASV?\n\n 2,138 118,704 258,440\n\n\n\nHow many samples have &gt;=100,000 sequences?\n\n 4 5 13\n\n\n\nHow many Toilet (Metadata Category: Location) samples have &gt;=80,000 sequences?\n\n 4 5 13\n\n\n\nHow many MainBuilding (Metadata Category: Place) samples have &gt;=120,000 sequences?\n\n 4 5 13\n\n\n\nHow many sequences represent the second most abundant ASV?\n\n 15 225,752 258,440\n\n\n\nHow many samples is the 10th most abundant ASV observed in?\n\n 15 225,752 258,440",
+    "crumbs": [
+      "ASVs, Taxonomy, and phylogeny",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>De-novo amplicon sequence variants identification</span>"
+    ]
+  },
+  {
+    "objectID": "dada2.html#dada2-stats.qzv",
+    "href": "dada2.html#dada2-stats.qzv",
+    "title": "9  De-novo amplicon sequence variants identification",
+    "section": "9.3 dada2-stats.qzv",
+    "text": "9.3 dada2-stats.qzv\n\n\n\n\n\nNext we’ll look at the denoising stats. Run the following command.\n\nqiime metadata tabulate \\\n--m-input-file dada2-stats.qza \\\n--o-visualization dada2-stats.qzv\n\n\nParameters\n\n\n\n\n\n\n--m-input-file: Input artifact file containing the denoising stats from DADA2.\n--o-visualization: Output visualisation artifact.\n\nQIIME2 docs on qiime metadata tabulate\n\n\nOutput\n\n\n\n\n\nOpen the dada2-stats.qzv visualisation with QIIME2 view.\nYou will now see a denoising stats table with the following columns:\n\nsample-id\ninput: Number of sequence pairs the sample started with prior to the denoising steps.\nfiltered: Number of sequence pairs retained after user specified filtering (e.g. --p-trunc-len-f 220 will truncate forward reads but also remove sequence pairs where the forward length is shorter than 220).\npercentage of input passed filter: Percentage of input reads that passed the filtering step.\ndenoised: Number of filtered sequence pairs that were successfully denoised.\nmerged: Number of filtered and denoised paired sequences that were successfully merged (forward and reverse read merged into one sequence).\npercentage of input merged: Percentage of input reads that passed the filtering, denoising, and merging steps.\nnon-chimeric: Number of filtered, denoised, and merged sequences retained after chimera removal. This is the final number of sequences per sample.\npercentage of input non-chimeric: Percentage of input reads retained at the end.\n\nThis visualisation is very useful to see where our sequences are being filtered. It is possible to be too stringent and not have enough sequences for some samples. This will give you an idea on how you can repeat the denoising stats with changed options to retain more samples.\n\n\n9.3.1 dada2-stats.qzv: MCQs\n\n\n\n\n\nAttempt the below MCQs.\n\nIn which DADA2 step were most of the sequences lost?\n\n Filtering Denoising and merging Chimera removal\n\n\n\nWhich sample retained the smallest percentage of its input at the end (i.e. after filtering, denoising, merging, and chimera removal)?\n\n 1K1MB 1K1E 1K2M",
+    "crumbs": [
+      "ASVs, Taxonomy, and phylogeny",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>De-novo amplicon sequence variants identification</span>"
+    ]
+  },
+  {
+    "objectID": "dada2.html#dada2-summary",
+    "href": "dada2.html#dada2-summary",
+    "title": "9  De-novo amplicon sequence variants identification",
+    "section": "9.4 DADA2: summary",
+    "text": "9.4 DADA2: summary\n\n\n\n\n\nGrand! Our reads have been filtered, denoised, and merged. Additionally, chimeras have been removed. With this carried out we have an ASV abundance table, representative sequences, and stats on the various steps that have been carried out.\nThrough visualising the table and stats we can determine that there are a good amount of sequences per sample (&gt;20,000) and there is a good amount of samples per sample group. We are therefore happy with our data and can continue on.",
+    "crumbs": [
+      "ASVs, Taxonomy, and phylogeny",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>De-novo amplicon sequence variants identification</span>"
+    ]
+  },
+  {
+    "objectID": "phylo_tree.html",
+    "href": "phylo_tree.html",
+    "title": "11  Phylogenetic tree construction",
+    "section": "",
+    "text": "11.1 MAFFT alignment\nIn this section we will obtain a phylogenetic tree of our ASV representative sequences. The final rooted tree will be used to compute phylogenetically aware alpha- and beta-diversity metrics such as Faith’s Phylogenetic Distance (Faith’s PD) and UniFrac distances. This is only carried out on marker regions for which this is possible (therefore excluding ITS and others).\nThe first step is to align our representative sequences against each other. This is very straightforward as 16S amplicon sequences are relatively similar and short in length.\nqiime alignment mafft \\\n--i-sequences rep-seqs-dada2.qza \\\n--o-alignment aligned-rep-seqs.qza",
+    "crumbs": [
+      "ASVs, Taxonomy, and phylogeny",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Phylogenetic tree construction</span>"
+    ]
+  },
+  {
+    "objectID": "phylo_tree.html#mafft-alignment",
+    "href": "phylo_tree.html#mafft-alignment",
+    "title": "11  Phylogenetic tree construction",
+    "section": "",
+    "text": "Parameters\n\n\n\n\n\n\n--i-sequences: Input artifact containing the representative sequences of the features (ASVs) to be aligned.\n--o-alignment: Output artifact containing the aligned representative sequences.\n\nQIIME2 docs on qiime alignment mafft",
+    "crumbs": [
+      "ASVs, Taxonomy, and phylogeny",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Phylogenetic tree construction</span>"
+    ]
+  },
+  {
+    "objectID": "phylo_tree.html#masking",
+    "href": "phylo_tree.html#masking",
+    "title": "11  Phylogenetic tree construction",
+    "section": "11.2 Masking",
+    "text": "11.2 Masking\n\n\n\n\n\nAfter alignment non-informative regions are masked. This will make our phylogenetic construction quicker and better.\n\nqiime alignment mask \\\n--i-alignment aligned-rep-seqs.qza \\\n--p-max-gap-frequency 1.0 \\\n--p-min-conservation 0.4 \\\n--o-masked-alignment masked-aligned-rep-seqs.qza\n\n\nParameters\n\n\n\n\n\n\n--i-alignment: Input artifact containing aligned representative sequences.\n--p-max-gap-frequency: This determines the relative frequency of gap characters in an aligned column for the column to be retained.\n\nThis option is provided with a number from 0-1.\n0.0 = Columns consisting of &lt;=0% gaps will be retained. I.e. a column must have no gaps to be retained.\n1.0 = Columns consisting of &lt;=100% gaps will be retained. I.e. no column will be removed based on number of gaps.\n1.0 was chosen as it is the default option. Unless you have good reason this is what you should use for your future 16S analysis.\n\n--p-min-conservation: The minimum relative frequency of at least one non-gap character (e.g. A,G,C,T) in a column for that column to be retained.\n\nThis option is provided with a number from 0-1.\n0.4 = A column will be retained if it contains at least one character that is present in at least 40% of the sequences.\n\nE.g. a column consisting of 25% A, 25% G, 25% C, and 25% T will not be retained.\nA column consisting of 40% A, 20% G, 20% C, and 20% T will be retained.\n0.4 was chosen as it is the default. Unless you have good reason this is what you should use for your future 16S analysis.\n\n\n--o-masked-alignment: Output artifact containing the masked aligned representative sequences.\n\nQIIME2 docs on qiime alignment mask",
+    "crumbs": [
+      "ASVs, Taxonomy, and phylogeny",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Phylogenetic tree construction</span>"
+    ]
+  },
+  {
+    "objectID": "phylo_tree.html#un-rooted-tree-creation-with-fasttree",
+    "href": "phylo_tree.html#un-rooted-tree-creation-with-fasttree",
+    "title": "11  Phylogenetic tree construction",
+    "section": "11.3 Un-rooted tree creation with FASTTREE",
+    "text": "11.3 Un-rooted tree creation with FASTTREE\n\n\n\n\n\nCreate an un-rooted maximum-likelihood tree from our masked alignment with the Fasttree 2 tool.\n\nqiime phylogeny fasttree \\\n--i-alignment masked-aligned-rep-seqs.qza \\\n--o-tree unrooted-tree.qza\n\n\nParameters\n\n\n\n\n\n\n--i-alignment: Input artifact containing the masked aligned representative sequences.\n--o-tree: Output artifact containing the un-rooted tree.\n\nQIIME2 docs on qiime phylogeny fasttree",
+    "crumbs": [
+      "ASVs, Taxonomy, and phylogeny",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Phylogenetic tree construction</span>"
+    ]
+  },
+  {
+    "objectID": "phylo_tree.html#rooted-tree-creation",
+    "href": "phylo_tree.html#rooted-tree-creation",
+    "title": "11  Phylogenetic tree construction",
+    "section": "11.4 Rooted tree creation",
+    "text": "11.4 Rooted tree creation\n\n\n\n\n\nFinally the un-rooted tree is rooted.\n\nqiime phylogeny midpoint-root \\\n--i-tree unrooted-tree.qza \\\n--o-rooted-tree rooted-tree.qza\n\n\nParameters\n\n\n\n\n\n\n--i-tree: Input artifact containing the un-rooted tree\n--o-rooted-tree: Output artifact containing the rooted tree.\n\nQIIME2 docs on qiime phylogeny midpoint-root",
+    "crumbs": [
+      "ASVs, Taxonomy, and phylogeny",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Phylogenetic tree construction</span>"
+    ]
+  },
+  {
+    "objectID": "phylo_tree.html#phylogeny-summary",
+    "href": "phylo_tree.html#phylogeny-summary",
+    "title": "11  Phylogenetic tree construction",
+    "section": "11.5 Phylogeny: summary",
+    "text": "11.5 Phylogeny: summary\n\n\n\n\n\nAll these steps should finish in approximately 3 minutes. The final artifact for later use is ‘rooted-tree.qza’. This is a rooted tree that will be used for some biodiversity measures that require phylogenetic information.\nThe file ‘rooted-tree.qza’ contains a phylogenetic tree that can be exported to a newick file. This is covered in the supplemental book.",
+    "crumbs": [
+      "ASVs, Taxonomy, and phylogeny",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Phylogenetic tree construction</span>"
+    ]
+  },
+  {
+    "objectID": "taxa.html",
+    "href": "taxa.html",
+    "title": "10  ASV taxonomic assignment",
+    "section": "",
+    "text": "10.1 Greengenes2 database\nNow that we have defined the sequence variants in the samples, this chapter will show you how to carry out taxonomic classification using Greengenes2.\nLinks\nGreengenes2 is a database containing quality-controlled microbial sequence data. It consists of a single massive reference tree that contains taxonomic and sequence information. The current version (2024.9) was created by combining:\nGreengenes2 v2022.10 phylogenetic tree\nGreengenes2 can be used on shotgun metagenomic data. This can allow you to effectively compare taxonomic data from 16S and Shotgun metagenomic datasets.\nTutorial on classifying shotgun metagenomic data with Greengenes2.\nFor your future analysis you can download the database files from their ftp site. However it is also good to check this site page to see if they have a more recent version when you are analysing your data.",
+    "crumbs": [
+      "ASVs, Taxonomy, and phylogeny",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>ASV taxonomic assignment</span>"
+    ]
+  },
+  {
+    "objectID": "taxa.html#greengenes2-database",
+    "href": "taxa.html#greengenes2-database",
+    "title": "10  ASV taxonomic assignment",
+    "section": "",
+    "text": "Genome Taxonomy DataBase (GTDB)\n\nRelease 220, 24th April 2024\n596,859 bacterial and archaeal genomes\n\nLiving Tree Project (LTP)\n\nRelease 08 2023\nGreengenes2 uses the full length 16S sequences from LTP\nIncludes mitochondria and chloroplast\n\n\n\n\n\n\n\n\n\n\n\n\n\nDownload database files in linux terminal\n\nYou can download the 2 files you need for Greengenes2 taxonomic classification with the following commands.\n\nwget https://ftp.microbio.me/greengenes_release/2024.09/2024.09.backbone.full-length.fna.qza\nwget https://ftp.microbio.me/greengenes_release/2024.09/2024.09.backbone.tax.qza\n\nRemember to first check if 2024.09 is the most recent version before downloading and using it for your own research.",
+    "crumbs": [
+      "ASVs, Taxonomy, and phylogeny",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>ASV taxonomic assignment</span>"
+    ]
+  },
+  {
+    "objectID": "taxa.html#extract-16s-region-of-interest",
+    "href": "taxa.html#extract-16s-region-of-interest",
+    "title": "10  ASV taxonomic assignment",
+    "section": "10.2 Extract 16s region of interest",
+    "text": "10.2 Extract 16s region of interest\n\n\n\n\n\nA classifier training step is required to reach optimum assignment performance.\nPrior to training we will extract our 16S region of interest. This is carried out by using the amplicon primer sequences. These are the same we used for removing the PCR primer.\nNote: Do not run the below command for this tutorial as it will take a long time. See cp command further down.\n\nqiime feature-classifier extract-reads \\\n--i-sequences /pub14/tea/nsc206/NEOF/16s_workshop/greengenes2/2024.09.backbone.full-length.fna.qza \\\n--p-f-primer NNNNNGTGCCAGCMGCCGCGGTAA \\\n--p-r-primer GGACTACHVGGGTWTCTAAT \\\n--p-trunc-len 250 \\\n--o-reads gg2-v4.ref.seqs.qza \\\n--p-n-jobs 12\n\n\n\nSilva 16S rRNA database\n\nAnother popular 16S rRNA database is Silva.\nYou can download the required files for taxonomic classification from here.\n\n\nParameters\n\n\n\n\n\n\n--i-sequences: Input artifact containing the feature sequence data.\n\nIn this case we are using the full length 16S rRNA sequences that are used within the Greenegenes2 phylogenomic tree.\nThis was downloaded from https://ftp.microbio.me/greengenes_release/2024.09/2024.09.backbone.full-length.fna.qza.\n\n--p-front-f: Sequence for the forward primer (f). The sequence is ligated to the 5 prime end (front), this is normal.\n--p-front-r: Sequence for the reverse primer (r). The sequence is ligated to the 5 prime end (front), this is normal.\n--p-trunc-len: This cuts the forward and left reads we are creating to the specified truncation length.\n\nWe are using 250 as this was the initial length of our Illumina reads.\n\n--o-reads: The output read artifact containing our extracted 16S region as paired reads. This is needed for classifier training.\n--p-n-jobs: Number of separate processes to use.\n\nQIIME2 docs on qiime feature-classifier extract-reads\n\n\nCopy premade results\nGiven that the above command may require more than 14h to finish, we won’t be able to run it on this occasion. Copy over the pre-made results with the following command:\n\ncp /pub14/tea/nsc206/NEOF/16s_workshop/greengenes2/gg2-v4.ref.seqs.qza .",
+    "crumbs": [
+      "ASVs, Taxonomy, and phylogeny",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>ASV taxonomic assignment</span>"
+    ]
+  },
+  {
+    "objectID": "taxa.html#classifier-training",
+    "href": "taxa.html#classifier-training",
+    "title": "10  ASV taxonomic assignment",
+    "section": "10.3 Classifier training",
+    "text": "10.3 Classifier training\n\n\n\n\n\nNow we train the classifier on this set of extracted reads (approx. 25 mins).\nThis uses Naive Bayes which is a very complicated algorithm. Thankfully we don’t need to know how it works so we won’t explain it here.\nNote: You can run the code or copy a pre-made file.\n\nqiime feature-classifier fit-classifier-naive-bayes \\\n--i-reference-reads gg2-v4.ref.seqs.qza \\\n--i-reference-taxonomy /pub14/tea/nsc206/NEOF/16s_workshop/greengenes2/2022.10.backbone.tax.qza \\\n--o-classifier gg2-v4.classifier.trained.qza\n\nCopy pre-made file if you didn’t run the code above.\n\ncp /pub14/tea/nsc206/NEOF/16s_workshop/greengenes2/gg2-v4.classifier.trained.qza .\n\n\nParameters\n\n\n\n\n\n\n--i-reference-reads: Input artifact containing the extracted 16S region as paired reads.\n--i-reference-taxonomy: Input artifact containing the taxonomy information of the features.\n\nThis was downloaded from: https://ftp.microbio.me/greengenes_release/2024.09/2024.09.backbone.tax.qza.\n\n--o-classifier: Output artifact containing the trained classifier. This will be used for feature (ASV) taxonomy classification.\n\nQIIME2 docs on qiime feature-classifier fit-classifier-naive-bayes",
+    "crumbs": [
+      "ASVs, Taxonomy, and phylogeny",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>ASV taxonomic assignment</span>"
+    ]
+  },
+  {
+    "objectID": "taxa.html#taxonomy-assignment",
+    "href": "taxa.html#taxonomy-assignment",
+    "title": "10  ASV taxonomic assignment",
+    "section": "10.4 Taxonomy assignment",
+    "text": "10.4 Taxonomy assignment\n\n\n\n\n\nWith our trained classifier we can assign taxonomic assignments to the ASV representative sequences.\n\nqiime feature-classifier classify-sklearn \\\n--i-classifier gg2-v4.classifier.trained.qza \\\n--p-confidence 0.7 \\\n--i-reads rep-seqs-dada2.qza \\\n--o-classification taxonomy.sklearn.qza \\\n--p-n-jobs 12\n\n\nParameters\n\n\n\n\n\n\n--i-classifier: Input artifact containing the trained classifier.\n--p-confidence: Confidence threshold for limiting taxonomic depth.\n\nWe are using 0.7 as it is the default.\nEach taxonomic level must reach a confidence level of &lt;= 0.7 to be classified.\nThis could cause an ASV to be classified to Genus level but not species level as the species level assignment had a confidence of &lt;0.7 whilst the confidence of the genus and higher assignments was &gt;=0.7.\n\n--i-reads: Input artifact containing the representative sequences of the features (ASVs) to be classified.\n--o-classification: Output artifact containing the taxonomic assignments of the features (ASVs).\n--p-n-jobs: Number of separate processes to use.\n\nQIIME2 docs on qiime feature-classifier classify-sklearn",
+    "crumbs": [
+      "ASVs, Taxonomy, and phylogeny",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>ASV taxonomic assignment</span>"
+    ]
+  },
+  {
+    "objectID": "taxa.html#taxabar",
+    "href": "taxa.html#taxabar",
+    "title": "10  ASV taxonomic assignment",
+    "section": "10.5 Taxonomy bar chart production",
+    "text": "10.5 Taxonomy bar chart production\n\n\n\n\n\nCreate a taxonomy-abundance bar-chart visualisation artifact:\n\nqiime taxa barplot \\\n--i-table table-dada2.qza \\\n--i-taxonomy taxonomy.sklearn.qza \\\n--m-metadata-file metadata.file.txt \\\n--o-visualization taxa-bar-plots.dada2.qzv\n\n\nParameters\n\n\n\n\n\n\n--i-table: Input artifact containing the ASV abundance table.\n--i-taxonomy: Input artifact containing the taxonomic classifications of the ASVs.\n--m-metadata-file: Metadata file for our samples.\n--o-visualization: Output visualisation file containing an interactive taxonomy-abundance bar-chart.\n\nThe visualisation consists of an interactive taxonomy bar chart. You can specify the taxonomic level to look at, as well as a few sorting and colouring options. Experiment with it and then continue to the MCQ section.\nQIIME2 docs on qiime taxa barplot",
+    "crumbs": [
+      "ASVs, Taxonomy, and phylogeny",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>ASV taxonomic assignment</span>"
+    ]
+  },
+  {
+    "objectID": "taxa.html#taxonomy-mcqs",
+    "href": "taxa.html#taxonomy-mcqs",
+    "title": "10  ASV taxonomic assignment",
+    "section": "10.6 Taxonomy: MCQs",
+    "text": "10.6 Taxonomy: MCQs\n\n\n\n\n\nAttempt the below MCQs.\n\nAt taxonomic level 5, what is the taxon with the highest relative abundance across all the samples? (Note: taxa are ordered form most to least abundant in the legend)\n\n Moraxellaceae Mycobacteriaceae Pseudomonadaceae\n\n\n\nAt taxonomic level 5, what is the most abundant taxon for sample 1TE?\n\n Moraxellaceae Mycobacteriaceae Pseudomonadaceae\n\n\nNote: The “Sort Samples By” drop down will be useful for the following questions. Additionally, switching the “Ascending” (low to high, right sample has the highest relative abundance) drop down to “Descending” may be useful.\n\nWhich sample has the highest relative abundance of the class Actinomycetes (Taxonomic level 3)?\n\n 1K2E 1TM 3TM\n\n\n\nWhich sample has the lowest relative abundance of the genus Corynebacterium (Taxonomic level 6)?\n\n 1K2E 1TM 3TM\n\n\n\nWhich sample has the third highest relative abundance of the phylum Bacteroidota (Taxonomic level 2)?\n\n 1K2E 1TM 3TM",
+    "crumbs": [
+      "ASVs, Taxonomy, and phylogeny",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>ASV taxonomic assignment</span>"
+    ]
+  },
+  {
+    "objectID": "taxa.html#taxonomy-summary",
+    "href": "taxa.html#taxonomy-summary",
+    "title": "10  ASV taxonomic assignment",
+    "section": "10.7 Taxonomy: summary",
+    "text": "10.7 Taxonomy: summary\n\n\n\n\n\nExcellent! We have trimmed and denoised our data, producing ASVs. This has been followed by assigning taxonomic classifications to the ASVs. In your future analysis if you have sequenced any samples with known composition (e.g. mock community), now is the time to see if they behave as expected. Do they contain what you expect? You may want to change some steps and/or settings of what you have done so far if the composition does not match what you expect. For example, change the de-noising tool or apply more quality filters to further improve the quality of the sequence under examination.\nWe are close to carrying out some biodiversity analysis. Before this we will produce a phylogenetic tree in the next chapter.\nQIIME2 documents on training feature classifiers",
+    "crumbs": [
+      "ASVs, Taxonomy, and phylogeny",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>ASV taxonomic assignment</span>"
+    ]
+  },
+  {
+    "objectID": "rarefaction.html",
+    "href": "rarefaction.html",
+    "title": "12  Sequencing depth evaluation",
+    "section": "",
+    "text": "12.1 Rarefaction: run\nThe detected diversity partly depends on the sampling depths. An incompletely sampled community will appear less diverse than a fully sampled community.\nTo compare the diversity between samples we need to account for their different sampling depths. This can be carried out with rarefaction. Rarefaction is performed by reducing all the samples to the same sequence count, by random sub-sampling of the sequences.\nFor example, if we rarefy to a depth of 2000 for all samples:\nEqually sized subsamples are directly comparable among different samples. Additionally, we can progressively subsample from a sample to draw a curve of estimated alpha diversity. The shape of this curve is informative. If the curve plateaus, then increased sampling depth will not increase the estimate of alpha diversity (the community is fully sampled).\nFigure: Example rarefaction curve. We can see that S1 plateaus at ~6,000 sequences and S3 plateaus at ~16,000 sequences whilst S2 has not started to plateau.\nGiven an abundance table (and a phylogenetic tree for calculating phylogenetic distance), we can plot rarefaction curves using different alpha-diversity metrics. Here, we will use diversity metrics (observed features, Simpson, Shannon, Faith’s PD) as well as an evenness metric (Simpson’s evenness).\nNote: See the appendix at the end of this bookdown for details on each metric.\nYou will need to to exclude --i-phylogeny rooted-tree.qza and --p-metrics faith_pd for markers such as ITS where you cannot create a phylogenetic tree.\nImportant: This command will take a long time. If this is the last command you run for today that is fine, go ahead and run it. Optionally, you can copy the output instead of running it.\nqiime diversity alpha-rarefaction \\\n--i-table table-dada2.qza \\\n--i-phylogeny rooted-tree.qza \\\n--p-min-depth 5000 \\\n--p-max-depth 130000 \\\n--p-steps 500 \\\n--p-iterations 10 \\\n--m-metadata-file metadata.file.txt \\\n--p-metrics simpson_e \\\n--p-metrics simpson \\\n--p-metrics shannon \\\n--p-metrics observed_features \\\n--p-metrics faith_pd \\\n--o-visualization rarefaction-curve.qzv",
+    "crumbs": [
+      "Analysis",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Sequencing depth evaluation</span>"
+    ]
+  },
+  {
+    "objectID": "rarefaction.html#rarefaction-run",
+    "href": "rarefaction.html#rarefaction-run",
+    "title": "12  Sequencing depth evaluation",
+    "section": "",
+    "text": "Parameters\n\n\n\n\n\n\n--i-table: Input artifact containing the abundance table for the identified variants.\n--i-phylogeny: Input artifact containing the rooted tree.\n--p-min-depth: Minimum depth to show in the plot (x-axis).\n--p-max-depth: Maximum depth to show in the plot (x-axis).\n\nThe minimum and maximum depth are chosen based on your knowledge of the sample depths. This can be figured out from the ‘table-dada2.qzv’ file.\n\n--p-steps: The number of rarefaction steps to include between the min and max depth.\n\nThis means there will be x points on the sequence depth axis (x-axis) in the resulting plot.\nThe more steps there are the longer the command will take to run.\nIn your future analysis it may take some experimentation to get a number of steps that is a good amount. Too many steps and it can be messy, too few steps and it can be uninformative\n\n--p-iterations: This is the number of rarefaction tables that will created. The final output is based on the average of these tables.\n\nAlthough a very large number would be very good it would also take a very long time. The number of iterations increase the time by that amount (i.e. 2 iterations takes 2 times more than 1 iteration).\nTen iterations is generally a good amount.\n\n--m-metadata-file: Metadata file for our samples.\n--p-metrics: This parameter indicates which alpha diversity to use for rarefaction.\n\nThis parameter can be specified multiple times for different metrics.\n\n--o-visualization: Output visualisation artifact containing the rarefaction plots.\n\nQIIME2 docs on qiime diversity alpha-rarefaction\n\n\n12.1.1 Copy rarefaction output\n\n\n\n\n\nInstead of running the command you can copy the output to your directory.\n\ncp /pub14/tea/nsc206/NEOF/16s_workshop/chapter_12/rarefaction-curve.qzv .",
+    "crumbs": [
+      "Analysis",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Sequencing depth evaluation</span>"
+    ]
+  },
+  {
+    "objectID": "rarefaction.html#rarefaction-visualise",
+    "href": "rarefaction.html#rarefaction-visualise",
+    "title": "12  Sequencing depth evaluation",
+    "section": "12.2 Rarefaction: visualise",
+    "text": "12.2 Rarefaction: visualise\n\n\n\n\n\nLoad the output visualisation artifact into QIIME2 view. You can select the alpha diversity Metric to visualise as well as the groupings (Sample Metadata Column, where each BarcodeSequence represents a sample). Generally the observed_features metric is the best Metric to view.\nThe visualisation has two plots.\n\nTop plot: Alpha rarefaction plot.\n\nPrimarily used to determine if the richness of the samples has been fully observed or sequenced.\nIf the lines in the plot appear to “plateau” (i.e., becoming a horizontal line), this suggests that collecting additional sequences beyond that sampling depth will not effect the measured metric. E.g. a plateaued observed feature curve indicates there are no more feature to be detected.\nIf the lines in the observed feature plot do not level out:\n\nThe richness of the samples may have not been fully observed (because too few sequences were collected).\nOr it could be an indicator that a lot of sequencing errors remain in the data (which is being mistaken for novel diversity).\n\n\nBottom plot: Number of samples (Y) against sequencing depth (X)\n\nThis is important when grouping samples by metadata.\nIt illustrates the number of samples with different sequencing depths for the groups in the chosen Sample Metadata Column.\nThis is useful as when a sample’s sequencing depth is lower than the sequencing depth in the rarefaction plot it will no longer be considered in the rarefaction calculation. This can be seen as jitters in the rarefaction curve corresponding to a decrease in number of samples.\n\nIf the lost sample had a lower value than the average of the group the curve will jitter upwards, as the group average increases.\nIf the lost sample had a higher value than the average of the group the curve will jitter downwards, as the group average decreases.\n\n\n\n\n12.2.1 Rarefaction considerations\n\n\n\n\n\nChoosing a rarefaction threshold for the normalisation step, is ultimately identifying the best trade-off between:\n\nRetaining sequencing depth within samples.\nNot losing entire samples.\n\nThe best choice usually depends on the experimental design. If you have many samples per group you may be able to lose a few samples without losing statistical power for the analysis. If you have few samples per group you may need to choose a lower threshold.\nOther considerations for rarefaction threshold:\n\nDo the samples in one group have lower depths? Although you may be able to retain all the samples in the other groups with a high rarefaction threshold you may remove too much of the low depth group.\nShould your samples have relatively high (e.g. soil microbiomes) or low (e.g. human gut microbiome) diversity. With higher diversity you will need a larger rarefaction threshold.\n\n\n\n12.2.2 Rarefaction: MCQs\n\n\n\n\n\nAttempt the below MCQs.\n\nAt approximately what sequencing depth do the rarefaction curves of most of the samples (&gt;90%) plateau?\n\n 10,000 25,000 50,000\n\n\n\nComparing the two Locations, which has higher evenness scores (simpson_e)?\n\n Corridor Toilet\n\n\n\nComparing the two Locations, which has a higher Faith’s PD scores?\n\n Corridor Toilet\n\n\n\nWhen comparing the two Places, at approximately what sequencing depth are there only 6 MainBuilding samples remaining?\n\n 70,000 90,000 115,000 \n\n\n\nWhen comparing the two Places, at approximately what sequencing depth are there only 5 Entrance samples remaining?\n\n 70,000 90,000 115,000",
+    "crumbs": [
+      "Analysis",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Sequencing depth evaluation</span>"
+    ]
+  },
+  {
+    "objectID": "rarefaction.html#rarefaction-summary",
+    "href": "rarefaction.html#rarefaction-summary",
+    "title": "12  Sequencing depth evaluation",
+    "section": "12.3 Rarefaction: summary",
+    "text": "12.3 Rarefaction: summary\n\n\n\n\n\nFor the next step we will use a rarefaction size of 34,584. We have chosen this depth because:\n\nThis will keep all the samples.\nThe group based rarefaction curves (Location and Place) are plateauing at this depth.\nMany of the individual samples (BarcodeSequence) have plateaued at this depth.\nWe do not have a lot of samples so we have prioritised keeping them rather than removing samples for a relatively small gain.\n\nHow do we know that the very exact number of 34,584 will keep all the samples? Looking at the Interactive Sample Detail section of the table-dada2.qzv visualisation we can see that the lowest depth of a sample is 34,584 (3K1E). Generally people will use the depth of a sample as the rarefaction threshold. E.g. if we were going to choose a rarefaction threshold of &gt;50k we’d pick 58,605 as the exact threshold, this is the lowest sample depth &gt;50k (from sample 1K2M). This allows us to use the maximum amount of sequences per sample.",
+    "crumbs": [
+      "Analysis",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Sequencing depth evaluation</span>"
+    ]
+  },
+  {
+    "objectID": "diversity.html",
+    "href": "diversity.html",
+    "title": "13  Diversity analysis",
+    "section": "",
+    "text": "13.1 Diversity: run\nAlpha diversity is a representation of the diversity within a sample. There are many possible metrics for estimating alpha diversity (QIIME2 allows 30 metrics to be estimated), including the “Shannon” metric, the number of observed features and Faith’s phylogenetic distance (Shannon, 1948, Faith, 1992).\nBeta diversity is diversity among different communities. There are many possible metrics to represent the distance among samples (QIIME2 allows 34 to be estimated). We will use the weighted and unweighted UniFrac metrics (Lozupone and Knight, 2005, Lozupone et al., 2007) and the Bray-Curtis metric (Bray and Curtis, 1957) (More info on these metrics in the appendix).\nQIIME2 includes a wrapper script to co-investigate alpha- and beta-diversity at the same time. This script includes only a selected list of alpha- and beta-diversity metrics, but these are usually enough to investigate the dataset. It is possible to use different metrics using the single scripts for alpha and beta-diversity (https://amplicon-docs.qiime2.org/en/latest/references/plugins/diversity.html).\nqiime diversity core-metrics-phylogenetic \\\n--i-table table-dada2.qza \\\n--i-phylogeny rooted-tree.qza \\\n--p-sampling-depth 34584 \\\n--output-dir dada2-diversity-34584 \\\n--m-metadata-file metadata.file.txt",
+    "crumbs": [
+      "Analysis",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Diversity analysis</span>"
+    ]
+  },
+  {
+    "objectID": "diversity.html#diversity-run",
+    "href": "diversity.html#diversity-run",
+    "title": "13  Diversity analysis",
+    "section": "",
+    "text": "Parameters\n\n\n\n\n\n\n--i-table: Input artifact containing the abundance table for the identified variants.\n--i-phylogeny: Input artifact containing the rooted tree.\n--p-sampling-depth: Sampling depth to rarefy the abundance data table to.\n--output-dir: Output directory that will contain all the output files from the command.\n--m-metadata-file: Metadata file for our samples.\n\nQIIME2 docs on qiime diversity core-metrics-phylogenetic\n\n\nOutput\n\n\n\n\n\nThis command will produce all the results within the directory specified with the option --output-dir.\nThese files include:\n\nrarefied_table.qza: The abundance table normalised by rarefaction at the specified sampling size.\nvector.qza: Artifact files containing the calculated alpha diversity values.\n\nThese will be used for alpha diversity statistical analysis in chapter 14.\n\ndistance_matrix.qza: Artifact files containing the beta diversity values.\n\nThese values are in the form of a table containing all pair wise distances between samples.\nThese will be used in beta diversity statistical analysis in chapter 15.\n\npcoa_results.qza: PCoA results calculated from the distance_matrix.qza files.\n\nThese were used to create the emperor.qza files described below.\nGenerally you will not need these again.\n\nemperor.qzv: Visualisation artifact files containing the beta-diversity ordination plots.\n\nIn case of ITS or any marker for which it is not possible to obtain a phylogenetic tree, the alternative command to use for the diversity analysis is: qiime diversity core-metrics, which lacks the --i-phylogeny option.",
+    "crumbs": [
+      "Analysis",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Diversity analysis</span>"
+    ]
+  },
+  {
+    "objectID": "alpha.html",
+    "href": "alpha.html",
+    "title": "14  Alpha diversity statistical analysis",
+    "section": "",
+    "text": "14.1 Alpha diversity: run\nWe can carry out some statistical analysis to compare the alpha diversity values between the different metadata data groups.\nThe QIIME2 pipeline offers two alternative choices:\nAs we have categorical (Location & Place) and numeric (Floor) metadata columns we will carry out both types of tests. Let’s do this for the shannon alpha diversity.\n#Change directory into the output directory\ncd dada2-diversity-34584\n# For the Kruskal-Wallis test\nqiime diversity alpha-group-significance \\\n--i-alpha-diversity shannon_vector.qza \\\n--m-metadata-file ../metadata.file.txt \\\n--o-visualization shannon-group-significance.kw.qzv\n# For the ranked Spearman test\nqiime diversity alpha-correlation \\\n--i-alpha-diversity shannon_vector.qza \\\n--m-metadata-file ../metadata.file.txt \\\n--o-visualization shannon-group-significance.rs.qzv",
+    "crumbs": [
+      "Analysis",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Alpha diversity statistical analysis</span>"
+    ]
+  },
+  {
+    "objectID": "alpha.html#alpha-diversity-run",
+    "href": "alpha.html#alpha-diversity-run",
+    "title": "14  Alpha diversity statistical analysis",
+    "section": "",
+    "text": "Parameters\n\n\n\n\n\nAlthough we have used two different commands they both have the same parameters.\n\n--i-alpha-diversity: Input artifact file containing the alpha diversity vectors (values).\n--m-metadata-file: Metadata file for our samples.\n--o-visualization: Output visualisation artifact containing the box plots and statistical table.\n\nQIIME2 docs on qiime diversity alpha-group-significance\nQIIME2 docs on qiime diversity alpha-correlation",
+    "crumbs": [
+      "Analysis",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Alpha diversity statistical analysis</span>"
+    ]
+  },
+  {
+    "objectID": "alpha.html#alpha-diversity-visualise",
+    "href": "alpha.html#alpha-diversity-visualise",
+    "title": "14  Alpha diversity statistical analysis",
+    "section": "14.2 Alpha diversity: visualise",
+    "text": "14.2 Alpha diversity: visualise\n\n\n\n\n\nLoad the produced files (shannon-group-significance.kw.qzv & shannon-group-significance.rs.qzv) into QIIME2 view using 2 firefox tabs. At this point I will remind you to have only one firefox window open which is to be left open. Also make sure to close tabs you don’t need any more (always leaving one open).\nAt the top of both the outputs is a drop down menu labelled “Column” that can be used to display the plot and stats of your chosen metadata grouping. As there was only one numeric column (Floors) there will only be one option in the Ranked Spearman output.\n\nKruskal-Wallis\nThe Kruskal-Wallis (shannon-group-significance.kw.qzv) visualisation artifact contains:\n\nAlpha Diversity Boxplots: Displays the alpha diversity values plotted as box plots comparing the chosen metadata column.\nKruskal-Wallis (all groups): Displays the stats for the all groups comparison.\n\nThese stats will be different to the pairwise comparisons if there are more than 2 groups.\n\nKruskal-Wallis (pairwise): Displays the stats for the all the pairwise group comparison.\n\nTo determine if there is a statistical difference between the groups it is best to look at the q-value/s in the pairwise table. The q-value is in essence the multiple comparison corrected p-value. As there is only one pairwise comparison in each of the 2 categorical metadata groupings the q-value is the same as the p-value (no multiple testing carried out).\nExample with more groups in the metadata columns\n\n\nRanked Spearman\nThe Ranked Spearman (shannon-group-significance.rs.qzv) visualisation artifact contains:\n\nPlot: This plots the alpha diversity values as a scatterplot.\n\nThe x-axis contains the numeric values form the metadata.\nThe y-axis contains the alpha diversity values.\n\nStats table: The Spearman ranked correlation statistics table.\n\nYou can look at the p-value to determine if there is a statistical significant correlation between the numeric category and the alpha diversity metric.\n\n\n14.2.1 Alpha diversity: MCQs\n\n\n\n\n\n\nIs there a statistical significance (q-value &lt;0.05) when comparing the Locations (Corridor vs Toilet) when using Shannon diversity?\n\n Yes No\n\n\n\nIs there a statistical significance (q-value &lt;0.05) when comparing the Places (Entrance vs MainBuilding) when using Shannon diversity?\n\n Yes No\n\n\n\nIs there a statistical significance (P-value &lt;0.05) when comparing the Floors (1 vs 2 vs 3) when using Shannon diversity? ?\n\n Yes No\n\n\nFor the below questions you will need to run some more qiime diversity alpha-group-significance and qiime diversity alpha-correlation. When creating and running these commands ensure you are giving the input and output artifacts the correct names.\nIf you are are having issue knowing how to run the commands you can look at the box below for the commands.\n\n\nAlpha diversity stats commands\n\n\n# Q4: Observed features of Locations\nqiime diversity alpha-group-significance \\\n--i-alpha-diversity observed_features_vector.qza \\\n--m-metadata-file ../metadata.file.txt \\\n--o-visualization observed-features-group-significance.kw.qzv\n# Q5: Evenness of Locations\nqiime diversity alpha-group-significance \\\n--i-alpha-diversity evenness_vector.qza \\\n--m-metadata-file ../metadata.file.txt \\\n--o-visualization evenness-group-significance.kw.qzv\n# Q6: Faith's PD of Floors\nqiime diversity alpha-correlation \\\n--i-alpha-diversity faith_pd_vector.qza \\\n--m-metadata-file ../metadata.file.txt \\\n--o-visualization faith-pd-group-significance.rs.qzv\n\n\n\nIs there a statistical significance (q-value &lt;0.05) when comparing the Locations (Corridor vs Toilet) when using observed features?\n\n Yes No\n\n\n\nIs there a statistical significance (q-value &lt;0.05) when comparing the Places (Entrance vs MainBuilding) when using evenness?\n\n Yes No\n\n\n\nIs there a statistical significance (P-value &lt;0.05) when comparing the Floors (1 vs 2 vs 3) when using Faith’s PD?\n\n Yes No",
+    "crumbs": [
+      "Analysis",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Alpha diversity statistical analysis</span>"
+    ]
+  },
+  {
+    "objectID": "alpha.html#alpha-diversity-summary",
+    "href": "alpha.html#alpha-diversity-summary",
+    "title": "14  Alpha diversity statistical analysis",
+    "section": "14.3 Alpha diversity: summary",
+    "text": "14.3 Alpha diversity: summary\n\n\n\n\n\nWe have viewed alpha diversity output but unfortunately found no significant differences between groups. Hopefully in your future projects you will have more samples and more luck. Even though there was no significance difference we could see some patterns in the box plots such as the diversity being higher in one group than an other.\nIn the next chapter we will look at the beta diversity output and carry out some more statistics.",
+    "crumbs": [
+      "Analysis",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Alpha diversity statistical analysis</span>"
+    ]
+  },
+  {
+    "objectID": "beta.html",
+    "href": "beta.html",
+    "title": "15  Beta diversity statistical analysis",
+    "section": "",
+    "text": "15.1 Beta diversity: PCoA\nWe’ll now carry out statistical analysis of the beta diversity ordination plots. We’ll use ‘PERMANOVA’ analysis to determine if the separation of samples by metadata groups has statistical significance or if it may have just originated by chance.\nBefore running some statistical analysis let’s look at one of the PCoA plots created in the the qiime diversity core-metrics-phylogenetic command.\nWe are able to visually separate these two groups in the plot, especially on Axis 2. However, will some statistics back this up?",
+    "crumbs": [
+      "Analysis",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Beta diversity statistical analysis</span>"
+    ]
+  },
+  {
+    "objectID": "beta.html#beta-diversity-pcoa",
+    "href": "beta.html#beta-diversity-pcoa",
+    "title": "15  Beta diversity statistical analysis",
+    "section": "",
+    "text": "Open the file weighted_uinifrac_emperor.qzv in QIIME2 view.\nSet the “Select a Color Category” drop down to “Location”.\nClicking and dragging on the plot, manipulate your view of the 3-D plot until you separate the “Corridor” and “Toilet” samples.",
+    "crumbs": [
+      "Analysis",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Beta diversity statistical analysis</span>"
+    ]
+  },
+  {
+    "objectID": "beta.html#beta-diversity-run",
+    "href": "beta.html#beta-diversity-run",
+    "title": "15  Beta diversity statistical analysis",
+    "section": "15.2 Beta diversity: run",
+    "text": "15.2 Beta diversity: run\n\n\n\n\n\nFor our first ‘PERMANOVA’ analysis we will use the weighted_unifrac_distance_matrix.qza file. It contains all the sample pairwise weighted unifrac dissimilarity distances.\nThe ‘Location’ metadata column with the weighted UniFrac metric will be used as there appears to be a separation between the Corridor and Toilet samples.\n\nqiime diversity beta-group-significance \\\n--i-distance-matrix weighted_unifrac_distance_matrix.qza \\\n--m-metadata-file ../metadata.file.txt \\\n--m-metadata-column Location \\\n--p-method permanova \\\n--p-pairwise \\\n--p-permutations 999 \\\n--o-visualization weighted-unifrac-significance.location.qzv\n\n\nParameters\n\n\n\n\n\n\n--i-distance-matrix: Input artifact files containing the beta diversity values.\n--m-metadata-file: Metadata file for our samples.\n--m-metadata-column: Metadata column within the metadata file to use for the statistical comparison.\n--p-method: The group significance test to be applied.\n\npermanova is the default. anosim and permdisp are the other 2 options.\n\n--p-pairwise: This means all pairwise tests between all pairs of groups in addition to the test across all groups will be carried out.\n\nThe other parameter choice is --p-no-pairwise meaning only the test across all groups will be carried out. This can be used if there are a lot of groups in the metadata column that may make cause the command to take too long to run.\n\n--p-permutations: The number of permutations to run when computing p-values.\n\nThe default is 999.\n\n--o-visualization: The output artifact containing the visualisation.\n\nQIIME2 docs on qiime diversity beta-group-significance",
+    "crumbs": [
+      "Analysis",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Beta diversity statistical analysis</span>"
+    ]
+  },
+  {
+    "objectID": "beta.html#beta-diversity-visualise",
+    "href": "beta.html#beta-diversity-visualise",
+    "title": "15  Beta diversity statistical analysis",
+    "section": "15.3 Beta diversity: visualise",
+    "text": "15.3 Beta diversity: visualise\n\n\n\n\n\nLoad the resulting visualisation (weighted-unifrac-significance.location.qzv) file in QIIME2 view. You will see the following sections:\n\nOverview: An overview of the statistical analysis for the metadata column.\nGroup significance plot: These boxplots represent all the pairwise distances between the samples in the specified groups.\n\nExample: Distances to Corridor plot\n\nCorridor boxplot: This boxplot represents all the pairwise distances within the Corridor samples. If you had 3 corridor samples (C1-3) the boxplot would consist of the distances between C1-C2, C1-C3, and C2-C3.\nToilet boxplot: This boxplot represents the pairwise distances between all the corridor samples and toilet samples. If you had 3 corridor samples (C1-3) and 2 toilet samples (T1-2) the boxplot would consist of the distances between C1-T1, C1-T2, C2-T1, C2-T2, C3-T1, and C3-T2.\n\nWith these plots you can see if the distances within a group are smaller than the distances between that group and other groups.\n\nPairwise results: This section shows the statistical results comparing the different groups in pairwise fashion. The best values to look at are:\n\nSample size: Good to determine if there are enough samples for statistical strength.\nq-value: Always go for q-values over p-values.\n\n\nExample with more groups in the metadata column\n\n15.3.1 Beta diversity: MCQs\n\n\n\n\n\nAttempt the below questions.\nNote: You will need to run the qiime diversity beta-group-significance with different options and view the new files to answer some of the questions.\n\nIs there a significant difference (q-value &lt;0.05) between Corridor and Toilet (Location) for the weighted unifrac distances when using PERMANOVA?\n\n Yes No\n\n\n\nWhich sample group, Corridor or Toilet, has larger weighted unifrac distances within the group? I.e. which boxplot has the IQR with the largest values: “Distances to Corridor” - “Corridor” box plot, or “Distances to Toilet”, “Toilet” box plot?\n\n Corridor Toilet\n\n\n\nIn the weighted unifrac distances “Distances to Corridor” box plots, which box plot has lower values?\n\n Corridor Toilet\n\n\n\nIs there a significant difference (q-value &lt;0.05) between Corridor and Toilet (Location) for the Bray Curtis distances when using PERMANOVA?\n\n Yes No\n\n\n\nIs there a significant difference (q-value &lt;0.05) between Entrance and MainBuilding (Place) for the Unweighted Unifrac distances when using ANOSIM?\n\n Yes No\n\n\n\n\n15.3.2 Beta diversity: summary\n\n\n\n\n\nViewing the beta diversity ordination plots and the statistical output we can see there is a difference between the Corridor and Toilet samples. However, there does not appear to be a difference between the Entrance and MainBuilding samples from our quick look.\nAdditionally, the distances within the Corridor samples are smaller than the distances within the Toilet samples. This indicates that the Corridor samples have less variation than the Toilet samples.\nIf you want to carry out multi-way ADONIS tests you can use the qiime diversity adonis plugin.\nWe know there is a difference between Corridor and Toilet samples, but are there particular organisms associated with this difference? We are going to try to determine that in the next chapter.",
+    "crumbs": [
+      "Analysis",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Beta diversity statistical analysis</span>"
+    ]
+  },
+  {
+    "objectID": "diff_abund.html",
+    "href": "diff_abund.html",
+    "title": "16  Differential abundance analysis",
+    "section": "",
+    "text": "16.1 Taxa collapse\nThe ANCOM-BC method aims to identify differentially abundant taxa between sample groups. It is an improvement of the original ANCOM method but with added bias correction. This bias correction aims to account for the bias caused by the difference in sampling/depth across the samples.\nDifferential abundance analysis aims to detect features (ASVs, taxa, etc.) that have different abundances between groups. An example of its use is to detect organisms in high abundance in diseased states versus healthy states. This helps determine what are the disease causing organisms. However, it may also detect organisms that are able to survive in the environment rather than those that cause the difference in environment.\nIf you are still in ‘dada2-diversity-34584’ directory, please remember to move out:\nFirst, we need to collapse the ASVs into taxa. This is done as seeing which ASVs are differentially abundant with no taxonomic information is not very useful. Let us choose Greengenes2 level 5 which equates to family.\nqiime taxa collapse \\\n--i-table table-dada2.qza \\\n--i-taxonomy taxonomy.sklearn.qza \\\n--p-level 5 \\\n--o-collapsed-table table-l5.qza",
+    "crumbs": [
+      "Analysis",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Differential abundance analysis</span>"
+    ]
+  },
+  {
+    "objectID": "diff_abund.html#taxa-collapse",
+    "href": "diff_abund.html#taxa-collapse",
+    "title": "16  Differential abundance analysis",
+    "section": "",
+    "text": "Parameters\n\n\n\n\n\n\n--i-table: Input artifact containing the abundance table (non-rarefied) for the identified variants.\n--i-taxonomy: Input artifact containing the taxonomic classifications of the ASVs.\n--p-level: The taxonomic level at which the features should be collapsed.\n\nIn this case the level refers to family. This can be checked via the taxonomy bar plot artifact\n\n--o-collapsed-table: Output artifact containing the abundance table for the specified taxa level.\n\nQIIME2 docs on qiime taxa collapse",
+    "crumbs": [
+      "Analysis",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Differential abundance analysis</span>"
+    ]
+  },
+  {
+    "objectID": "diff_abund.html#ancom-bc2-analysis",
+    "href": "diff_abund.html#ancom-bc2-analysis",
+    "title": "16  Differential abundance analysis",
+    "section": "16.2 ANCOM-BC2 analysis",
+    "text": "16.2 ANCOM-BC2 analysis\n\n\n\n\n\nFor our analysis we will use ANCOM-BC2. ANCOM-BC2 extends and efines ANCOM-BC but it is very similar with the same output stats and visualistions.\nWith our family based abundance table we can carry out ANCOM-BC2 to produce the differentials file.\n\nqiime composition ancombc2 \\\n--i-table table-l5.qza \\\n--m-metadata-file metadata.file.txt \\\n--p-fixed-effects-formula Location \\\n--o-ancombc2-output l5-abc2-Location.qza\n\n\nParameters\n\n\n\n\n\n\n--i-table: Input artifact containing the abundance table (non-rarefied) we want to carry out ANCOM-BC on.\n--m-metadata-file: Metadata file for our samples.\n--p-fixed-effects-formula: A formula for how the microbial absolute abundances for each taxon depend on the fixed effects of variables within the metadata.\n\nIn this case we are specifying the metadata column, Location, within the metadata file to use for the statistical analysis. We will therefore see if there is any differentially abundant features between Corridor and Toilet.\nMultiple metadata columns and reference groups can be used with an example in the documentation.\n\n--o-ancombc2-output: Output artifact containing the estimated log fold changes and their standard errors for the variables included in the mixed effects model. This will be used to produce visualisation artifacts.\n\nQIIME2 docs on qiime composition ancombc2",
+    "crumbs": [
+      "Analysis",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Differential abundance analysis</span>"
+    ]
+  },
+  {
+    "objectID": "diff_abund.html#ancom-bc2-tabulate",
+    "href": "diff_abund.html#ancom-bc2-tabulate",
+    "title": "16  Differential abundance analysis",
+    "section": "16.3 ANCOM-BC2 tabulate",
+    "text": "16.3 ANCOM-BC2 tabulate\n\n\n\n\n\nNext we can create a visualisation artifact containing tabular views of the ANCOM-BC output.\n\nqiime composition tabulate \\\n--i-data l5-abc2-Location.qza \\\n--o-visualization l5-abc2-Location.qzv\n\n\nParameters\n\n\n\n\n\n\n--i-data: Input artifact files containing the calculated differentials.\n--o-visualization: The output artifact containing the tabular visualisations.\n\nQIIME2 docs on qiime composition tabulate\n\n\n16.3.1 ANCOM-BC2 tabulate: visualise\n\n\n\n\n\nLoad the resulting visualisation (l5-ancombc-Location.qzv) file in QIIME2 view.\nThere are tabs for the tables of five different metrics. These tables have a column for:\n\nThe intercept which can be ignored by most, as we will do\nThe value of the non reference group compared to the reference group.\n\nIn this case the program chose the reference group as the first group in alphabetical order (Location::Corridor).\n\n\nChange reference group to Toilet\n\nFor your interest, you could choose Toilet as the reference group by running the below command.\n\nqiime composition ancombc2 \\\n--i-table table-l5.qza \\\n--m-metadata-file metadata.file.txt \\\n--p-fixed-effects-formula Location \\\n--o-ancombc2-output l5-ancombc-Location-Toilet.qza \\\n--p-reference-levels Location::Toilet\n\n\n\nlfc: This contains the log (natural log) fold changes with respect to the reference group.\n\nFor example The values for LocationToilet would equal LFC(Toilet - Corridor).\nA positive value means the abundances are higher in the comparison group (Toilet) and lower in the ref (Corridor).\nA negative value means the abundances are lower in the comparison group (Toilet) and higher in the ref (Corridor).\nThe intercept value is the grand mean and is likely not of interest.\n\np_val: The P-value.\nq_val: The Q-value.\n\nValues lower than 0.05 indicate the feature (taxon) is differentially abundant between the reference and comparison group.\n\nse: The standard error for the LFC values.\nw: The W statistic.\n\nLFC value divided by the standard error.\nThe further away from 0 this value is the more significant the feature is differentially abundant between groups.",
+    "crumbs": [
+      "Analysis",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Differential abundance analysis</span>"
+    ]
+  },
+  {
+    "objectID": "diff_abund.html#ancom-bc2-bar-plots",
+    "href": "diff_abund.html#ancom-bc2-bar-plots",
+    "title": "16  Differential abundance analysis",
+    "section": "16.4 ANCOM-BC2 bar plots",
+    "text": "16.4 ANCOM-BC2 bar plots\n\n\n\n\n\nNext we can create a visualisation artifact containing bar plots of the ANCOM-BC2 output.\n\nqiime composition ancombc2-visualizer \\\n--i-data l5-abc2-Location.qza \\\n--o-visualization l5-abc2-Location-barplot.qzv\n\n\nParameters\n\n\n\n\n\n\n--i-data: Input artifact file containing the calculated differentials.\n--o-visualization: The output artifact containing the bar plot visualisations.\n\nQIIME2 docs on qiime composition ancombc2-visualizer\n\n\n16.4.1 ANCOM-BC2 bar plots: visualise\n\n\n\n\n\nLoad the resulting visualisation (l5-abc2-Location-barplot.qzv) file in QIIME2 view.\nThis contains one large bar plot. This displays the LFC values (x-axis) against the features found as differentially abundant (y-axis). The LFC bars also display their standard error as black lines.\nReminder: Just like in the tabular visualisation, positive values are in higher abundance in the comparison group (Toilet) compared to the reference group (Corridor). I.e. positive values are enriched in the comparison group compared to the reference group.\nYou can hover over a bar to view more details on the biomarker (differentially abundant feature).",
+    "crumbs": [
+      "Analysis",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Differential abundance analysis</span>"
+    ]
+  },
+  {
+    "objectID": "diff_abund.html#ancom-bc2-mcqs",
+    "href": "diff_abund.html#ancom-bc2-mcqs",
+    "title": "16  Differential abundance analysis",
+    "section": "16.5 ANCOM-BC2: MCQs",
+    "text": "16.5 ANCOM-BC2: MCQs\n\n\n\n\n\nAttempt the below MCQs using the table and bar plot visualisation files.\nNote: The bar plot is not very user friendly and you will most likely need to zoom out to see the whole name of the taxa when hovering over a bar.\n\nWhich family has the highest positive LFC value? I.e. The family with the highest enrichment in Toilet (comparison) compared to Corridor (reference).\n\n Azospirillaceae_507917 Clostridiaceae_222000 Gemellaceae\n\n\n\nWhich family has the lowest negative LFC value? I.e. The family with the highest enrichment in Corridor (reference) compared to Toilet (comparison).\n\n Azospirillaceae_507917 Clostridiaceae_222000 Gemellaceae\n\n\n\nWhich family has a W statistic of -1.728954?\n\n Azospirillaceae_507917 Clostridiaceae_222000 Gemellaceae\n\n\nRun ANCOM-BC analysis for genus level (level 6). You will have to start from the qiime taxa collapse command. You can press the up arrow key to go to previous commands and edit them. If you do this remember to change the input and output options. Try running these commands yourself before looking at the contents of the below box.\n\n\nL6 ANCOM commands\n\n\n#Collapse taxa\nqiime taxa collapse \\\n--i-table table-dada2.qza \\\n--i-taxonomy taxonomy.sklearn.qza \\\n--p-level 6 \\\n--o-collapsed-table table-l6.qza\n#ANCOM-BC\nqiime composition ancombc2 \\\n--i-table table-l6.qza \\\n--m-metadata-file metadata.file.txt \\\n--p-fixed-effects-formula Location \\\n--o-ancombc2-output l6-abc2-Location.qza\n#Tabulate\nqiime composition tabulate \\\n--i-data l6-abc2-Location.qza \\\n--o-visualization l6-abc2-Location.qzv\n#Bar plots\nqiime composition ancombc2-visualizer \\\n--i-data l6-abc2-Location.qza \\\n--o-visualization l6-abc2-Location-barplot.qzv\n\n\n\nWhich genus has the highest positive LFC value? I.e. The genus with the highest enrichment in Toilet (comparison) compared to Corridor (reference).\n\n Clostridium_T Dialister_37762 Hymenobacter_910554\n\n\n\nWhich genus has the 2nd lowest negative LFC value? I.e. The genus with the 2nd highest enrichment in Corridor (reference) compared to Toilet (comparison).\n\n Clostridium_T Dialister_37762 Hymenobacter_910554\n\n\n\nWhich genus has a standard error of 0.343097?\n\n Clostridium_T Dialister_37762 Hymenobacter_910554\n\n\nRun ANCOM analysis to compare the family abundances between the 2 places (Entrance vs MainBuilding). We have already collapsed the taxa. Therefore you can rerun the commands from the qiime composition ancombc step with changed options. Try running these commands yourself before looking at the contents of the below box.\n\n\nFamily ANCOM analysis with Place metadata comman\n\n\n#ANCOM-BC\nqiime composition ancombc2 \\\n--i-table table-l5.qza \\\n--m-metadata-file metadata.file.txt \\\n--p-fixed-effects-formula Place \\\n--o-ancombc2-output l5-abc2-Place.qza\nqiime composition tabulate \\\n--i-data l5-abc2-Place.qza \\\n--o-visualization l5-abc2-Place.qzv\n#Bar plots\nqiime composition ancombc2-visualizer \\\n--i-data l5-abc2-Place.qza \\\n--o-visualization l5-abc2-Place-barplot.qzv\n\n\n\nWhich family has the 3rd highest positive LFC value? I.e. The family with the third highest enrichment in Main building (comparison) compared to Entrance (reference).\n\n Listeriaceae Rhodospirillaceae Solirubrobacteraceae\n\n\n\nWhich family has the 2nd lowest negative LFC value? I.e. The family with the 2nd highest enrichment in Entrance (reference) compared to Main building (comparison).\n\n Listeriaceae Rhodospirillaceae Solirubrobacteraceae\n\n\n\nWhich family has a LFC of -1.162399\n\n Listeriaceae Rhodospirillaceae Solirubrobacteraceae",
+    "crumbs": [
+      "Analysis",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Differential abundance analysis</span>"
+    ]
+  },
+  {
+    "objectID": "diff_abund.html#ancom-bc-summary",
+    "href": "diff_abund.html#ancom-bc-summary",
+    "title": "16  Differential abundance analysis",
+    "section": "16.6 ANCOM-BC: summary",
+    "text": "16.6 ANCOM-BC: summary\n\n\n\n\n\nWe have detected biomarkers when comparing the 2 locations, Corridor and Toilet. This matches the fact we saw a statistical difference between the beta diversity distances of these two groups. The family Clostridiaceae was found to be in higher abundance in the Toilet samples. This makes biological sense as this family is known to exist within the human gastrointestinal tract.\nThat is the last of the analysis. There is only one more chapter on future considerations.",
+    "crumbs": [
+      "Analysis",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Differential abundance analysis</span>"
+    ]
+  },
+  {
+    "objectID": "final.html",
+    "href": "final.html",
+    "title": "17  Final consideration",
+    "section": "",
+    "text": "Are the results you obtained with this pipeline making any sense? In a real scenario, you (as the owner of the dataset) are the one with the deepest knowledge of the dataset you are analysing, so it is upon you to answer this question. This answer needs to be inferred by gathering all the information you can on the samples, from literature or biochemical. If the answer is ‘no’, you can consider the following points.\nAre there any missing taxa you know should be there? These taxa may be present but are not being detected for a few reasons, first of all, are these represented in the taxonomical database you are using? If no, you should try with a different one (Greengenes2 or Silva). If they are, you can try with different taxonomical assignment methods. If this still does not work, you can change the method to pick up the representative sequence and/or the clustering at the earlier stages of the analysis.\nThe failure could be right at the beginning of the project design. It is worth checking if the PCR primers you are using can amplify these species. Are the primers known to impose bias on the community you are amplifying? Are the primers unable to amplify some taxon whose 16S rRNA sequences are too distant from the rest of the community? The literature may be able to help you on this topic.\nIf you are happy with the composition, you can then explore the ecological differences among your samples. For this there are other analyses you may want to approach including:\n\nInferring ecological interaction networks (SPIEC-EASI).\nMore statistical analyses with STAMP.\nOr you can import your results in R to analyse them with Phyloseq. We have workshop on this, check our training webpage to see if it is open for registration.\n\nCONGRATULATIONS YOU HAVE FINISHED THE ANALYSIS! If you have still time available you can move onto the Supplemental materials.",
+    "crumbs": [
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Final consideration</span>"
+    ]
+  },
+  {
+    "objectID": "appendix.html",
+    "href": "appendix.html",
+    "title": "Appendix B — NEOF",
+    "section": "",
+    "text": "C Resources\nNEOF is a centre of excellence that allows the UK to maintain and develop its world-leading position in environmental omics.",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>B</span>  <span class='chapter-title'>NEOF</span>"
+    ]
+  },
+  {
+    "objectID": "appendix.html#suggested-readings",
+    "href": "appendix.html#suggested-readings",
+    "title": "Appendix B — NEOF",
+    "section": "C.1 Suggested readings",
+    "text": "C.1 Suggested readings\nThe QIIME2 tutorials page contains many useful protocols and possible usage for these scripts (https://docs.qiime2.org/2024.10/tutorials/).\nThe QIIME scripts collection (http://qiime.org/scripts/index.html) includes many other useful scripts that we have not described, each script with its own description and tips for using it. We encourage you to explore this resource.\nDiversity of 16S rRNA Genes within Individual Prokaryotic Genomes Anna Y. Pei, William E. Oberdorf, Carlos W. Nossa, Ankush Agarwal, Pooja Chokshi, Erika A. Gerz, Zhida Jin, Peng Lee, Liying Yang, Michael Poles, Stuart M. Brown, Steven Sotero, Todd DeSantis, Eoin Brodie, Karen Nelson, and Zhiheng Pei (2010) APPLIED AND ENVIRONMENTAL MICROBIOLOGY.\nhttp://www.ncbi.nlm.nih.gov/pmc/articles/PMC2893482/\nAnalysis, Optimization and Verification of Illumina- Generated 16S rRNA Gene Amplicon Surveys Michael C. Nelson, Hilary G. Morrison, Jacquelynn Benjamino, Sharon L. Grim, Joerg Graf. (2014) PlosONE\nhttp://journals.plos.org/plosone/article?id=10.1371/journal.pone.0094249\nInterpreting 16S metagenomic data without clustering to achieve sub-OTU resolution Mikhail Tikhonov, Robert W Leach and Ned S Wingreen (2015) ISME http://www.nature.com/ismej/journal/v9/n1/full/ismej2014117a.html\nDe novo clustering methods outperform reference-based methods for assigning 16S rRNA gene sequences to operational taxonomic units Sarah L. Westcott and Patrick D. Schloss (2015) PeerJ\nhttp://www.ncbi.nlm.nih.gov/pmc/articles/PMC4675110/\nTo rarefy or not to rarefy: robustness and efficiency trade-offs of rarefying microbiome data, Johnny Hong, Ulas Karaoz, Perry de Valpine, William Fithian (2022) Oxford academic Bioinformatics\nhttps://academic.oup.com/bioinformatics/article/38/9/2389/6536959\nWaste Not, Want Not: Why Rarefying Microbiome Data Is Inadmissible. Paul J. McMurdie, Susan Holmes (2014) Plos ONE.\nhttp://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1003531\nNormalization and microbial differential abundance strategies depend upon data characteristics. Sophie Weiss, Zhenjiang Zech Xu, Shyamal Peddada, Amnon Amir, Kyle Bittinger, Antonio Gonzalez, Catherine Lozupone, Jesse R. Zaneveld, Yoshiki Vázquez-Baeza, Amanda Birmingham, Embriette R. Hyde and Rob Knight (2017) Microbiome\nhttps://microbiomejournal.biomedcentral.com/articles/10.1186/s40168-017-0237-y\nApplication of multivariate statiastical techniques in microbial ecology. Paliy O, Shankar V (2016) Molecular Ecology\nhttp://onlinelibrary.wiley.com/doi/10.1111/mec.13536/abstract\nExact sequence variants should replace operational taxonomic units in marker-gene data analysis. Benjamin J Callahan, Paul J McMurdie & Susan P Holmes (2017).\nhttps://www.nature.com/articles/ismej2017119\nOptimizing taxonomic classification of marker gene amplicon sequences Nicholas A Bokulich, Benjamin D Kaehler, Jai Ram Rideout, Matthew Dillon, Evan Bolyen, Rob Knight, Gavin A. Huttley, J. Gregory Caporaso\nhttps://microbiomejournal.biomedcentral.com/articles/10.1186/s40168-018-0470-z\nDenoising the Denoisers: An independent evaluation of microbiome 3 sequence error-correction methods. Nearing Jacob, Douglas Gavin, Comeau Andre, Langille Morngan\nhttps://peerj.com/articles/5364/\nCompositional data analysis of the microbiome: fundamentals, tools, and challenges. Tsilimigras, M.C. and Fodor, A.A.\nhttps://www.sciencedirect.com/science/article/pii/S1047279716300722",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>B</span>  <span class='chapter-title'>NEOF</span>"
+    ]
+  },
+  {
+    "objectID": "appendix.html#other-useful-resources",
+    "href": "appendix.html#other-useful-resources",
+    "title": "Appendix B — NEOF",
+    "section": "C.2 Other useful resources",
+    "text": "C.2 Other useful resources\nA list of very useful site to look at for questions, suggestion and protocols\nQIIME2 forum: https://forum.qiime2.org\nSEQanswers: http://seqanswers.com\nResearchGate: https://www.researchgate.net/topics",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>B</span>  <span class='chapter-title'>NEOF</span>"
+    ]
+  },
+  {
+    "objectID": "appendix.html#references",
+    "href": "appendix.html#references",
+    "title": "Appendix B — NEOF",
+    "section": "C.3 References",
+    "text": "C.3 References\n\nAitchison J., (1982). The statistical analysis of compositional data. Journal of the Royal Statistical Society. Series B (Methodological), pp.139-177.\nCaporaso, J. G. et al. Global patterns of 16S rRNA diversity at a depth of millions of sequences per sample. Proc Natl Acad Sci USA 108, 4516–4522 (2011)\nGloor GB, Macklaim JM, Pawlowsky-Glahn V, and Egozcue, JJ. (2017). Microbiome datasets are compositional: and this is not optional. Frontiers in microbiology, 8, p.2224.\nHugerth, L.W. and Andersson, A.F., 2017. Analysing microbial community composition through amplicon sequencing: from sampling to hypothesis testing. Frontiers in microbiology, 8, p.1561.\nPollock J, Glendinning L, Wisedchanwet T, and Watson M. The madness of microbiome: Attempting to find consensus “best practice” for 16S microbiome studies. (2018) Appl Env Microbiology\nRivers, A.R., Weber, K.C., Gardner, T.G., Liu, S. and Armstrong, S.D., 2018. ITSxpress: Software to rapidly trim internally transcribed spacer sequences with quality scores for marker gene analysis. F1000Research, 7.\nShannon, C.E., 1948. A mathematical theory of communication. Bell system technical journal, 27(3), pp.379-423.\nWeiss S, Zech Xu ZZ, Peddada S, Amir A, Bittinger K, Gonzalez A, Lozupone C, Zaneveld JR, Vázquez-Baeza Y, Birmingham A, Hydev ER, and Knight R. Normalization and microbial differential abundance strategies depend upon data characteristics. (2017) Microbiome. 3;5(1):27\nWerner JJ, Koren O, Hugenholtz P, DeSantis TZ, Walters WA, Caporaso JG, Angenent LT, Knight R, Ley RE. Impact of training sets on classification of high-throughput bacterial 16s rRNA gene surveys. (2012) ISME J. 6(1):94-103.\nYarza, P., Yilmaz, P., Pruesse, E., Glöckner, F.O., Ludwig, W., Schleifer, K.H., Whitman, W.B., Euzéby, J., Amann, R. and Rosselló-Móra, R., 2014. Uniting the classification of cultured and uncultured bacteria and archaea using 16S rRNA gene sequences. Nature Reviews Microbiology, 12(9), p.635.\n\nCutadapt\nMartin M. Cutadapt removes adapter sequences from high-throughput sequencing reads. EMBnet.journal, 17(1):10-12, May 2011.\nQIIME2 (Quantative Insights Into Microbial Ecology)\nBolyen E, Rideout JR, Dillon MR, Bokulich NA, Abnet C, Al-Ghalith GA, Alexander H, Alm EJ, Arumugam M, Asnicar F, Bai Y, Bisanz JE, Bittinger K, Brejnrod A, Brislawn CJ, Titus Brown C, Callahan BJ,Caraballo-Rodríguez AM, Chase J, Cope E, Da Silva R, Dorrestein PC, Douglas GM, Durall DM, Duvallet C, Edwardson CF, Ernst M, Estaki M, Fouquier J, Gauglitz JM, Gibson DL, Gonzalez A, Gorlick K, Guo J, Hillmann B, Holmes S, Holste H, Huttenhower C, Huttley G, Janssen S, Jarmusch AK, Jiang L, Kaehler B, Kang K, Keefe CR, Keim P, Kelley ST, Knights D, Koester I, Kosciolek T, Kreps J, Langille MGI, Lee J, Ley R, Liu Y, Loftfield E, Lozupone C, Maher M, Marotz C, Martin BD, McDonald D, McIver LJ, Melnik AV, Metcalf JL, Morgan SC, Morton J, Naimey AT, Navas-Molina JA, Nothias LF, Orchanian SB, Pearson T, Peoples SL, Petras D, Preuss ML, Pruesse E, Rasmussen LB, Rivers A, Robeson MS, Rosenthal P, Segata N, Shaffer M, Shiffer A, Sinha R, Song SJ, Spear JR, Swafford AD, Thompson LR, Torres PJ, Trinh P, Tripathi A, Turnbaugh PJ, Ul-Hasan S, van der Hooft JJJ, Vargas F, Vázquez-Baeza Y, Vogtmann E, von Hippel M, Walters W, Wan Y, Wang M, Warren J, Weber KC, Williamson CHD, Willis AD, Xu ZZ, Zaneveld JR, Zhang Y, Knight R, Caporaso JG (2018) QIIME 2: Reproducible, interactive, scalable, and extensible microbiome data science. PeerJ pre-prints\nhttps://www.nature.com/articles/s41587-019-0209-9\nBLAST\nAltschul S.F., Gish W., Miller W., Myers E.W. and Lipman D.J. (1990). Basic local alignment search tool. J. Mol. Biol. 215: 403-410.\nhttp://blast.ncbi.nlm.nih.gov/Blast.cgi\nBray-Curtis\nBray, J. R. and J. T. Curtis. (1957). An ordination of upland forest communities of southern Wisconsin. Ecological Monographs 27:325-349\nChao1\nChao, A. 1984. Non-parametric estimation of the number of classes in a population. Scandinavian Journal ofStatistics, 11:265-270. Colwell, R.K. and Coddington, J.A. 1994. Estimating terrestrial biodiversity through extrapolation. Philosophical Transactions of the Royal Society B: Biological Sciences, 345:101-118.\nDADA2\nCallahan BJ, McMurdie PJ, Rosen MJ, Han AW, Johnson AJA. DADA2: High-resolution sample inference from Illumina amplicon data. Nat Methods. 2016. 13, 581-583.\nGNEISS\nMorton JT, Sanders J, Quinn RA, McDonald D, Gonzalez A, Vázquez-Baeza Y, Navas-Molina JA, Song SJ, Metcalf JL, Hyde ER, Lladser M, Dorrestein PC, Knight R. (2017). Balance Trees Reveal Microbial Niche Differentiation mSystem 17;2(1)\nGreengenes\nDeSantis, T. Z., P. Hugenholtz, N. Larsen, M. Rojas, E. L. Brodie, K. Keller, T. Huber, D. Dalevi, P. Hu, and G. L. Andersen. (2006). Greengenes, a Chimera-Checked 16S rRNA Gene Database and Workbench Compatible with ARB. Appl Environ Microbiol 72:5069-72.\nFaith’s Phylogenetic Diversity (PD)\nFaith. 1992. Conservation evaluation and phylogenetic diversity. Biological Conservation 61: 1-10\nFaith DP and Baker AM. Phylogenetic diversity (PD) and biodiversity conservation: some bioinformatics challenges (2006) Evol. Bioinform. 2: 121–128.\nUniFrac\nLozupone, C.; Knight, R. (2005). “UniFrac: A New Phylogenetic Method for Comparing Microbial Communities”. Applied and Environmental Microbiology 71 (12): 8228–8235\nhttps://aem.asm.org/content/71/12/8228.short\nUniFrac\nLozupone, Hamady, Kelley & Knight. (2007). “Quantitative and qualitative (beta) diversity measures lead to different insights into factors that structure microbial communities.” Appl Environ Microbiol 73 (5): 1576-85\nANCOM-BC2\nLin, H., & Peddada, S. D. (2024). Multigroup analysis of compositions of microbiomes with covariate adjustments and repeated measures. Nature Methods, 21(1), 83-91.",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>B</span>  <span class='chapter-title'>NEOF</span>"
+    ]
+  },
+  {
+    "objectID": "appendix.html#mamba_install",
+    "href": "appendix.html#mamba_install",
+    "title": "Appendix B — NEOF",
+    "section": "D.1 Mamba installation and environment",
+    "text": "D.1 Mamba installation and environment\nMamba is a reimplementation of conda. It is a great tool for installing bioinformatic packages including R packages.\nMamba github: https://github.com/mamba-org/mamba\nThe best way to use Mamba is to install Miniforge. It has both Conda and Mamba commands.\nMiniforge installation: https://github.com/conda-forge/miniforge\nMamba guide: https://mamba.readthedocs.io/en/latest/user_guide/mamba.html\nTo create the mamba environment qiime2-amplicon-2025.10 run the below commands in your bash. You will need to have installed mamba first.\n\n#QIIME2\nconda env create \\\n  --name qiime2-amplicon-2025.10 \\\n  --file https://raw.githubusercontent.com/qiime2/distributions/refs/heads/dev/2025.10/amplicon/released/qiime2-amplicon-ubuntu-latest-conda.yml\n\nNote: You may want to install the most recent version of QIIME2. Please see the following page for installation instructions: https://library.qiime2.org/quickstart/amplicon.",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>B</span>  <span class='chapter-title'>NEOF</span>"
+    ]
+  },
+  {
+    "objectID": "appendix.html#alphamet",
+    "href": "appendix.html#alphamet",
+    "title": "Appendix B — NEOF",
+    "section": "E.1 Alpha diversity metrics",
+    "text": "E.1 Alpha diversity metrics\n\n\n\nAlpha diversity measures assess the diversity of each sample separately. Generally a higher value of these indexes/measures indicates higher diversity/evenness.\n\nE.1.1 Observed features\nThe observed number of features is defined as the number of distinct features, such as ASVs, within a sample.\nThe number of observed features can also be known as the feature richness of a sample. A sample with more present features than another would be said to be richer.\n\n\nE.1.2 Evenness\nHow evenly spread the abundances are across all present features.\n\nA sample with 4 ASVs, each with 25% relative abundance would be perfectly even.\nA sample with 4 ASVs, where one ASV has 97% abundance and the other 3 have 1%, would be highly uneven.\n\n\n\nE.1.3 Faith’s PD (phylogenetic diversity)\nFaith’s PD represents the minimum total branch length that covers all taxa within the sample on a phylogenetic tree (Faith, 1992). A smaller PD value indicates a reduced expected taxonomic diversity whilst a large PD value indicates a higher expected diversity.\nA sample with 10 ASVs could have a lower Faith’s PD than a sample with only 2 ASVs. This could occur if the 10 ASV sample only has ASVs from one genus whilst the 2 ASV samples consists of ASVs from 2 different Families.\n\n\n\n\n\nE.1.4 Simpson\nA measure of diversity based on number of features present and the relative abundance of each feature. If richness and evenness increase the diversity score increases.\nEquation: \\[\nD = 1 -\n{(\n\\frac\n{\\sum n{(n-1)}}\n{N{(N-1)}}\n)}\n\\]\n\nD = Simpson diversity index\nn = Abundance of feature\nN = Total feature abundance of sample\n\nThe values range from 0 (no diversity) to 1 (infinite diversity).\n\n\nE.1.5 Simpson evenness measure (simpson_e)\nThis is a measure of evenness based on the Simpson index. It ranges from 0 (lowest eveness) to 1 (complete evenness). It compares the calculated Simpson Index of a sample to its theoretical maximum if the sample was perfectly even but had the same amount of features.\nEquation: \\[\nE_D =\n\\frac{D}\n{D_m}\n\\]\n\nED = Simpson evenness measure\nD = Simpson diversity index\nDm = Max possible Simpson diveristy index given the number of features\n\n\n\nE.1.6 Shannon\nA measure of diversity where a higher number means higher diversity. Shannon’s index accounts for both abundance and evenness of the feaures present.\nEquation:\n\\[\nH =\n-\\sum_{i=1}^{n} p_i lnp_i\n\\]\n\nH = Shannon diversity index\np = n/N\nn = Abundance of feature\nN = Total feature abundance of sample",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>B</span>  <span class='chapter-title'>NEOF</span>"
+    ]
+  },
+  {
+    "objectID": "appendix.html#betamet",
+    "href": "appendix.html#betamet",
+    "title": "Appendix B — NEOF",
+    "section": "E.2 Beta diversity metrics",
+    "text": "E.2 Beta diversity metrics\n\n\n\nBeta diversity compares 2 samples at a time. This is measured in terms of dissimilarity:\n\nA lower score indicate the 2 samples are more similar.\nA higher score indicates the 2 samples are more dissimilar.\n\n\nE.2.1 Weighted and unweighted UniFrac distances\nThe UniFrac metric is a phylogenetic distance measure between two samples. It is defined as “the sum of the unshared branch lengths between two samples divided by the total branch length (shared + unshared) of two samples” (Lozupone and Knight, 2005). This results in calculating the fraction of the branch lengths unique to each sample (ie. the higher this value is, the more dissimilar two samples are). The entire phylogenetic tree created for all the sequences of all the analysed samples is used for this calculation.\n\nUnweighted UniFrac: Only considers feature presence/absence.\nWeighted UniFrac: Takes into account feature presence/absence & abundance. I.e. the value is weighted by the abundances.\n\n\n\nE.2.2 Bray-Curtis\nThe Bray-Curtis metric is a dissimilarity measure that can quantify the level of difference between two samples. Two identical samples would have a Bray-Curtis measure of 0 (i.e. they have 0 dissimilarity).\nThere are 2 versions but the one used by QIIME2 looks at the number of features shared by the 2 samples.\nEquation:\n\\[\nCBC = 1 –\n(\\frac{2c}\n{a + b})\n\\]\n\nc = # features present in both samples\na = # features present in sample a\nb = # features present in sample b",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>B</span>  <span class='chapter-title'>NEOF</span>"
+    ]
+  },
+  {
+    "objectID": "appendix.html#diversity-resources",
+    "href": "appendix.html#diversity-resources",
+    "title": "Appendix B — NEOF",
+    "section": "E.3 Diversity Resources",
+    "text": "E.3 Diversity Resources\nFor more diveristy measure please see: https://forum.qiime2.org/t/alpha-and-beta-diversity-explanations-and-commands/2282",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>B</span>  <span class='chapter-title'>NEOF</span>"
+    ]
+  },
+  {
+    "objectID": "neof.html",
+    "href": "neof.html",
+    "title": "Appendix A — NEOF",
+    "section": "",
+    "text": "NEOF is a centre of excellence that allows the UK to maintain and develop its world-leading position in environmental omics.\n\nNEOF website\nSubscribe to the NEOF email newsletter\nRegister for other NEOF workshops\nNEOF Bioinformatics resources",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>NEOF</span>"
+    ]
+  },
+  {
+    "objectID": "resources.html",
+    "href": "resources.html",
+    "title": "Appendix B — Resources",
+    "section": "",
+    "text": "B.1 Suggested readings\nThe QIIME2 tutorials page contains many useful protocols and possible usage for these scripts (https://docs.qiime2.org/2024.10/tutorials/).\nThe QIIME scripts collection (http://qiime.org/scripts/index.html) includes many other useful scripts that we have not described, each script with its own description and tips for using it. We encourage you to explore this resource.\nDiversity of 16S rRNA Genes within Individual Prokaryotic Genomes Anna Y. Pei, William E. Oberdorf, Carlos W. Nossa, Ankush Agarwal, Pooja Chokshi, Erika A. Gerz, Zhida Jin, Peng Lee, Liying Yang, Michael Poles, Stuart M. Brown, Steven Sotero, Todd DeSantis, Eoin Brodie, Karen Nelson, and Zhiheng Pei (2010) APPLIED AND ENVIRONMENTAL MICROBIOLOGY.\nhttp://www.ncbi.nlm.nih.gov/pmc/articles/PMC2893482/\nAnalysis, Optimization and Verification of Illumina- Generated 16S rRNA Gene Amplicon Surveys Michael C. Nelson, Hilary G. Morrison, Jacquelynn Benjamino, Sharon L. Grim, Joerg Graf. (2014) PlosONE\nhttp://journals.plos.org/plosone/article?id=10.1371/journal.pone.0094249\nInterpreting 16S metagenomic data without clustering to achieve sub-OTU resolution Mikhail Tikhonov, Robert W Leach and Ned S Wingreen (2015) ISME\nhttp://www.nature.com/ismej/journal/v9/n1/full/ismej2014117a.html\nDe novo clustering methods outperform reference-based methods for assigning 16S rRNA gene sequences to operational taxonomic units Sarah L. Westcott and Patrick D. Schloss (2015) PeerJ\nhttp://www.ncbi.nlm.nih.gov/pmc/articles/PMC4675110/\nTo rarefy or not to rarefy: robustness and efficiency trade-offs of rarefying microbiome data, Johnny Hong, Ulas Karaoz, Perry de Valpine, William Fithian (2022) Oxford academic Bioinformatics\nhttps://academic.oup.com/bioinformatics/article/38/9/2389/6536959\nWaste Not, Want Not: Why Rarefying Microbiome Data Is Inadmissible. Paul J. McMurdie, Susan Holmes (2014) Plos ONE.\nhttp://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1003531\nNormalization and microbial differential abundance strategies depend upon data characteristics. Sophie Weiss, Zhenjiang Zech Xu, Shyamal Peddada, Amnon Amir, Kyle Bittinger, Antonio Gonzalez, Catherine Lozupone, Jesse R. Zaneveld, Yoshiki Vázquez-Baeza, Amanda Birmingham, Embriette R. Hyde and Rob Knight (2017) Microbiome\nhttps://microbiomejournal.biomedcentral.com/articles/10.1186/s40168-017-0237-y\nApplication of multivariate statiastical techniques in microbial ecology. Paliy O, Shankar V (2016) Molecular Ecology\nhttp://onlinelibrary.wiley.com/doi/10.1111/mec.13536/abstract\nExact sequence variants should replace operational taxonomic units in marker-gene data analysis. Benjamin J Callahan, Paul J McMurdie & Susan P Holmes (2017).\nhttps://www.nature.com/articles/ismej2017119\nOptimizing taxonomic classification of marker gene amplicon sequences Nicholas A Bokulich, Benjamin D Kaehler, Jai Ram Rideout, Matthew Dillon, Evan Bolyen, Rob Knight, Gavin A. Huttley, J. Gregory Caporaso\nhttps://microbiomejournal.biomedcentral.com/articles/10.1186/s40168-018-0470-z\nDenoising the Denoisers: An independent evaluation of microbiome 3 sequence error-correction methods. Nearing Jacob, Douglas Gavin, Comeau Andre, Langille Morngan\nhttps://peerj.com/articles/5364/\nCompositional data analysis of the microbiome: fundamentals, tools, and challenges. Tsilimigras, M.C. and Fodor, A.A.\nhttps://www.sciencedirect.com/science/article/pii/S1047279716300722",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>B</span>  <span class='chapter-title'>Resources</span>"
+    ]
+  },
+  {
+    "objectID": "resources.html#other-useful-resources",
+    "href": "resources.html#other-useful-resources",
+    "title": "Appendix B — Resources",
+    "section": "B.2 Other useful resources",
+    "text": "B.2 Other useful resources\nA list of very useful site to look at for questions, suggestion and protocols\nQIIME2 forum: https://forum.qiime2.org\nSEQanswers: http://seqanswers.com\nResearchGate: https://www.researchgate.net/topics",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>B</span>  <span class='chapter-title'>Resources</span>"
+    ]
+  },
+  {
+    "objectID": "resources.html#references",
+    "href": "resources.html#references",
+    "title": "Appendix B — Resources",
+    "section": "B.3 References",
+    "text": "B.3 References\n\nAitchison J., (1982). The statistical analysis of compositional data. Journal of the Royal Statistical Society. Series B (Methodological), pp.139-177.\nCaporaso, J. G. et al. Global patterns of 16S rRNA diversity at a depth of millions of sequences per sample. Proc Natl Acad Sci USA 108, 4516–4522 (2011)\nGloor GB, Macklaim JM, Pawlowsky-Glahn V, and Egozcue, JJ. (2017). Microbiome datasets are compositional: and this is not optional. Frontiers in microbiology, 8, p.2224.\nHugerth, L.W. and Andersson, A.F., 2017. Analysing microbial community composition through amplicon sequencing: from sampling to hypothesis testing. Frontiers in microbiology, 8, p.1561.\nPollock J, Glendinning L, Wisedchanwet T, and Watson M. The madness of microbiome: Attempting to find consensus “best practice” for 16S microbiome studies. (2018) Appl Env Microbiology\nRivers, A.R., Weber, K.C., Gardner, T.G., Liu, S. and Armstrong, S.D., 2018. ITSxpress: Software to rapidly trim internally transcribed spacer sequences with quality scores for marker gene analysis. F1000Research, 7.\nShannon, C.E., 1948. A mathematical theory of communication. Bell system technical journal, 27(3), pp.379-423.\nWeiss S, Zech Xu ZZ, Peddada S, Amir A, Bittinger K, Gonzalez A, Lozupone C, Zaneveld JR, Vázquez-Baeza Y, Birmingham A, Hydev ER, and Knight R. Normalization and microbial differential abundance strategies depend upon data characteristics. (2017) Microbiome. 3;5(1):27\nWerner JJ, Koren O, Hugenholtz P, DeSantis TZ, Walters WA, Caporaso JG, Angenent LT, Knight R, Ley RE. Impact of training sets on classification of high-throughput bacterial 16s rRNA gene surveys. (2012) ISME J. 6(1):94-103.\nYarza, P., Yilmaz, P., Pruesse, E., Glöckner, F.O., Ludwig, W., Schleifer, K.H., Whitman, W.B., Euzéby, J., Amann, R. and Rosselló-Móra, R., 2014. Uniting the classification of cultured and uncultured bacteria and archaea using 16S rRNA gene sequences. Nature Reviews Microbiology, 12(9), p.635.\n\nCutadapt\nMartin M. Cutadapt removes adapter sequences from high-throughput sequencing reads. EMBnet.journal, 17(1):10-12, May 2011.\nQIIME2 (Quantative Insights Into Microbial Ecology)\nBolyen E, Rideout JR, Dillon MR, Bokulich NA, Abnet C, Al-Ghalith GA, Alexander H, Alm EJ, Arumugam M, Asnicar F, Bai Y, Bisanz JE, Bittinger K, Brejnrod A, Brislawn CJ, Titus Brown C, Callahan BJ,Caraballo-Rodríguez AM, Chase J, Cope E, Da Silva R, Dorrestein PC, Douglas GM, Durall DM, Duvallet C, Edwardson CF, Ernst M, Estaki M, Fouquier J, Gauglitz JM, Gibson DL, Gonzalez A, Gorlick K, Guo J, Hillmann B, Holmes S, Holste H, Huttenhower C, Huttley G, Janssen S, Jarmusch AK, Jiang L, Kaehler B, Kang K, Keefe CR, Keim P, Kelley ST, Knights D, Koester I, Kosciolek T, Kreps J, Langille MGI, Lee J, Ley R, Liu Y, Loftfield E, Lozupone C, Maher M, Marotz C, Martin BD, McDonald D, McIver LJ, Melnik AV, Metcalf JL, Morgan SC, Morton J, Naimey AT, Navas-Molina JA, Nothias LF, Orchanian SB, Pearson T, Peoples SL, Petras D, Preuss ML, Pruesse E, Rasmussen LB, Rivers A, Robeson MS, Rosenthal P, Segata N, Shaffer M, Shiffer A, Sinha R, Song SJ, Spear JR, Swafford AD, Thompson LR, Torres PJ, Trinh P, Tripathi A, Turnbaugh PJ, Ul-Hasan S, van der Hooft JJJ, Vargas F, Vázquez-Baeza Y, Vogtmann E, von Hippel M, Walters W, Wan Y, Wang M, Warren J, Weber KC, Williamson CHD, Willis AD, Xu ZZ, Zaneveld JR, Zhang Y, Knight R, Caporaso JG (2018) QIIME 2: Reproducible, interactive, scalable, and extensible microbiome data science. PeerJ pre-prints\nhttps://www.nature.com/articles/s41587-019-0209-9\nBLAST\nAltschul S.F., Gish W., Miller W., Myers E.W. and Lipman D.J. (1990). Basic local alignment search tool. J. Mol. Biol. 215: 403-410.\nhttp://blast.ncbi.nlm.nih.gov/Blast.cgi\nBray-Curtis\nBray, J. R. and J. T. Curtis. (1957). An ordination of upland forest communities of southern Wisconsin. Ecological Monographs 27:325-349\nChao1\nChao, A. 1984. Non-parametric estimation of the number of classes in a population. Scandinavian Journal ofStatistics, 11:265-270. Colwell, R.K. and Coddington, J.A. 1994. Estimating terrestrial biodiversity through extrapolation. Philosophical Transactions of the Royal Society B: Biological Sciences, 345:101-118.\nDADA2\nCallahan BJ, McMurdie PJ, Rosen MJ, Han AW, Johnson AJA. DADA2: High-resolution sample inference from Illumina amplicon data. Nat Methods. 2016. 13, 581-583.\nGNEISS\nMorton JT, Sanders J, Quinn RA, McDonald D, Gonzalez A, Vázquez-Baeza Y, Navas-Molina JA, Song SJ, Metcalf JL, Hyde ER, Lladser M, Dorrestein PC, Knight R. (2017). Balance Trees Reveal Microbial Niche Differentiation mSystem 17;2(1)\nGreengenes\nDeSantis, T. Z., P. Hugenholtz, N. Larsen, M. Rojas, E. L. Brodie, K. Keller, T. Huber, D. Dalevi, P. Hu, and G. L. Andersen. (2006). Greengenes, a Chimera-Checked 16S rRNA Gene Database and Workbench Compatible with ARB. Appl Environ Microbiol 72:5069-72.\nFaith’s Phylogenetic Diversity (PD)\nFaith. 1992. Conservation evaluation and phylogenetic diversity. Biological Conservation 61: 1-10\nFaith DP and Baker AM. Phylogenetic diversity (PD) and biodiversity conservation: some bioinformatics challenges (2006) Evol. Bioinform. 2: 121–128.\nUniFrac\nLozupone, C.; Knight, R. (2005). “UniFrac: A New Phylogenetic Method for Comparing Microbial Communities”. Applied and Environmental Microbiology 71 (12): 8228–8235\nhttps://aem.asm.org/content/71/12/8228.short\nUniFrac\nLozupone, Hamady, Kelley & Knight. (2007). “Quantitative and qualitative (beta) diversity measures lead to different insights into factors that structure microbial communities.” Appl Environ Microbiol 73 (5): 1576-85\nANCOM-BC2\nLin, H., & Peddada, S. D. (2024). Multigroup analysis of compositions of microbiomes with covariate adjustments and repeated measures. Nature Methods, 21(1), 83-91.",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>B</span>  <span class='chapter-title'>Resources</span>"
+    ]
+  },
+  {
+    "objectID": "mamba.html",
+    "href": "mamba.html",
+    "title": "Appendix C — Mamba installs",
+    "section": "",
+    "text": "C.1 Mamba installation and environment\nMamba is a reimplementation of conda. It is a great tool for installing bioinformatic packages including R packages.\nMamba github: https://github.com/mamba-org/mamba\nThe best way to use Mamba is to install Miniforge. It has both Conda and Mamba commands.\nMiniforge installation: https://github.com/conda-forge/miniforge\nMamba guide: https://mamba.readthedocs.io/en/latest/user_guide/mamba.html\nTo create the mamba environment qiime2-amplicon-2025.10 run the below commands in your bash. You will need to have installed mamba first.\n#QIIME2\nconda env create \\\n  --name qiime2-amplicon-2025.10 \\\n  --file https://raw.githubusercontent.com/qiime2/distributions/refs/heads/dev/2025.10/amplicon/released/qiime2-amplicon-ubuntu-latest-conda.yml\nNote: You may want to install the most recent version of QIIME2. Please see the following page for installation instructions: https://library.qiime2.org/quickstart/amplicon.",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>C</span>  <span class='chapter-title'>Mamba installs</span>"
+    ]
+  },
+  {
+    "objectID": "diversity_values.html",
+    "href": "diversity_values.html",
+    "title": "Appendix D — Diversity metrics",
+    "section": "",
+    "text": "D.1 Alpha diversity metrics\nAlpha diversity measures assess the diversity of each sample separately. Generally a higher value of these indexes/measures indicates higher diversity/evenness.",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>D</span>  <span class='chapter-title'>Diversity metrics</span>"
+    ]
+  },
+  {
+    "objectID": "diversity_values.html#alphamet",
+    "href": "diversity_values.html#alphamet",
+    "title": "Appendix D — Diversity metrics",
+    "section": "",
+    "text": "D.1.1 Observed features\nThe observed number of features is defined as the number of distinct features, such as ASVs, within a sample.\nThe number of observed features can also be known as the feature richness of a sample. A sample with more present features than another would be said to be richer.\n\n\nD.1.2 Evenness\nHow evenly spread the abundances are across all present features.\n\nA sample with 4 ASVs, each with 25% relative abundance would be perfectly even.\nA sample with 4 ASVs, where one ASV has 97% abundance and the other 3 have 1%, would be highly uneven.\n\n\n\nD.1.3 Faith’s PD (phylogenetic diversity)\nFaith’s PD represents the minimum total branch length that covers all taxa within the sample on a phylogenetic tree (Faith, 1992). A smaller PD value indicates a reduced expected taxonomic diversity whilst a large PD value indicates a higher expected diversity.\nA sample with 10 ASVs could have a lower Faith’s PD than a sample with only 2 ASVs. This could occur if the 10 ASV sample only has ASVs from one genus whilst the 2 ASV samples consists of ASVs from 2 different Families.\n\n\n\n\n\n\n\nD.1.4 Simpson\nA measure of diversity based on number of features present and the relative abundance of each feature. If richness and evenness increase the diversity score increases.\nEquation: \\[\nD = 1 -\n{(\n\\frac\n{\\sum n{(n-1)}}\n{N{(N-1)}}\n)}\n\\]\n\nD = Simpson diversity index\nn = Abundance of feature\nN = Total feature abundance of sample\n\nThe values range from 0 (no diversity) to 1 (infinite diversity).\n\n\nD.1.5 Simpson evenness measure (simpson_e)\nThis is a measure of evenness based on the Simpson index. It ranges from 0 (lowest eveness) to 1 (complete evenness). It compares the calculated Simpson Index of a sample to its theoretical maximum if the sample was perfectly even but had the same amount of features.\nEquation: \\[\nE_D =\n\\frac{D}\n{D_m}\n\\]\n\nED = Simpson evenness measure\nD = Simpson diversity index\nDm = Max possible Simpson diveristy index given the number of features\n\n\n\nD.1.6 Shannon\nA measure of diversity where a higher number means higher diversity. Shannon’s index accounts for both abundance and evenness of the feaures present.\nEquation:\n\\[\nH =\n-\\sum_{i=1}^{n} p_i lnp_i\n\\]\n\nH = Shannon diversity index\np = n/N\nn = Abundance of feature\nN = Total feature abundance of sample",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>D</span>  <span class='chapter-title'>Diversity metrics</span>"
+    ]
+  },
+  {
+    "objectID": "diversity_values.html#betamet",
+    "href": "diversity_values.html#betamet",
+    "title": "Appendix D — Diversity metrics",
+    "section": "D.2 Beta diversity metrics",
+    "text": "D.2 Beta diversity metrics\n\n\n\n\n\nBeta diversity compares 2 samples at a time. This is measured in terms of dissimilarity:\n\nA lower score indicate the 2 samples are more similar.\nA higher score indicates the 2 samples are more dissimilar.\n\n\nD.2.1 Weighted and unweighted UniFrac distances\nThe UniFrac metric is a phylogenetic distance measure between two samples. It is defined as “the sum of the unshared branch lengths between two samples divided by the total branch length (shared + unshared) of two samples” (Lozupone and Knight, 2005). This results in calculating the fraction of the branch lengths unique to each sample (ie. the higher this value is, the more dissimilar two samples are). The entire phylogenetic tree created for all the sequences of all the analysed samples is used for this calculation.\n\nUnweighted UniFrac: Only considers feature presence/absence.\nWeighted UniFrac: Takes into account feature presence/absence & abundance. I.e. the value is weighted by the abundances.\n\n\n\nD.2.2 Bray-Curtis\nThe Bray-Curtis metric is a dissimilarity measure that can quantify the level of difference between two samples. Two identical samples would have a Bray-Curtis measure of 0 (i.e. they have 0 dissimilarity).\nThere are 2 versions but the one used by QIIME2 looks at the number of features shared by the 2 samples.\nEquation:\n\\[\nCBC = 1 –\n(\\frac{2c}\n{a + b})\n\\]\n\nc = # features present in both samples\na = # features present in sample a\nb = # features present in sample b",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>D</span>  <span class='chapter-title'>Diversity metrics</span>"
+    ]
+  },
+  {
+    "objectID": "diversity_values.html#diversity-resources",
+    "href": "diversity_values.html#diversity-resources",
+    "title": "Appendix D — Diversity metrics",
+    "section": "D.3 Diversity Resources",
+    "text": "D.3 Diversity Resources\nFor more diversity measure please see: https://forum.qiime2.org/t/alpha-and-beta-diversity-explanations-and-commands/2282",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>D</span>  <span class='chapter-title'>Diversity metrics</span>"
+    ]
+  },
+  {
+    "objectID": "supp_intro.html",
+    "href": "supp_intro.html",
+    "title": "18  Supplemental introduction",
+    "section": "",
+    "text": "Table of contents\nThis is a supplemental part of this course. It contains some workflows and tools that are not part of the core QIIME2 workflow. However, they may prove useful depending on your needs.\nThe sections in this supplement will cover:\nEnsure you have the QIIME2 environment activated for all of these materials. For convenience the command is:",
+    "crumbs": [
+      "Supplemental",
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Supplemental introduction</span>"
+    ]
+  },
+  {
+    "objectID": "export_artifacts.html",
+    "href": "export_artifacts.html",
+    "title": "19  Exporting Artifacts",
+    "section": "",
+    "text": "19.1 BIOM files\nArtifact files are very useful when carrying out analysis in QIIME2. However they are impossible to directly use (I think) with anything outside of QIIME2. Therefore it can be very useful to know how to export data out of Artifact files.\nThis section will show how to export various different artifact files into text files. However, for some data types they must be converted into a BIOM file first.\nBIOM stands for BIological Observation Matrix. BIOM files generally contain abundance tables. These files are not human-readable but can be used with certain programs. Here we will only manipulate them in such ways to get the text files we need.\nFor more information on the BIOM format please see: https://biom-format.org/\nWe will be using the command biom convert to convert BIOM files to TSV (Tab Separated Value) files. For more info on this please see: https://biom-format.org/documentation/biom_conversion.html",
+    "crumbs": [
+      "Supplemental",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Exporting Artifacts</span>"
+    ]
+  },
+  {
+    "objectID": "export_artifacts.html#setup",
+    "href": "export_artifacts.html#setup",
+    "title": "19  Exporting Artifacts",
+    "section": "19.2 Setup",
+    "text": "19.2 Setup\n\n\n\n\n\nFirst copy a new directory that will contain all the QIIME2 output you need and then change directory to it.\n\ncp -r /pub14/tea/nsc206/NEOF/16s_workshop/16s_export ~/Metagenetics\ncd ~/Metagenetics/16s_export\n\nBefore we start exporting it is best to make a few directories.\n\nmkdir export\nmkdir qiime2_exports\nmkdir final_exports\n\n\nexport: This directory is where we will point the various qiime tools export commands. You can only specify an output directory for this command and the command will give the exported file a very generic name. This makes it very easy to overwrite files when using this command.\nqiime2_exports: For some of the exported files we will move and rename them from export to this directory. This is a temporary directory for files we will not want at the end (mostly BIOM files).\nfinal_exports: This directory will contain the final exported files we would generaly want to keep.",
+    "crumbs": [
+      "Supplemental",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Exporting Artifacts</span>"
+    ]
+  },
+  {
+    "objectID": "export_artifacts.html#abundance-table-export",
+    "href": "export_artifacts.html#abundance-table-export",
+    "title": "19  Exporting Artifacts",
+    "section": "19.3 Abundance table export",
+    "text": "19.3 Abundance table export\n\n\n\n\n\nFirst we will export our ASV abundance table. We will have to convert the BIOM file produced by QIIME2 to a TSV file.\nExport the table to a directory. This will create a BIOM file called feature-table.biom.\n\nqiime tools export --input-path table-dada2.qza --output-path export\n\nMove the created file whilst renaming it.\n\nmv export/feature-table.biom qiime2_exports/ASV_table.biom\n\nFinall we will use biom convert to create our TSV file.\n\nbiom convert \\\n-i qiime2_exports/ASV_table.biom \\\n-o final_exports/ASV_table.tsv \\\n--to-tsv\n\nThe option --to-tsv (or alternative) must be provided or the command will not run and only complain.\nUse a text viewer/editor of your choice to inspect the final file. Make sure to do this for all the files in this tutorial.",
+    "crumbs": [
+      "Supplemental",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Exporting Artifacts</span>"
+    ]
+  },
+  {
+    "objectID": "export_artifacts.html#taxonomy-info-export",
+    "href": "export_artifacts.html#taxonomy-info-export",
+    "title": "19  Exporting Artifacts",
+    "section": "19.4 Taxonomy info export",
+    "text": "19.4 Taxonomy info export\n\n\n\n\n\nExporting the taxonomy info.\n\nqiime tools export --input-path taxonomy.sklearn.qza \\\n--output-path export\n#Move the produced tsv file to the final_exports directory\nmv export/taxonomy.tsv final_exports",
+    "crumbs": [
+      "Supplemental",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Exporting Artifacts</span>"
+    ]
+  },
+  {
+    "objectID": "export_artifacts.html#representative-sequences-export",
+    "href": "export_artifacts.html#representative-sequences-export",
+    "title": "19  Exporting Artifacts",
+    "section": "19.5 Representative sequences export",
+    "text": "19.5 Representative sequences export\n\n\n\n\n\nExport the representative sequences to a fasta file.\n\nqiime tools export --input-path rep-seqs-dada2.qza \\\n--output-path export\n#Move and rename the produced fasta file\nmv export/dna-sequences.fasta final_exports/ASV_rep_seqs.fasta",
+    "crumbs": [
+      "Supplemental",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Exporting Artifacts</span>"
+    ]
+  },
+  {
+    "objectID": "export_artifacts.html#phylogenetic-tree-export",
+    "href": "export_artifacts.html#phylogenetic-tree-export",
+    "title": "19  Exporting Artifacts",
+    "section": "19.6 Phylogenetic tree export",
+    "text": "19.6 Phylogenetic tree export\n\n\n\n\n\nThe below exports the specified phylogenetic tree into a newick format file. For more info on the Newick format please see: https://en.wikipedia.org/wiki/Newick_format\n\nqiime tools export --input-path rooted-tree.qza \\\n--output-path export\n#Move and rename the exported newick file\nmv export/tree.nwk final_exports/fasttree_rooted_tree.nwk\n\nIf you would like to view the tree you can open firefox and go to https://itol.embl.de. Then you can upload the .nwk to quickly view it.",
+    "crumbs": [
+      "Supplemental",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Exporting Artifacts</span>"
+    ]
+  },
+  {
+    "objectID": "export_artifacts.html#asv-table-with-taxonomy-export",
+    "href": "export_artifacts.html#asv-table-with-taxonomy-export",
+    "title": "19  Exporting Artifacts",
+    "section": "19.7 ASV table with taxonomy export",
+    "text": "19.7 ASV table with taxonomy export\n\n\n\n\n\nThis step will produce a TSV file containing the ASV abundance table with the last column containing the taxonomy assignment of the ASV.\nTo carry out this step you will need the BIOM format produced in the abundance table export and the exported taxonomy file.\nWe need to change the header of the taxonomy file for it to be compatible with the biom command.\nFirst create a copy which we will edit\n\ncp final_exports/taxonomy.tsv final_exports/taxonomy.header.tsv\n\nThen using a text editor of your choice (nano, vim, emacs, etc.) change the first and second column headers to #OTUID and taxonomy.\nNow we can create a new BIOM file which contains the taxonomy information\n\nbiom add-metadata \\\n--input-fp qiime2_exports/ASV_table.biom \\\n--observation-metadata-fp final_exports/taxonomy.header.tsv \\\n--output-fp qiime2_exports/ASV_table.tax.biom\n\nExport the newly created BIOM file. We will need to include option --header-key taxonomy to include the taxonomy info in the newly TSV file.\n\nbiom convert \\\n-i qiime2_exports/ASV_table.tax.biom \\\n-o final_exports/ASV_table.tax.tsv \\\n--header-key taxonomy \\\n--to-tsv",
+    "crumbs": [
+      "Supplemental",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Exporting Artifacts</span>"
+    ]
+  },
+  {
+    "objectID": "export_artifacts.html#rarified-table-export",
+    "href": "export_artifacts.html#rarified-table-export",
+    "title": "19  Exporting Artifacts",
+    "section": "19.8 Rarified table export",
+    "text": "19.8 Rarified table export\n\n\n\n\n\nYou can export a rarefied table. The first step of this is to rarefy our ASV table artifact.\nThe option --p-sampling-depth is our rarefaction threshold. We will choose 20,000 for this example but make sure to pick an appropriate one for your own projects.\n\nqiime feature-table rarefy \\\n--i-table table-dada2.qza \\\n--p-sampling-depth 20000 \\\n--o-rarefied-table table-dada2.rarefied_20000.qza\n\nAfter that you can use normal export and convert commands. To be fancy we will include the taxonomy information in the final file.\n\n#Qiime tools export\nqiime tools export \\\n--input-path table-dada2.rarefied_20000.qza \\\n--output-path export\n#Move and rename exported biom\nmv export/feature-table.biom qiime2_exports/ASV_table.rarefied_20000.biom\n#Add taxonomy info to biom file\n#Ensure to use the taxonomy with the altered headers\nbiom add-metadata \\\n--input-fp qiime2_exports/ASV_table.rarefied_20000.biom \\\n--observation-metadata-fp final_exports/taxonomy.header.tsv \\\n--output-fp qiime2_exports/ASV_table.rarefied_20000.tax.biom\n#Convert biom to tsv with taxonomy\nbiom convert \\\n-i qiime2_exports/ASV_table.rarefied_20000.tax.biom \\\n-o final_exports/ASV_table.rarefied_20000.tax.tsv \\\n--header-key taxonomy \\\n--to-tsv",
+    "crumbs": [
+      "Supplemental",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Exporting Artifacts</span>"
+    ]
+  },
+  {
+    "objectID": "export_artifacts.html#relative-abundance-table-export",
+    "href": "export_artifacts.html#relative-abundance-table-export",
+    "title": "19  Exporting Artifacts",
+    "section": "19.9 Relative abundance table export",
+    "text": "19.9 Relative abundance table export\n\n\n\n\n\nInstead of an abundance table you may want a relative abundance table. This can be done in QIIME 2 with the following command.\nNote: You will most likely want to get the relative abundance from a rarefied table.\n\nqiime feature-table relative-frequency \\\n--i-table table-dada2.rarefied_20000.qza \\\n--o-relative-frequency-table table-dada2.rarefied_20000.relabund.qza\n\nThen you can export it the same way as the rarefied abundance table.\n\n#Qiime tools export\nqiime tools export \\\n--input-path table-dada2.rarefied_20000.relabund.qza \\\n--output-path export\n#Move and rename exported biom\nmv export/feature-table.biom \\\nqiime2_exports/ASV_table.rarefied_20000.relabund.biom\n#Add taxonomy info to biom file\nbiom add-metadata \\\n--input-fp qiime2_exports/ASV_table.rarefied_20000.relabund.biom \\\n--observation-metadata-fp final_exports/taxonomy.header.tsv \\\n--output-fp qiime2_exports/ASV_table.rarefied_20000.relabund.tax.biom\n#Convert biom to tsv with taxonomy\nbiom convert \\\n-i qiime2_exports/ASV_table.rarefied_20000.relabund.tax.biom \\\n-o final_exports/ASV_table.rarefied_20000.relabund.tax.tsv \\\n--header-key taxonomy \\\n--to-tsv",
+    "crumbs": [
+      "Supplemental",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Exporting Artifacts</span>"
+    ]
+  },
+  {
+    "objectID": "export_artifacts.html#taxonomy-abundance-table-export",
+    "href": "export_artifacts.html#taxonomy-abundance-table-export",
+    "title": "19  Exporting Artifacts",
+    "section": "19.10 Taxonomy abundance table export",
+    "text": "19.10 Taxonomy abundance table export\n\n\n\n\n\nThe last recipe I will show you is how to create and then export a taxonomy abundance table.\nFirst we collapse our ASV table to a specific taxonomy level. This is carried out by specifying a number to the option --p-level in the command below. With Silva and Greengenes2 the numbers normally correspond to:\n\nKingdom\nPhylum\nClass\nOrder\nFamily\nGenus\nSpecies\n\nBe careful though as with some taxonomy databases the levels are not consistent between different organisms. This occurs if sub-level information (such as sub-order, sub-family etc.) is included in some but not all taxonomic classifications. This could mean that the 5th level taxonomy of one organisms could be its sub-order whilst another’s could be its family. Check your export/taxonomy.tsv to see if this could be an issue or not.\nWe will now run our taxonomy collapse command on our rarefied table to produce a Family abundance table.\nNote: The below command can not be run on a relative abundance table. You will have to run the relative frequency command on its output if you want relative abundance family table.\n\nqiime taxa collapse \\\n--i-table table-dada2.rarefied_20000.qza \\\n--i-taxonomy taxonomy.sklearn.qza \\\n--p-level 5 \\\n--o-collapsed-table table-dada2-family.rarefied_20000.qza\n\nThen you can export it in a similar way as the other tables. However, we should not include the step that adds the taxonomy for this.\n\n#Qiime tools export\nqiime tools export \\\n--input-path table-dada2-family.rarefied_20000.qza \\\n--output-path export\n#Move and rename exported biom\nmv export/feature-table.biom qiime2_exports/family_table.rarefied_20000.biom\n#Convert biom to tsv with taxonomy\nbiom convert \\\n-i qiime2_exports/family_table.rarefied_20000.biom \\\n-o final_exports/family_table.rarefied_20000.tsv \\\n--to-tsv\n\nI hope this is a nice quick reference for your future use.",
+    "crumbs": [
+      "Supplemental",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Exporting Artifacts</span>"
+    ]
+  },
+  {
+    "objectID": "handy.html",
+    "href": "handy.html",
+    "title": "20  Handy QIIME2 commands",
+    "section": "",
+    "text": "20.1 Create a manifest file\nThis section will contain a few useful commands for QIIME2 analysis.\nCopy over a directory with the content you will need and move into it for this section.\nIn the main practical you used a premade manifest file. However, in your own analyses you will need to create your own manifest files based on the path of your fastq files. This can be done through manually typing all the information. However, it is best to use commands to create this automatically.\nThe first step is to create a manifest file with the header line.\necho \"sample-id,absolute-filepath,direction\" &gt; manifest.csv\nNext we will use two long commands with many pipes (|) to append the lines we need to our file. Below are the two commands and below that is an explanation on the various parts.\n#Append lines for forward reads\nfind /pub14/tea/nsc206/NEOF/16s_workshop/RawReads/ -name *R1*fastq.gz | \\\nwhile read path ; do \\\nsample=$(basename $path  | sed \"s/_.*//\") ; \\\necho ${sample},${path},forward ; \\\ndone &gt;&gt; manifest.csv\n#Append lines for reverse reads\nfind /pub14/tea/nsc206/NEOF/16s_workshop/RawReads/ -name *R2*fastq.gz | \\\nwhile read path ; do \\\nsample=$(basename $path | sed \"s/_.*//\") ; \\\necho ${sample},${path},reverse ; \\\ndone &gt;&gt; manifest.csv\nNote the above is quite complicated and you may get away with just changing the specified directory for your own analyses. Always make sure you check the output manifest file before importing with it. If it is wrong make sure to start from the first step so you reset your file.\nThe command is run twice, once for the R1/forward reads and once for the R2/reverse reads. Ensure you change the R1 -&gt; R2 in the find -name option and the forward -&gt; reverse in the echo command for the R2/reverse read running of the command.",
+    "crumbs": [
+      "Supplemental",
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Handy QIIME2 commands</span>"
+    ]
+  },
+  {
+    "objectID": "handy.html#create-a-manifest-file",
+    "href": "handy.html#create-a-manifest-file",
+    "title": "20  Handy QIIME2 commands",
+    "section": "",
+    "text": "find /pub14/tea/nsc206/NEOF/16sworkshop/RawReads/ -name *R1*fastq.gz\n\nThis will find all the absolute paths from the specified directory and its subdirectories (/pub14/tea/nsc206/16sworkshop/RawReads/) that contain “R1” and end with “fastq.gz” (-name *R1*fastq.gz). Ensure the specified directory and its subdirectories only contain your fastq files of interest.\n\nwhile read path ;\n\nThis is a loop that will loop through all the returned file paths. Everything between the do and done are the commands run in the loop. path is the variable name of the aboslute file path that is used in each instance of the loop. The ; separates commands within the loop.\n\nsample=$(basename $path  |sed \"s/_.*//\")\n\nThe sample=$() section assigns a variable called sample to the output from the command/s within $()\nThe command basename removes all the directory path info so you are only left with the file name (e.g. /path/directory/file.txt -&gt; file.txt)\nsed \"s/_.*//\" is a sed command that will substitute (s) everything after the first “_” (_.*) with nothing (represented by nothing between the last two /). E.g. 3TM_CAGAGAGG-GTAAGGAG_L001_R1_001.fastq.gz -&gt; 3TM\nMore info on sed: https://www.gnu.org/software/sed/manual/sed.html\n\necho ${sample},${path},forward\n\nThis will create a line for the absolute file path containing the sample name, absolute file path, and read direction separated by commas.\n\n&gt;&gt; manifest.csv\n\nThis appends the output from the loop into our file of interest. If you only use &gt; you will overwrite the file, removing previously added lines.",
+    "crumbs": [
+      "Supplemental",
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Handy QIIME2 commands</span>"
+    ]
+  },
+  {
+    "objectID": "handy.html#filter-asvs-from-a-table",
+    "href": "handy.html#filter-asvs-from-a-table",
+    "title": "20  Handy QIIME2 commands",
+    "section": "20.2 Filter ASVs from a table",
+    "text": "20.2 Filter ASVs from a table\n\n\n\n\n\nQIIME2 has many methods to filter out ASVs. I find a lot of these methods are hard to use and I have had much difficulty trying to use them in the past. Thankfully one method always appears to work.\nThe functioning method requires a metadata file to be provided that contains ASV names.\nThe file must have a header of feature-id and then have the names of ASVs you would like removed. An example called asv_names.txt is in your directory. Look at it with less, these are simply the last 10 ASVs in the table for demonstrative purposes.\nNow we will filter our table to remove these ASVs.\n\n#Filter command\nqiime feature-table filter-features \\\n--i-table table-dada2.qza \\\n--m-metadata-file asv_names.txt \\\n--p-exclude-ids \\\n--o-filtered-table table-dada2.asv_filtered.qza\n#Create new visualisation\nqiime feature-table summarize \\\n--i-table table-dada2.asv_filtered.qza \\\n--o-visualization table-dada2.asv_filtered.qzv\n\nYou can compare the number of features shown in the new table-dada2.asv_filtered.qzv to the provided table-dada2.qzv to ensure that 10 features have been removed.\nIf you do not include the option --p-exclude-ids you will insetad filter out all ASVs except the ASVs in the provided metadata file.\nYou may want to filter out certain ASVs due to certain reasons. Maybe you would like to remove a taxonomic group or remove ASVs below a relative abundance threshold. I will generally get my list of ASVs using an exported file, such as the ASV_table.rarefied_20000.tax.tsv file created in the “exporting artifacts” chapter or through R (only for those familiar with R and the packages introduced in the 16S R packages chapter).",
+    "crumbs": [
+      "Supplemental",
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Handy QIIME2 commands</span>"
+    ]
+  },
+  {
+    "objectID": "handy.html#split-tables",
+    "href": "handy.html#split-tables",
+    "title": "20  Handy QIIME2 commands",
+    "section": "20.3 Split tables",
+    "text": "20.3 Split tables\n\n\n\n\n\nIt is possible you may run multiple 16S experiments on a single Illumina run. In this case it can be useful to run it all together for the steps up to and including the phylogenetic tree construction if the experiments are relatively similar (i.e. if they are human gut samples). If the experiments are not similar (i.e. human gut and soil microbiome) I would suggest to split the table after the dada2 denoising. However, I might suggest keeping the samples separate from the start if the experiments are very different as it may make the dada2 denoising take a very long time.\nThen you would want to split the table into the different experiments. This is done in a similar manner as filtering out ASVs except we filter out samples.\nThe metadata file we use for filtering is the same metadata file we use for alpha and beta diversity analysis, except it must only contain the samples we want included. View the 3 metadata files beginning with “experiment_”.\nNow we will use those 3 files to create 3 new tables.\n\n#Create table for experiment 1\nqiime feature-table filter-samples \\\n--i-table table-dada2.qza \\\n--m-metadata-file experiment_1_metadata.txt \\\n--o-filtered-table experiment_1_table.qza\n#experiment 2\nqiime feature-table filter-samples \\\n--i-table table-dada2.qza \\\n--m-metadata-file experiment_2_metadata.txt \\\n--o-filtered-table experiment_2_table.qza\n#experiment 3\nqiime feature-table filter-samples \\\n--i-table table-dada2.qza \\\n--m-metadata-file experiment_3_metadata.txt \\\n--o-filtered-table experiment_3_table.qza\n\nIt is always important to check your output. Create a visualisation file for each table and then view it with QIIME2 view to ensure they contain only the samples you want.\n\n#experiment 1\nqiime feature-table summarize \\\n--i-table experiment_1_table.qza \\\n--o-visualization experiment_1_table.qzv\n#experiment 2\nqiime feature-table summarize \\\n--i-table experiment_2_table.qza \\\n--o-visualization experiment_2_table.qzv\n#experiment 3\nqiime feature-table summarize \\\n--i-table experiment_3_table.qza \\\n--o-visualization experiment_3_table.qzv\n\nThis is also a quick way to remove controls that you do not need in the table any more.\nThe taxonomy, representative sequences, and phylogeny file can all be left as they are and can be used for all the split tables normally.",
+    "crumbs": [
+      "Supplemental",
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Handy QIIME2 commands</span>"
+    ]
+  },
+  {
+    "objectID": "handy.html#merge-tables",
+    "href": "handy.html#merge-tables",
+    "title": "20  Handy QIIME2 commands",
+    "section": "20.4 Merge tables",
+    "text": "20.4 Merge tables\n\n\n\n\n\nThe opposite of the last section may occur, where you have one experiment over multiple runs. Each run must be run through the QIIME2 steps up to and including the dada2 denoising step. Then they should be merged.\nAs an example we will merge the tables for the 3 experiments back together.\n\n#Merge command\nqiime feature-table merge \\\n--i-tables experiment_1_table.qza \\\n--i-tables experiment_2_table.qza \\\n--i-tables experiment_3_table.qza \\\n--o-merged-table experiments_1_2_3_table.qza\n#Visualise command to ensure it worked properly\nqiime feature-table summarize \\\n--i-table experiments_1_2_3_table.qza \\\n--o-visualization experiments_1_2_3_table.qzv\n\nIf you were merging the output from multiple dada2 commands you would also need to merge the representative sequence artifacts. Below is an example command (don’t run the below one as we don’t have the files).\n\nqiime feature-table merge-seqs \\\n--i-data experiment_1_rep-seqs-dada2.qza \\\n--i-data experiment_2_rep-seqs-dada2.qza \\\n--i-data experiment_3_rep-seqs-dada2.qza \\\n--o-merged-data experiments_1_2_3_rep-seqs-dada2.qza\n\nHopefully you will find this section useful in the future if not now.",
+    "crumbs": [
+      "Supplemental",
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Handy QIIME2 commands</span>"
+    ]
+  },
+  {
+    "objectID": "qiime2_resources.html",
+    "href": "qiime2_resources.html",
+    "title": "Appendix E — QIIME2 resources",
+    "section": "",
+    "text": "E.1 QIIME2 Plugins\nQIIME2 commands are grouped into “Plugins”. All the base QIIME2 PLugins are listed in the following page.\nhttps://docs.qiime2.org/2024.10/plugins/\nEach Plugin can have a variety of “Pipelines”, “Methods”, and “Visualizers\nAn example is the diversity plugin. Its page is below:\nhttps://docs.qiime2.org/2024.10/plugins/available/diversity/",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>E</span>  <span class='chapter-title'>QIIME2 resources</span>"
+    ]
+  },
+  {
+    "objectID": "qiime2_resources.html#qiime2-tutorials",
+    "href": "qiime2_resources.html#qiime2-tutorials",
+    "title": "Appendix E — QIIME2 resources",
+    "section": "E.2 QIIME2 tutorials",
+    "text": "E.2 QIIME2 tutorials\n\n\n\n\n\nThere are many QIIME2 tutorials online you can attempt. It is always good to practice with other data sets.\n\nQIIME2 Tutorials main page: https://docs.qiime2.org/2024.10/tutorials/\n“Moving Pictures”: https://docs.qiime2.org/2024.10/tutorials/moving-pictures/\nFecal microbiota transplant (FMT) study: https://docs.qiime2.org/2024.10/tutorials/fmt/\n“Atacama soil microbiome” tutorial: https://docs.qiime2.org/2024.10/tutorials/atacama-soils/\nParkinson’s Mouse Tutorial: https://docs.qiime2.org/2024.10/tutorials/pd-mice/",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>E</span>  <span class='chapter-title'>QIIME2 resources</span>"
+    ]
+  },
+  {
+    "objectID": "qiime2_resources.html#fungal-its",
+    "href": "qiime2_resources.html#fungal-its",
+    "title": "Appendix E — QIIME2 resources",
+    "section": "E.3 Fungal ITS",
+    "text": "E.3 Fungal ITS\n\n\n\n\n\nCarrying out analysis of Fungal ITS data has a lot of similar steps as 16S analysis. However there are some key changes. Below is a link for a tutorial on ITS analysis:\nhttps://forum.qiime2.org/t/q2-itsxpress-a-tutorial-on-a-qiime-2-plugin-to-trim-its-sequences/5780\nThe UNITE database is used by many for fungal ITS classification.\nUNITE UNITE v10.0 v04.04.2024 for qiime2-2024.5 (ensure this is the latest version before use): https://github.com/colinbrislawn/unite-train/releases/tag/v10.0-v04.04.2024-qiime2-2024.5\nUNITE website: https://unite.ut.ee/repository.php",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>E</span>  <span class='chapter-title'>QIIME2 resources</span>"
+    ]
+  },
+  {
+    "objectID": "qiime2_resources.html#longitudinal-analysis",
+    "href": "qiime2_resources.html#longitudinal-analysis",
+    "title": "Appendix E — QIIME2 resources",
+    "section": "E.4 Longitudinal analysis",
+    "text": "E.4 Longitudinal analysis\n\n\n\n\n\nAnalysis of a longitudinal 16S dataset can be carried out with the q2-longitudinal plugin. It is complicated and very stats heavy. Thankfully there is a tutorial.\nhttps://docs.qiime2.org/2024.10/tutorials/longitudinal/",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>E</span>  <span class='chapter-title'>QIIME2 resources</span>"
+    ]
+  },
+  {
+    "objectID": "qiime2_resources.html#iterative-rarefaction",
+    "href": "qiime2_resources.html#iterative-rarefaction",
+    "title": "Appendix E — QIIME2 resources",
+    "section": "E.5 Iterative rarefaction",
+    "text": "E.5 Iterative rarefaction\n\n\n\n\n\nThe Plugin q2-boots works similar to the diversity Plugin, allowing for alpha and beta diversity analysis. However, instead of running only a single step of rarefaction it can run multiple iterations and produce averaged diversity values.\nIt is currently in beta mode and you can see more info in the below link:\nhttps://forum.qiime2.org/t/q2-boots-bootstrapped-and-rarefaction-based-diversity-analysis/31134",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>E</span>  <span class='chapter-title'>QIIME2 resources</span>"
+    ]
+  },
+  {
+    "objectID": "qiime2_resources.html#managing-reference-databases",
+    "href": "qiime2_resources.html#managing-reference-databases",
+    "title": "Appendix E — QIIME2 resources",
+    "section": "E.6 Managing reference databases",
+    "text": "E.6 Managing reference databases\n\n\n\n\n\nYou can work with non 16S metabarcodes in QIIME2. However, some of the non 16S databases were not created with QIIME2 analysis in mind. You will therefore need to manage and curate the databases, this can be carried out with RESCRIPt.\nThe GitHub page: https://github.com/bokulich-lab/RESCRIPt\nQIIME2 rescript plugin page: https://docs.qiime2.org/2024.10/plugins/available/rescript/",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>E</span>  <span class='chapter-title'>QIIME2 resources</span>"
+    ]
+  },
+  {
+    "objectID": "r_packages.html",
+    "href": "r_packages.html",
+    "title": "Appendix F — 16S R packages",
+    "section": "",
+    "text": "F.1 qiime2R\nThere are various R packages that can be used to analyse 16S data. We have a workshop on how to use the below tools called “Community analysis in R”. Check our training page to see if it is open for registration. Generally these will take the output from QIIME2 so you can carry out further downstream analysis on the QIIME2 created ASV table, taxonomy, and phylogenetic tree.\nI would recommend only those with a good foundation in R to use these packages. If you do not have this I would recommend trying to gain it.\nhttps://github.com/jbisanz/qiime2R\nqiime2R is an R package to import QIIME2 artifacts into R compatible formats. It can convert artifacts into data structures that are useable in R. Additionally it can also create some plots.\nOne of its most useful commands is qza_to_phyloseq() which converts a .qza artifact into the phyloseq data structure.",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>F</span>  <span class='chapter-title'>16S R packages</span>"
+    ]
+  },
+  {
+    "objectID": "r_packages.html#phyloseq",
+    "href": "r_packages.html#phyloseq",
+    "title": "Appendix F — 16S R packages",
+    "section": "F.2 phyloseq",
+    "text": "F.2 phyloseq\n\n\n\n\n\nhttps://joey711.github.io/phyloseq/\nphyloseq is a very powerful R package to carry out microbiome profile analysis. It is a great way to produce custom plots for alpha and beta diversity, heatmaps, network plotting, etc. It can be used to analyse any type of community based data such as shotgun metagenomic data.\nThere are two large caveats:\n\nIt can be quite difficult and laborious to convert data to the required phyloseq R object (a data structure created for phyloseq). qiime2R does make this much easier for 16S data though.\nThe documentation can be quite hard to follow and assumes you already have a lot of specific knowledge. It uses ggplot2 coding conventions so it is essential you learn the R package “ggplot2” prior to trying phyloseq.",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>F</span>  <span class='chapter-title'>16S R packages</span>"
+    ]
+  },
+  {
+    "objectID": "r_packages.html#microbiome",
+    "href": "r_packages.html#microbiome",
+    "title": "Appendix F — 16S R packages",
+    "section": "F.3 microbiome",
+    "text": "F.3 microbiome\nhttps://microbiome.github.io/tutorials/\nOnce you start using phyloseq you will probably notice there are many commands missing you may require. Thankfully the microbiome R package is a very good supplemental package to phyloseq.\nThis package supports the phyloseq data format and acts to expand the available toolkit to analyse this data format. I would highly recommend using it if you start using phyloseq.",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>F</span>  <span class='chapter-title'>16S R packages</span>"
+    ]
+  },
+  {
+    "objectID": "supp_intro.html#table-of-contents",
+    "href": "supp_intro.html#table-of-contents",
+    "title": "18  Supplemental introduction",
+    "section": "",
+    "text": "Exporting QIIME2 artifacts\n\n\n\nHandy QIIME2 commands",
+    "crumbs": [
+      "Supplemental",
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Supplemental introduction</span>"
+    ]
+  }
+]

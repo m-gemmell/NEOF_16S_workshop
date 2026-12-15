@@ -1,0 +1,92 @@
+{
+  "index.qmd": {
+    "index.html": "c032c943"
+  },
+  "intro.qmd": {
+    "intro.html": "ef87c57f"
+  },
+  "summary.qmd": {
+    "summary.html": "b89dc4d1"
+  },
+  "references.qmd": {
+    "references.html": "88cf741e"
+  },
+  "background.qmd": {
+    "background.html": "4d435957"
+  },
+  "qiime2.qmd": {
+    "qiime2.html": "fd5aa43b"
+  },
+  "cluster.qmd": {
+    "cluster.html": "6ba42056"
+  },
+  "data.qmd": {
+    "data.html": "da8c52ac"
+  },
+  "workflow.qmd": {
+    "workflow.html": "4d1e361b"
+  },
+  "seq_import.qmd": {
+    "seq_import.html": "ac46ba9f"
+  },
+  "trim_pcr.qmd": {
+    "trim_pcr.html": "a7932ada"
+  },
+  "dada2.qmd": {
+    "dada2.html": "11c05310"
+  },
+  "phylo_tree.qmd": {
+    "phylo_tree.html": "4a1b2e41"
+  },
+  "taxa.qmd": {
+    "taxa.html": "865cebcb"
+  },
+  "rarefaction.qmd": {
+    "rarefaction.html": "4bf0eed3"
+  },
+  "diversity.qmd": {
+    "diversity.html": "99f74f7f"
+  },
+  "alpha.qmd": {
+    "alpha.html": "e8130469"
+  },
+  "beta.qmd": {
+    "beta.html": "a5495454"
+  },
+  "diff_abund.qmd": {
+    "diff_abund.html": "572b1600"
+  },
+  "final.qmd": {
+    "final.html": "167b326e"
+  },
+  "appendix.qmd": {
+    "appendix.html": "ebea1dcd"
+  },
+  "neof.qmd": {
+    "neof.html": "d36791e0"
+  },
+  "resources.qmd": {
+    "resources.html": "b6b450d2"
+  },
+  "mamba.qmd": {
+    "mamba.html": "161c968d"
+  },
+  "diversity_values.qmd": {
+    "diversity_values.html": "46cdb662"
+  },
+  "supp_intro.qmd": {
+    "supp_intro.html": "55f8b416"
+  },
+  "export_artifacts.qmd": {
+    "export_artifacts.html": "2a1b6e97"
+  },
+  "handy.qmd": {
+    "handy.html": "9e23b24f"
+  },
+  "qiime2_resources.qmd": {
+    "qiime2_resources.html": "9ad2ba33"
+  },
+  "r_packages.qmd": {
+    "r_packages.html": "1254674d"
+  }
+}

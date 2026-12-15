@@ -1,0 +1,15 @@
+{
+  "hash": "e518598d636b64c6f7754e5f9ee7c610",
+  "result": {
+    "engine": "knitr",
+    "markdown": "---\nengine: knitr\n---\n\n# Mamba installs\n![](images/mamba_logo.png){style=\"width:200px; border-radius:5px\" fig-align=\"center\"}\n\n## Mamba installation and environment {#mamba_install}\n\nMamba is a reimplementation of conda. It is a great tool for installing bioinformatic packages including R packages.\n\nMamba github: <https://github.com/mamba-org/mamba>\n\nThe best way to use Mamba is to install Miniforge. It has both Conda and Mamba commands.\n\nMiniforge installation: <https://github.com/conda-forge/miniforge>\n\nMamba guide: <https://mamba.readthedocs.io/en/latest/user_guide/mamba.html>\n\nTo create the mamba environment `qiime2-amplicon-2025.10` run the below commands in your bash. You will need to have installed `mamba` first.\n\n\n::: {.cell}\n\n```{.bash .cell-code}\n#QIIME2\nconda env create \\\n  --name qiime2-amplicon-2025.10 \\\n  --file https://raw.githubusercontent.com/qiime2/distributions/refs/heads/dev/2025.10/amplicon/released/qiime2-amplicon-ubuntu-latest-conda.yml\n```\n:::\n\n\n__Note__: You may want to install the most recent version of QIIME2. Please see the following page for installation instructions: https://library.qiime2.org/quickstart/amplicon.",
+    "supporting": [],
+    "filters": [
+      "rmarkdown/pagebreak.lua"
+    ],
+    "includes": {},
+    "engineDependencies": {},
+    "preserve": {},
+    "postProcess": true
+  }
+}
