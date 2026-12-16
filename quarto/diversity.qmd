@@ -1,6 +1,9 @@
 # Diversity analysis {#diversity}
 ![](images/diversity.png){style="width:200px; background:white; border-radius:5px" fig-align="center"}
 
+MATTHEW LOOK INTO DOING THIS STEP WITH Q2-BOOTS FOR ITERATIVE RAREFACTION
+
+
 <u id='alpha_tip'>Alpha</u> diversity is a representation of the diversity within a sample. There are many possible metrics for estimating <u id='alpha_tip'>alpha</u> diversity (QIIME2 allows 30 metrics to be estimated), including the [“Shannon” metric](#shannon), the number of [observed features](#obvs) and [Faith’s phylogenetic distance](#faith) (Shannon,
 1948, Faith, 1992).
 

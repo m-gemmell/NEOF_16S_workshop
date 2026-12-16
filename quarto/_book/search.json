@@ -4,39 +4,9 @@
     "href": "index.html",
     "title": "NEOF Bacterial 16S metabarcoding",
     "section": "",
-    "text": "1 Introduction\nSequencing of the 16S rRNA gene is a well established method of determining the bacterial taxonomic composition of microbiomes. This has been used for human and animal body sites, soil, sewage, clouds, deserts, permafrost and many other environments. This course will give you the ability to describe the advantages and disadvantages of 16S rRNA sequencing, and analyse 16S rRNA datasets with the QIIME2 bioinformatics platform.\nSessions will start with a brief presentation followed by self-paced computer practicals guided by this online interactive book. This book will contain theory and practice code. Multiple choice questions will guide the interpretation of results.\nAt the end of the course learners will be able to:\nThere are supplementary materials including exporting of QIIME2 artifacts, various handy QIIME2 commands, and introduction to some useful R packages. These can be run through after the course.",
+    "text": "1 Introduction\nSequencing of the 16S rRNA gene is a well established method of determining the bacterial taxonomic composition of microbiomes. This has been used for human and animal body sites, soil, sewage, clouds, deserts, permafrost and many other environments. This course will give you the ability to describe the advantages and disadvantages of 16S rRNA sequencing, and analyse 16S rRNA datasets with the QIIME2 bioinformatics platform.\nSessions will start with a brief presentation followed by self-paced computer practicals guided by this online interactive book. This book will contain theory and practice code. Multiple choice questions will guide the interpretation of results.",
     "crumbs": [
       "<span class='chapter-number'>1</span>  <span class='chapter-title'>Introduction</span>"
-    ]
-  },
-  {
-    "objectID": "intro.html",
-    "href": "intro.html",
-    "title": "1  Introduction",
-    "section": "",
-    "text": "This is a book created from markdown and executable code.\nSee Knuth (1984) for additional discussion of literate programming.\n\n\n\n\nKnuth, Donald E. 1984. “Literate Programming.” Comput. J. (USA) 27 (2): 97–111. https://doi.org/10.1093/comjnl/27.2.97.",
-    "crumbs": [
-      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Introduction</span>"
-    ]
-  },
-  {
-    "objectID": "summary.html",
-    "href": "summary.html",
-    "title": "2  Summary",
-    "section": "",
-    "text": "In summary, this book has no content whatsoever.",
-    "crumbs": [
-      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Summary</span>"
-    ]
-  },
-  {
-    "objectID": "references.html",
-    "href": "references.html",
-    "title": "References",
-    "section": "",
-    "text": "Knuth, Donald E. 1984. “Literate Programming.” Comput.\nJ. (USA) 27 (2): 97–111. https://doi.org/10.1093/comjnl/27.2.97.",
-    "crumbs": [
-      "References"
     ]
   },
   {
@@ -54,7 +24,7 @@
     "href": "background.html",
     "title": "2  Background",
     "section": "",
-    "text": "2.1 16S rRNA\nOne of the most common aims of metagenomic analyses is to quantify the composition and diversity of a community (usually a community of prokaryotes). This can be done in several ways. A common approach is high-throughput amplicon sequencing, usually of a region of the bacterial 16S SSU rRNA gene.\nIn the amplicon sequencing approach, amplicons act as ‘tags’ identifying the different bacterial species present in the sample. These can be both identified and quantified to describe the composition of the bacterial community (also called metagenetics or metaprofiling).\nIn this workshop, we will analyse amplicon sequencing data, obtained by amplification of the variable region 4 of the 16S gene, using primer 515FB-806RB (Caporaso et al, 2011). The sequences were obtained from the Illumina MiSeq platform, 2x250bp reads, and the analysis process will be based on the software package QIIME2 (“Quantitative Insights Into Microbial Ecology”, https://qiime2.org). We will explore the bacterial populations sampled at various locations in the University of Liverpool’s Bioscience building: toilets and corridors from different floors.\nA different approach to metagenetics/amplicons sequencing is shotgun metagenomic sequencing, where the whole genomic content of a sample is sequenced. In this approach, whole genomes, rather than just representative amplicons, are sequenced (shotgun metagenomics). This DNA can be assembled, or the source of the reads can be identified and quantified in a broadly similar way to 16S analysis. This is not covered in the workshop but we (NEOF) do have a Shotgun Metagenomic workshop. Please check our training page to see if registration is open for our next Shotgun metagenomics course.\n16S ribosomal RNA is a structural RNA which is a component of the prokaryotic ribosome. Ribosomes are the site of protein synthesis, therefore all prokaryotes have at least a 16S rRNA gene that codes for the 16S ribosomal RNA.\nThe 16S rRNA gene is utilised in reconstructing phylogenies due to its slow rate of evolution, its size and its functional constancy. If the function of 16S rRNA changed then the cell could not synthesise proteins correctly and so will not survive.\nThe 16S rRNA gene is ~1,500bp long and consists of 9 variable regions separated by conserved regions. The variable regions evolve at a faster rate allowing differentiation between bacterial taxa. The conserved regions evolve at a slower rate which allows areas to carry out universal amplification on the gene, allowing for amplicon sequencing. The nine variable regions are generally called V1, V2, V3 etc.\nSecondary structure of 16S rRNA of Esherichia coli (Yarza et al, 2014)",
+    "text": "2.1 Amplicons\nOne of the most common aims of metagenomic analyses is to quantify the composition and diversity of a community (usually a community of prokaryotes). This can be done in several ways. A common approach is high-throughput amplicon sequencing, usually of a region of the bacterial 16S SSU rRNA gene.\nIn the amplicon sequencing approach, amplicons act as ‘tags’ identifying the different bacterial species present in the sample. These can be both identified and quantified to describe the composition of the bacterial community (also called metagenetics or metaprofiling).\nIn this workshop, we will analyse amplicon sequencing data, obtained by amplification of the variable region 4 of the 16S gene, using primer 515FB-806RB (Caporaso et al, 2011). The sequences were obtained from the Illumina MiSeq platform, 2x250bp reads, and the analysis process will be based on the software package QIIME2 (“Quantitative Insights Into Microbial Ecology”, https://qiime2.org). We will explore the bacterial populations sampled at various locations in the University of Liverpool’s Bioscience building: toilets and corridors from different floors.",
     "crumbs": [
       "<span class='chapter-number'>2</span>  <span class='chapter-title'>Background</span>"
     ]
@@ -63,8 +33,8 @@
     "objectID": "background.html#its-and-other-possible-marker-genes",
     "href": "background.html#its-and-other-possible-marker-genes",
     "title": "2  Background",
-    "section": "2.2 ITS and other possible marker genes",
-    "text": "2.2 ITS and other possible marker genes\n\n\n\n\n\nIt is very common to perform analysis with marker genes other than 16S, e.g. to study communities of fungi, insects or other eukaryote species. From the perspective of the bioinformatics analysis, the same overall pipeline can be used for most of the marker genes.\nITS (Internal Transcribed Spacer) is a commonly used marker alternative to 16S. QIIME2 can be used to analyse ITS with a few steps and commands required which are unnecessary for 16S rRNA data. In this tutorial, locations will be highlighted where you should consider a pipeline variation if you are using ITS. In general, we recommend searching the literature so you can be aware of the state-of-the-art methods for the analysis of your marker of interest.",
+    "section": "2.4 ITS and other possible marker genes",
+    "text": "2.4 ITS and other possible marker genes\n\n\n\n\n\nIt is very common to perform analysis with marker genes other than 16S, e.g. to study communities of fungi, insects or other eukaryote species. From the perspective of the bioinformatics analysis, the same overall pipeline can be used for most of the marker genes.\nITS (Internal Transcribed Spacer) is a commonly used marker alternative to 16S. QIIME2 can be used to analyse ITS with a few steps and commands required which are unnecessary for 16S rRNA data. In this tutorial, locations will be highlighted where you should consider a pipeline variation if you are using ITS. In general, we recommend searching the literature so you can be aware of the state-of-the-art methods for the analysis of your marker of interest.",
     "crumbs": [
       "<span class='chapter-number'>2</span>  <span class='chapter-title'>Background</span>"
     ]
@@ -73,8 +43,8 @@
     "objectID": "background.html#amplicon-sequencing",
     "href": "background.html#amplicon-sequencing",
     "title": "2  Background",
-    "section": "2.3 Amplicon sequencing",
-    "text": "2.3 Amplicon sequencing\nThe use of high-throughput amplicon-sequencing has proven to be powerful and accurate for microbial community analysis. It is currently the preferred choice used to investigate biological communities (bacterial or eukaryotic) in many samples and conditions.\nSome of the reasons for this method’s popularity are:\n\nIt is relatively easy to perform.\nIt can be performed with many samples.\nIt is relatively fast and cheap.\n\nOn the negative side, there are many steps which may potentially introduce biases in the final result:\n\nExperimental design, sampling, storage and DNA extraction methods are known to potentially reduce the initial bacterial population processed and sequenced.\nAny reagent used may add exogenous bacterial population to the samples (potentially contaminating or changing the initial bacterial amount).\nSeveral papers discuss how the PCR protocol used for the amplification of the DNA material may affect the final results (such as the creation of chimeric sequences or by preferentially amplifying certain bacterial species).\nThe choice of sequencing platform may result in the identification of different species in the same samples by having its own characteristic error-profile.\nFrom the bioinformatics perspective, the length of the sequences, and the pipeline used for the analysis are also able to add variability to the final results.\nThe identification of the species in the samples can be affected by the quality and completeness of the database used for the analysis. Additionally, it may become less precise at lower taxonomy levels such as ‘genus’ and ‘species’ (Hugerth and Andersson, 2017).\n\nAll these aspects need to be taken into account in the discussion of the results.\n\n\n\n\n\nAbove shows a representation of amplicon sequencing.\n\nDifferent species are shown as different colours, with the indication of which species are in the site under investigation. Some species may be excluded from the sequencing because they are:\n\nMissed by the sampling methods (purple dots)\nLost during the sample preparation (outside green square)\nLost by the extraction technique (outside green square)\nNot amplified in the PCR step (outside red square)\n\nRepresentation of the number of sequences obtained for a sample, showing that increasing the number of sequences increases the probability to retrieve low-abundant species in the samples. The main purpose for this analysis is to infer the number and type of species in the initial sampling site by the abundance of the sequences obtained by the sequencing experiment. In order to do this effectively, the use of mock communities and negative controls is strongly suggested to evaluate the effect of any possibly introduced bias. Additionally, normalisation of the data is absolutely necessary to compare the diversity between sample groups.",
+    "section": "2.5 Amplicon sequencing",
+    "text": "2.5 Amplicon sequencing\nThe use of high-throughput amplicon-sequencing has proven to be powerful and accurate for microbial community analysis. It is currently the preferred choice used to investigate biological communities (bacterial or eukaryotic) in many samples and conditions.\nSome of the reasons for this method’s popularity are:\n\nIt is relatively easy to perform.\nIt can be performed with many samples.\nIt is relatively fast and cheap.\n\nOn the negative side, there are many steps which may potentially introduce biases in the final result:\n\nExperimental design, sampling, storage and DNA extraction methods are known to potentially reduce the initial bacterial population processed and sequenced.\nAny reagent used may add exogenous bacterial population to the samples (potentially contaminating or changing the initial bacterial amount).\nSeveral papers discuss how the PCR protocol used for the amplification of the DNA material may affect the final results (such as the creation of chimeric sequences or by preferentially amplifying certain bacterial species).\nThe choice of sequencing platform may result in the identification of different species in the same samples by having its own characteristic error-profile.\nFrom the bioinformatics perspective, the length of the sequences, and the pipeline used for the analysis are also able to add variability to the final results.\nThe identification of the species in the samples can be affected by the quality and completeness of the database used for the analysis. Additionally, it may become less precise at lower taxonomy levels such as ‘genus’ and ‘species’ (Hugerth and Andersson, 2017).\n\nAll these aspects need to be taken into account in the discussion of the results.\n\n\n\n\n\nAbove shows a representation of amplicon sequencing.\n\nDifferent species are shown as different colours, with the indication of which species are in the site under investigation. Some species may be excluded from the sequencing because they are:\n\nMissed by the sampling methods (purple dots)\nLost during the sample preparation (outside green square)\nLost by the extraction technique (outside green square)\nNot amplified in the PCR step (outside red square)\n\nRepresentation of the number of sequences obtained for a sample, showing that increasing the number of sequences increases the probability to retrieve low-abundant species in the samples. The main purpose for this analysis is to infer the number and type of species in the initial sampling site by the abundance of the sequences obtained by the sequencing experiment. In order to do this effectively, the use of mock communities and negative controls is strongly suggested to evaluate the effect of any possibly introduced bias. Additionally, normalisation of the data is absolutely necessary to compare the diversity between sample groups.",
     "crumbs": [
       "<span class='chapter-number'>2</span>  <span class='chapter-title'>Background</span>"
     ]
@@ -114,7 +84,7 @@
     "href": "qiime2.html#prepare-the-sequence-dataset",
     "title": "3  Introduction to QIIME2",
     "section": "3.3 Prepare the sequence dataset",
-    "text": "3.3 Prepare the sequence dataset\n\n\n\n\n\nYou will be using a raw dataset as the tutorial data. It still includes low quality sequences, Illumina sequencing adapters as well as PCR primers. Before proceeding with the analysis, it is a good strategy to investigate the quality of the sequences.\nThe PCR primers used for the amplification may have degenerate positions (required for annealing to the large variety of species in the samples). This adds ‘random’ variability outside the target region. These unknown sequences may affect the subsequent taxonomy identification as well as the error-correction step. We will use Cutadapt to remove the PCR primers before any other step.\nIf the analysis is based on a marker gene different than 16S, other quality trimming may be required. In the case of the ITS marker gene, the common practice is to trim off the conserved regions (SSU, 5.8S or LSU) that may be contained in the final amplicon. The ‘ITSxpress’ software (Rivers et al., 2018) is designed for this specific task and it is available as a QIIME2 plug-in, though it requires specific installation steps because it is not installed with the basic (core) installation process. Plugins page for ITSxpress: (https://old-library.qiime2.org/plugins/q2-itsxpress/8/)\nFor all plugins see the following 2 pages:\n\nPlugins webpage of new QIIME2 site (not all plugins transferred to new site): https://library.qiime2.org/plugins.\nPlugins webpage of old QIIME2 site (These should still work for newer version of QIIME2): https://old-library.qiime2.org/plugins/.",
+    "text": "3.3 Prepare the sequence dataset\n\n\n\n\n\nYou will be using a raw dataset as the tutorial data. It still includes low quality sequences, Illumina sequencing adapters as well as PCR primers. Before proceeding with the analysis, it is a good strategy to investigate the quality of the sequences.\nThe PCR primers used for the amplification may have degenerate positions (required for annealing to the large variety of species in the samples). This adds ‘random’ variability outside the target region. These unknown sequences may affect the subsequent taxonomy identification as well as the error-correction step. We will use Cutadapt to remove the PCR primers before any other step.\nIf the analysis is based on a marker gene different than 16S, other quality trimming may be required. In the case of the ITS marker gene, the common practice is to trim off the conserved regions (SSU, 5.8S or LSU) that may be contained in the final amplicon. The ‘ITSxpress’ software (Rivers et al., 2018) is designed for this specific task and it is available as a QIIME2 plug-in, though it requires specific installation steps because it is not installed with the basic (core) installation process. Github page for ITSxpress: (https://github.com/USDA-ARS-GBRU/itsxpress)\nFor all plugins see the following 2 pages:\n\nPlugins webpage of new QIIME2 site (not all plugins transferred to new site): https://library.rachis.org/plugins.\nPlugins webpage of old QIIME2 site (These should still work for newer version of QIIME2): https://old-library.qiime2.org/plugins/.",
     "crumbs": [
       "<span class='chapter-number'>3</span>  <span class='chapter-title'>Introduction to QIIME2</span>"
     ]
@@ -154,7 +124,7 @@
     "href": "qiime2.html#data-normalisation",
     "title": "3  Introduction to QIIME2",
     "section": "3.7 Data normalisation",
-    "text": "3.7 Data normalisation\n\n\n\n\n\nAny further analyses to compare the identified ASVs among sample groups (either alpha- or beta-diversity or differential abundance) should account for the features of the abundance table that can cause erroneous results (Weiss et al., 2017). These features are:\n\nThe microbial community in each sample may be represented by different numbers of sequences (i.e. sequencing depth for each sample).\nThe abundance table is usually sparse. That is, most of the ASVs are present only in a few samples and therefore the abundance table contains many ‘0’ values (it is also possible that a particular species is present in a sample but below the detection limit of the methods).\nThe total number of sequences obtained reflect the relative abundance of species sequenced rather that the absolute abundance of the species present in the sample (this is commonly referred as ‘compositional nature’ of the data). The relative abundances for the taxa are therefore not independent as in the underlying assumption of many frequently used statistical methods (Gloor et al., 2017).\n\nA normalisation step for the data is required to mitigate these effects and to allow easier data interpretation. The most used normalisation methods are:\n\nNormalisation by rarefaction. This is performed by reducing all the samples to the same sequence count, by random sub-sampling of the sequences.\n\nThis method may lead to a potential reduction of the species in your dataset (alpha-diversity) and to the exclusion of any samples not reaching the selected total count per sample.\n\nDESeq method (borrowed from transcriptomic research)\nScaling the abundance table by a fixed value or proportion.\nApplying a log-ratio transformation proposed by Aitchinson (1982) in analogy of compositional dataset.\n\nThis is aimed to convert the abundance data into scales on which it is possible to apply conventional statistical procedures.\n\n\nMethods b-d convert the abundance table into a normalised-abundance table with different strengths and pitfalls, therefore they can affect results for beta-diversity and differential abundant analysis.\nThese normalisation methods were compared by Weiss and colleagues (2017), but their simulations show that different methods may result in different sensitivity and different false discovery rates.\nIn this tutorial, following the QIIME2 current tutorial and other literature, we will apply the ‘rarefaction’ method, in the context of the alpha- and beta-diversity analysis.",
+    "text": "3.7 Data normalisation\n\n\n\n\n\nAny further analyses to compare the identified ASVs among sample groups (either alpha- or beta-diversity or differential abundance) should account for the features of the abundance table that can cause erroneous results (Weiss et al., 2017). These features are:\n\nThe microbial community in each sample may be represented by different numbers of sequences (i.e. sequencing depth) for each sample.\nThe abundance table is usually sparse. That is, most of the ASVs are present only in a few samples and therefore the abundance table contains many ‘0’ values (it is also possible that a particular species is present in a sample but below the detection limit of the methods).\nThe total number of sequences obtained reflect the relative abundance of species sequenced rather that the absolute abundance of the species present in the sample (this is commonly referred as ‘compositional nature’ of the data). The relative abundances for the taxa are therefore not independent as in the underlying assumption of many frequently used statistical methods (Gloor et al., 2017).\n\nA normalisation step for the data is required to mitigate these effects and to allow easier data interpretation. The most used normalisation methods are:\n\nNormalisation by rarefaction. This is performed by reducing all the samples to the same sequence count, by random sub-sampling of the sequences.\n\nThis method may lead to a potential reduction of the species in your dataset (alpha-diversity) and to the exclusion of any samples not reaching the selected total count per sample.\n\nDESeq method (borrowed from transcriptomic research)\nScaling the abundance table by a fixed value or proportion.\nApplying a log-ratio transformation proposed by Aitchinson (1982) in analogy of compositional dataset.\n\nThis is aimed to convert the abundance data into scales on which it is possible to apply conventional statistical procedures.\n\n\nMethods b-d convert the abundance table into a normalised-abundance table with different strengths and pitfalls, therefore they can affect results for beta-diversity and differential abundant analysis.\nThese normalisation methods were compared by Weiss and colleagues (2017), but their simulations show that different methods may result in different sensitivity and different false discovery rates.\nIn this tutorial, following the QIIME2 current tutorial and other literature, we will apply the ‘rarefaction’ method, in the context of the alpha- and beta-diversity analysis.",
     "crumbs": [
       "<span class='chapter-number'>3</span>  <span class='chapter-title'>Introduction to QIIME2</span>"
     ]
@@ -455,72 +425,6 @@
     ]
   },
   {
-    "objectID": "phylo_tree.html",
-    "href": "phylo_tree.html",
-    "title": "11  Phylogenetic tree construction",
-    "section": "",
-    "text": "11.1 MAFFT alignment\nIn this section we will obtain a phylogenetic tree of our ASV representative sequences. The final rooted tree will be used to compute phylogenetically aware alpha- and beta-diversity metrics such as Faith’s Phylogenetic Distance (Faith’s PD) and UniFrac distances. This is only carried out on marker regions for which this is possible (therefore excluding ITS and others).\nThe first step is to align our representative sequences against each other. This is very straightforward as 16S amplicon sequences are relatively similar and short in length.\nqiime alignment mafft \\\n--i-sequences rep-seqs-dada2.qza \\\n--o-alignment aligned-rep-seqs.qza",
-    "crumbs": [
-      "ASVs, Taxonomy, and phylogeny",
-      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Phylogenetic tree construction</span>"
-    ]
-  },
-  {
-    "objectID": "phylo_tree.html#mafft-alignment",
-    "href": "phylo_tree.html#mafft-alignment",
-    "title": "11  Phylogenetic tree construction",
-    "section": "",
-    "text": "Parameters\n\n\n\n\n\n\n--i-sequences: Input artifact containing the representative sequences of the features (ASVs) to be aligned.\n--o-alignment: Output artifact containing the aligned representative sequences.\n\nQIIME2 docs on qiime alignment mafft",
-    "crumbs": [
-      "ASVs, Taxonomy, and phylogeny",
-      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Phylogenetic tree construction</span>"
-    ]
-  },
-  {
-    "objectID": "phylo_tree.html#masking",
-    "href": "phylo_tree.html#masking",
-    "title": "11  Phylogenetic tree construction",
-    "section": "11.2 Masking",
-    "text": "11.2 Masking\n\n\n\n\n\nAfter alignment non-informative regions are masked. This will make our phylogenetic construction quicker and better.\n\nqiime alignment mask \\\n--i-alignment aligned-rep-seqs.qza \\\n--p-max-gap-frequency 1.0 \\\n--p-min-conservation 0.4 \\\n--o-masked-alignment masked-aligned-rep-seqs.qza\n\n\nParameters\n\n\n\n\n\n\n--i-alignment: Input artifact containing aligned representative sequences.\n--p-max-gap-frequency: This determines the relative frequency of gap characters in an aligned column for the column to be retained.\n\nThis option is provided with a number from 0-1.\n0.0 = Columns consisting of &lt;=0% gaps will be retained. I.e. a column must have no gaps to be retained.\n1.0 = Columns consisting of &lt;=100% gaps will be retained. I.e. no column will be removed based on number of gaps.\n1.0 was chosen as it is the default option. Unless you have good reason this is what you should use for your future 16S analysis.\n\n--p-min-conservation: The minimum relative frequency of at least one non-gap character (e.g. A,G,C,T) in a column for that column to be retained.\n\nThis option is provided with a number from 0-1.\n0.4 = A column will be retained if it contains at least one character that is present in at least 40% of the sequences.\n\nE.g. a column consisting of 25% A, 25% G, 25% C, and 25% T will not be retained.\nA column consisting of 40% A, 20% G, 20% C, and 20% T will be retained.\n0.4 was chosen as it is the default. Unless you have good reason this is what you should use for your future 16S analysis.\n\n\n--o-masked-alignment: Output artifact containing the masked aligned representative sequences.\n\nQIIME2 docs on qiime alignment mask",
-    "crumbs": [
-      "ASVs, Taxonomy, and phylogeny",
-      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Phylogenetic tree construction</span>"
-    ]
-  },
-  {
-    "objectID": "phylo_tree.html#un-rooted-tree-creation-with-fasttree",
-    "href": "phylo_tree.html#un-rooted-tree-creation-with-fasttree",
-    "title": "11  Phylogenetic tree construction",
-    "section": "11.3 Un-rooted tree creation with FASTTREE",
-    "text": "11.3 Un-rooted tree creation with FASTTREE\n\n\n\n\n\nCreate an un-rooted maximum-likelihood tree from our masked alignment with the Fasttree 2 tool.\n\nqiime phylogeny fasttree \\\n--i-alignment masked-aligned-rep-seqs.qza \\\n--o-tree unrooted-tree.qza\n\n\nParameters\n\n\n\n\n\n\n--i-alignment: Input artifact containing the masked aligned representative sequences.\n--o-tree: Output artifact containing the un-rooted tree.\n\nQIIME2 docs on qiime phylogeny fasttree",
-    "crumbs": [
-      "ASVs, Taxonomy, and phylogeny",
-      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Phylogenetic tree construction</span>"
-    ]
-  },
-  {
-    "objectID": "phylo_tree.html#rooted-tree-creation",
-    "href": "phylo_tree.html#rooted-tree-creation",
-    "title": "11  Phylogenetic tree construction",
-    "section": "11.4 Rooted tree creation",
-    "text": "11.4 Rooted tree creation\n\n\n\n\n\nFinally the un-rooted tree is rooted.\n\nqiime phylogeny midpoint-root \\\n--i-tree unrooted-tree.qza \\\n--o-rooted-tree rooted-tree.qza\n\n\nParameters\n\n\n\n\n\n\n--i-tree: Input artifact containing the un-rooted tree\n--o-rooted-tree: Output artifact containing the rooted tree.\n\nQIIME2 docs on qiime phylogeny midpoint-root",
-    "crumbs": [
-      "ASVs, Taxonomy, and phylogeny",
-      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Phylogenetic tree construction</span>"
-    ]
-  },
-  {
-    "objectID": "phylo_tree.html#phylogeny-summary",
-    "href": "phylo_tree.html#phylogeny-summary",
-    "title": "11  Phylogenetic tree construction",
-    "section": "11.5 Phylogeny: summary",
-    "text": "11.5 Phylogeny: summary\n\n\n\n\n\nAll these steps should finish in approximately 3 minutes. The final artifact for later use is ‘rooted-tree.qza’. This is a rooted tree that will be used for some biodiversity measures that require phylogenetic information.\nThe file ‘rooted-tree.qza’ contains a phylogenetic tree that can be exported to a newick file. This is covered in the supplemental book.",
-    "crumbs": [
-      "ASVs, Taxonomy, and phylogeny",
-      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Phylogenetic tree construction</span>"
-    ]
-  },
-  {
     "objectID": "taxa.html",
     "href": "taxa.html",
     "title": "10  ASV taxonomic assignment",
@@ -609,6 +513,72 @@
     ]
   },
   {
+    "objectID": "phylo_tree.html",
+    "href": "phylo_tree.html",
+    "title": "11  Phylogenetic tree construction",
+    "section": "",
+    "text": "11.1 MAFFT alignment\nIn this section we will obtain a phylogenetic tree of our ASV representative sequences. The final rooted tree will be used to compute phylogenetically aware alpha- and beta-diversity metrics such as Faith’s Phylogenetic Distance (Faith’s PD) and UniFrac distances. This is only carried out on marker regions for which this is possible (therefore excluding ITS and others).\nThe first step is to align our representative sequences against each other. This is very straightforward as 16S amplicon sequences are relatively similar and short in length.\nqiime alignment mafft \\\n--i-sequences rep-seqs-dada2.qza \\\n--o-alignment aligned-rep-seqs.qza",
+    "crumbs": [
+      "ASVs, Taxonomy, and phylogeny",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Phylogenetic tree construction</span>"
+    ]
+  },
+  {
+    "objectID": "phylo_tree.html#mafft-alignment",
+    "href": "phylo_tree.html#mafft-alignment",
+    "title": "11  Phylogenetic tree construction",
+    "section": "",
+    "text": "Parameters\n\n\n\n\n\n\n--i-sequences: Input artifact containing the representative sequences of the features (ASVs) to be aligned.\n--o-alignment: Output artifact containing the aligned representative sequences.\n\nQIIME2 docs on qiime alignment mafft",
+    "crumbs": [
+      "ASVs, Taxonomy, and phylogeny",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Phylogenetic tree construction</span>"
+    ]
+  },
+  {
+    "objectID": "phylo_tree.html#masking",
+    "href": "phylo_tree.html#masking",
+    "title": "11  Phylogenetic tree construction",
+    "section": "11.2 Masking",
+    "text": "11.2 Masking\n\n\n\n\n\nAfter alignment non-informative regions are masked. This will make our phylogenetic construction quicker and better.\n\nqiime alignment mask \\\n--i-alignment aligned-rep-seqs.qza \\\n--p-max-gap-frequency 1.0 \\\n--p-min-conservation 0.4 \\\n--o-masked-alignment masked-aligned-rep-seqs.qza\n\n\nParameters\n\n\n\n\n\n\n--i-alignment: Input artifact containing aligned representative sequences.\n--p-max-gap-frequency: This determines the relative frequency of gap characters in an aligned column for the column to be retained.\n\nThis option is provided with a number from 0-1.\n0.0 = Columns consisting of &lt;=0% gaps will be retained. I.e. a column must have no gaps to be retained.\n1.0 = Columns consisting of &lt;=100% gaps will be retained. I.e. no column will be removed based on number of gaps.\n1.0 was chosen as it is the default option. Unless you have good reason this is what you should use for your future 16S analysis.\n\n--p-min-conservation: The minimum relative frequency of at least one non-gap character (e.g. A,G,C,T) in a column for that column to be retained.\n\nThis option is provided with a number from 0-1.\n0.4 = A column will be retained if it contains at least one character that is present in at least 40% of the sequences.\n\nE.g. a column consisting of 25% A, 25% G, 25% C, and 25% T will not be retained.\nA column consisting of 40% A, 20% G, 20% C, and 20% T will be retained.\n0.4 was chosen as it is the default. Unless you have good reason this is what you should use for your future 16S analysis.\n\n\n--o-masked-alignment: Output artifact containing the masked aligned representative sequences.\n\nQIIME2 docs on qiime alignment mask",
+    "crumbs": [
+      "ASVs, Taxonomy, and phylogeny",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Phylogenetic tree construction</span>"
+    ]
+  },
+  {
+    "objectID": "phylo_tree.html#un-rooted-tree-creation-with-fasttree",
+    "href": "phylo_tree.html#un-rooted-tree-creation-with-fasttree",
+    "title": "11  Phylogenetic tree construction",
+    "section": "11.3 Un-rooted tree creation with FASTTREE",
+    "text": "11.3 Un-rooted tree creation with FASTTREE\n\n\n\n\n\nCreate an un-rooted maximum-likelihood tree from our masked alignment with the Fasttree 2 tool.\n\nqiime phylogeny fasttree \\\n--i-alignment masked-aligned-rep-seqs.qza \\\n--o-tree unrooted-tree.qza\n\n\nParameters\n\n\n\n\n\n\n--i-alignment: Input artifact containing the masked aligned representative sequences.\n--o-tree: Output artifact containing the un-rooted tree.\n\nQIIME2 docs on qiime phylogeny fasttree",
+    "crumbs": [
+      "ASVs, Taxonomy, and phylogeny",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Phylogenetic tree construction</span>"
+    ]
+  },
+  {
+    "objectID": "phylo_tree.html#rooted-tree-creation",
+    "href": "phylo_tree.html#rooted-tree-creation",
+    "title": "11  Phylogenetic tree construction",
+    "section": "11.4 Rooted tree creation",
+    "text": "11.4 Rooted tree creation\n\n\n\n\n\nFinally the un-rooted tree is rooted.\n\nqiime phylogeny midpoint-root \\\n--i-tree unrooted-tree.qza \\\n--o-rooted-tree rooted-tree.qza\n\n\nParameters\n\n\n\n\n\n\n--i-tree: Input artifact containing the un-rooted tree\n--o-rooted-tree: Output artifact containing the rooted tree.\n\nQIIME2 docs on qiime phylogeny midpoint-root",
+    "crumbs": [
+      "ASVs, Taxonomy, and phylogeny",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Phylogenetic tree construction</span>"
+    ]
+  },
+  {
+    "objectID": "phylo_tree.html#phylogeny-summary",
+    "href": "phylo_tree.html#phylogeny-summary",
+    "title": "11  Phylogenetic tree construction",
+    "section": "11.5 Phylogeny: summary",
+    "text": "11.5 Phylogeny: summary\n\n\n\n\n\nAll these steps should finish in approximately 3 minutes. The final artifact for later use is ‘rooted-tree.qza’. This is a rooted tree that will be used for some biodiversity measures that require phylogenetic information.\nThe file ‘rooted-tree.qza’ contains a phylogenetic tree that can be exported to a newick file. This is covered in the supplemental book.",
+    "crumbs": [
+      "ASVs, Taxonomy, and phylogeny",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Phylogenetic tree construction</span>"
+    ]
+  },
+  {
     "objectID": "rarefaction.html",
     "href": "rarefaction.html",
     "title": "12  Sequencing depth evaluation",
@@ -657,7 +627,7 @@
     "href": "diversity.html",
     "title": "13  Diversity analysis",
     "section": "",
-    "text": "13.1 Diversity: run\nAlpha diversity is a representation of the diversity within a sample. There are many possible metrics for estimating alpha diversity (QIIME2 allows 30 metrics to be estimated), including the “Shannon” metric, the number of observed features and Faith’s phylogenetic distance (Shannon, 1948, Faith, 1992).\nBeta diversity is diversity among different communities. There are many possible metrics to represent the distance among samples (QIIME2 allows 34 to be estimated). We will use the weighted and unweighted UniFrac metrics (Lozupone and Knight, 2005, Lozupone et al., 2007) and the Bray-Curtis metric (Bray and Curtis, 1957) (More info on these metrics in the appendix).\nQIIME2 includes a wrapper script to co-investigate alpha- and beta-diversity at the same time. This script includes only a selected list of alpha- and beta-diversity metrics, but these are usually enough to investigate the dataset. It is possible to use different metrics using the single scripts for alpha and beta-diversity (https://amplicon-docs.qiime2.org/en/latest/references/plugins/diversity.html).\nqiime diversity core-metrics-phylogenetic \\\n--i-table table-dada2.qza \\\n--i-phylogeny rooted-tree.qza \\\n--p-sampling-depth 34584 \\\n--output-dir dada2-diversity-34584 \\\n--m-metadata-file metadata.file.txt",
+    "text": "13.1 Diversity: run\nMATTHEW LOOK INTO DOING THIS STEP WITH Q2-BOOTS FOR ITERATIVE RAREFACTION\nAlpha diversity is a representation of the diversity within a sample. There are many possible metrics for estimating alpha diversity (QIIME2 allows 30 metrics to be estimated), including the “Shannon” metric, the number of observed features and Faith’s phylogenetic distance (Shannon, 1948, Faith, 1992).\nBeta diversity is diversity among different communities. There are many possible metrics to represent the distance among samples (QIIME2 allows 34 to be estimated). We will use the weighted and unweighted UniFrac metrics (Lozupone and Knight, 2005, Lozupone et al., 2007) and the Bray-Curtis metric (Bray and Curtis, 1957) (More info on these metrics in the appendix).\nQIIME2 includes a wrapper script to co-investigate alpha- and beta-diversity at the same time. This script includes only a selected list of alpha- and beta-diversity metrics, but these are usually enough to investigate the dataset. It is possible to use different metrics using the single scripts for alpha and beta-diversity (https://amplicon-docs.qiime2.org/en/latest/references/plugins/diversity.html).\nqiime diversity core-metrics-phylogenetic \\\n--i-table table-dada2.qza \\\n--i-phylogeny rooted-tree.qza \\\n--p-sampling-depth 34584 \\\n--output-dir dada2-diversity-34584 \\\n--m-metadata-file metadata.file.txt",
     "crumbs": [
       "Analysis",
       "<span class='chapter-number'>13</span>  <span class='chapter-title'>Diversity analysis</span>"
@@ -850,198 +820,22 @@
     ]
   },
   {
-    "objectID": "appendix.html",
-    "href": "appendix.html",
-    "title": "Appendix B — NEOF",
-    "section": "",
-    "text": "C Resources\nNEOF is a centre of excellence that allows the UK to maintain and develop its world-leading position in environmental omics.",
-    "crumbs": [
-      "Appendices",
-      "<span class='chapter-number'>B</span>  <span class='chapter-title'>NEOF</span>"
-    ]
-  },
-  {
-    "objectID": "appendix.html#suggested-readings",
-    "href": "appendix.html#suggested-readings",
-    "title": "Appendix B — NEOF",
-    "section": "C.1 Suggested readings",
-    "text": "C.1 Suggested readings\nThe QIIME2 tutorials page contains many useful protocols and possible usage for these scripts (https://docs.qiime2.org/2024.10/tutorials/).\nThe QIIME scripts collection (http://qiime.org/scripts/index.html) includes many other useful scripts that we have not described, each script with its own description and tips for using it. We encourage you to explore this resource.\nDiversity of 16S rRNA Genes within Individual Prokaryotic Genomes Anna Y. Pei, William E. Oberdorf, Carlos W. Nossa, Ankush Agarwal, Pooja Chokshi, Erika A. Gerz, Zhida Jin, Peng Lee, Liying Yang, Michael Poles, Stuart M. Brown, Steven Sotero, Todd DeSantis, Eoin Brodie, Karen Nelson, and Zhiheng Pei (2010) APPLIED AND ENVIRONMENTAL MICROBIOLOGY.\nhttp://www.ncbi.nlm.nih.gov/pmc/articles/PMC2893482/\nAnalysis, Optimization and Verification of Illumina- Generated 16S rRNA Gene Amplicon Surveys Michael C. Nelson, Hilary G. Morrison, Jacquelynn Benjamino, Sharon L. Grim, Joerg Graf. (2014) PlosONE\nhttp://journals.plos.org/plosone/article?id=10.1371/journal.pone.0094249\nInterpreting 16S metagenomic data without clustering to achieve sub-OTU resolution Mikhail Tikhonov, Robert W Leach and Ned S Wingreen (2015) ISME http://www.nature.com/ismej/journal/v9/n1/full/ismej2014117a.html\nDe novo clustering methods outperform reference-based methods for assigning 16S rRNA gene sequences to operational taxonomic units Sarah L. Westcott and Patrick D. Schloss (2015) PeerJ\nhttp://www.ncbi.nlm.nih.gov/pmc/articles/PMC4675110/\nTo rarefy or not to rarefy: robustness and efficiency trade-offs of rarefying microbiome data, Johnny Hong, Ulas Karaoz, Perry de Valpine, William Fithian (2022) Oxford academic Bioinformatics\nhttps://academic.oup.com/bioinformatics/article/38/9/2389/6536959\nWaste Not, Want Not: Why Rarefying Microbiome Data Is Inadmissible. Paul J. McMurdie, Susan Holmes (2014) Plos ONE.\nhttp://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1003531\nNormalization and microbial differential abundance strategies depend upon data characteristics. Sophie Weiss, Zhenjiang Zech Xu, Shyamal Peddada, Amnon Amir, Kyle Bittinger, Antonio Gonzalez, Catherine Lozupone, Jesse R. Zaneveld, Yoshiki Vázquez-Baeza, Amanda Birmingham, Embriette R. Hyde and Rob Knight (2017) Microbiome\nhttps://microbiomejournal.biomedcentral.com/articles/10.1186/s40168-017-0237-y\nApplication of multivariate statiastical techniques in microbial ecology. Paliy O, Shankar V (2016) Molecular Ecology\nhttp://onlinelibrary.wiley.com/doi/10.1111/mec.13536/abstract\nExact sequence variants should replace operational taxonomic units in marker-gene data analysis. Benjamin J Callahan, Paul J McMurdie & Susan P Holmes (2017).\nhttps://www.nature.com/articles/ismej2017119\nOptimizing taxonomic classification of marker gene amplicon sequences Nicholas A Bokulich, Benjamin D Kaehler, Jai Ram Rideout, Matthew Dillon, Evan Bolyen, Rob Knight, Gavin A. Huttley, J. Gregory Caporaso\nhttps://microbiomejournal.biomedcentral.com/articles/10.1186/s40168-018-0470-z\nDenoising the Denoisers: An independent evaluation of microbiome 3 sequence error-correction methods. Nearing Jacob, Douglas Gavin, Comeau Andre, Langille Morngan\nhttps://peerj.com/articles/5364/\nCompositional data analysis of the microbiome: fundamentals, tools, and challenges. Tsilimigras, M.C. and Fodor, A.A.\nhttps://www.sciencedirect.com/science/article/pii/S1047279716300722",
-    "crumbs": [
-      "Appendices",
-      "<span class='chapter-number'>B</span>  <span class='chapter-title'>NEOF</span>"
-    ]
-  },
-  {
-    "objectID": "appendix.html#other-useful-resources",
-    "href": "appendix.html#other-useful-resources",
-    "title": "Appendix B — NEOF",
-    "section": "C.2 Other useful resources",
-    "text": "C.2 Other useful resources\nA list of very useful site to look at for questions, suggestion and protocols\nQIIME2 forum: https://forum.qiime2.org\nSEQanswers: http://seqanswers.com\nResearchGate: https://www.researchgate.net/topics",
-    "crumbs": [
-      "Appendices",
-      "<span class='chapter-number'>B</span>  <span class='chapter-title'>NEOF</span>"
-    ]
-  },
-  {
-    "objectID": "appendix.html#references",
-    "href": "appendix.html#references",
-    "title": "Appendix B — NEOF",
-    "section": "C.3 References",
-    "text": "C.3 References\n\nAitchison J., (1982). The statistical analysis of compositional data. Journal of the Royal Statistical Society. Series B (Methodological), pp.139-177.\nCaporaso, J. G. et al. Global patterns of 16S rRNA diversity at a depth of millions of sequences per sample. Proc Natl Acad Sci USA 108, 4516–4522 (2011)\nGloor GB, Macklaim JM, Pawlowsky-Glahn V, and Egozcue, JJ. (2017). Microbiome datasets are compositional: and this is not optional. Frontiers in microbiology, 8, p.2224.\nHugerth, L.W. and Andersson, A.F., 2017. Analysing microbial community composition through amplicon sequencing: from sampling to hypothesis testing. Frontiers in microbiology, 8, p.1561.\nPollock J, Glendinning L, Wisedchanwet T, and Watson M. The madness of microbiome: Attempting to find consensus “best practice” for 16S microbiome studies. (2018) Appl Env Microbiology\nRivers, A.R., Weber, K.C., Gardner, T.G., Liu, S. and Armstrong, S.D., 2018. ITSxpress: Software to rapidly trim internally transcribed spacer sequences with quality scores for marker gene analysis. F1000Research, 7.\nShannon, C.E., 1948. A mathematical theory of communication. Bell system technical journal, 27(3), pp.379-423.\nWeiss S, Zech Xu ZZ, Peddada S, Amir A, Bittinger K, Gonzalez A, Lozupone C, Zaneveld JR, Vázquez-Baeza Y, Birmingham A, Hydev ER, and Knight R. Normalization and microbial differential abundance strategies depend upon data characteristics. (2017) Microbiome. 3;5(1):27\nWerner JJ, Koren O, Hugenholtz P, DeSantis TZ, Walters WA, Caporaso JG, Angenent LT, Knight R, Ley RE. Impact of training sets on classification of high-throughput bacterial 16s rRNA gene surveys. (2012) ISME J. 6(1):94-103.\nYarza, P., Yilmaz, P., Pruesse, E., Glöckner, F.O., Ludwig, W., Schleifer, K.H., Whitman, W.B., Euzéby, J., Amann, R. and Rosselló-Móra, R., 2014. Uniting the classification of cultured and uncultured bacteria and archaea using 16S rRNA gene sequences. Nature Reviews Microbiology, 12(9), p.635.\n\nCutadapt\nMartin M. Cutadapt removes adapter sequences from high-throughput sequencing reads. EMBnet.journal, 17(1):10-12, May 2011.\nQIIME2 (Quantative Insights Into Microbial Ecology)\nBolyen E, Rideout JR, Dillon MR, Bokulich NA, Abnet C, Al-Ghalith GA, Alexander H, Alm EJ, Arumugam M, Asnicar F, Bai Y, Bisanz JE, Bittinger K, Brejnrod A, Brislawn CJ, Titus Brown C, Callahan BJ,Caraballo-Rodríguez AM, Chase J, Cope E, Da Silva R, Dorrestein PC, Douglas GM, Durall DM, Duvallet C, Edwardson CF, Ernst M, Estaki M, Fouquier J, Gauglitz JM, Gibson DL, Gonzalez A, Gorlick K, Guo J, Hillmann B, Holmes S, Holste H, Huttenhower C, Huttley G, Janssen S, Jarmusch AK, Jiang L, Kaehler B, Kang K, Keefe CR, Keim P, Kelley ST, Knights D, Koester I, Kosciolek T, Kreps J, Langille MGI, Lee J, Ley R, Liu Y, Loftfield E, Lozupone C, Maher M, Marotz C, Martin BD, McDonald D, McIver LJ, Melnik AV, Metcalf JL, Morgan SC, Morton J, Naimey AT, Navas-Molina JA, Nothias LF, Orchanian SB, Pearson T, Peoples SL, Petras D, Preuss ML, Pruesse E, Rasmussen LB, Rivers A, Robeson MS, Rosenthal P, Segata N, Shaffer M, Shiffer A, Sinha R, Song SJ, Spear JR, Swafford AD, Thompson LR, Torres PJ, Trinh P, Tripathi A, Turnbaugh PJ, Ul-Hasan S, van der Hooft JJJ, Vargas F, Vázquez-Baeza Y, Vogtmann E, von Hippel M, Walters W, Wan Y, Wang M, Warren J, Weber KC, Williamson CHD, Willis AD, Xu ZZ, Zaneveld JR, Zhang Y, Knight R, Caporaso JG (2018) QIIME 2: Reproducible, interactive, scalable, and extensible microbiome data science. PeerJ pre-prints\nhttps://www.nature.com/articles/s41587-019-0209-9\nBLAST\nAltschul S.F., Gish W., Miller W., Myers E.W. and Lipman D.J. (1990). Basic local alignment search tool. J. Mol. Biol. 215: 403-410.\nhttp://blast.ncbi.nlm.nih.gov/Blast.cgi\nBray-Curtis\nBray, J. R. and J. T. Curtis. (1957). An ordination of upland forest communities of southern Wisconsin. Ecological Monographs 27:325-349\nChao1\nChao, A. 1984. Non-parametric estimation of the number of classes in a population. Scandinavian Journal ofStatistics, 11:265-270. Colwell, R.K. and Coddington, J.A. 1994. Estimating terrestrial biodiversity through extrapolation. Philosophical Transactions of the Royal Society B: Biological Sciences, 345:101-118.\nDADA2\nCallahan BJ, McMurdie PJ, Rosen MJ, Han AW, Johnson AJA. DADA2: High-resolution sample inference from Illumina amplicon data. Nat Methods. 2016. 13, 581-583.\nGNEISS\nMorton JT, Sanders J, Quinn RA, McDonald D, Gonzalez A, Vázquez-Baeza Y, Navas-Molina JA, Song SJ, Metcalf JL, Hyde ER, Lladser M, Dorrestein PC, Knight R. (2017). Balance Trees Reveal Microbial Niche Differentiation mSystem 17;2(1)\nGreengenes\nDeSantis, T. Z., P. Hugenholtz, N. Larsen, M. Rojas, E. L. Brodie, K. Keller, T. Huber, D. Dalevi, P. Hu, and G. L. Andersen. (2006). Greengenes, a Chimera-Checked 16S rRNA Gene Database and Workbench Compatible with ARB. Appl Environ Microbiol 72:5069-72.\nFaith’s Phylogenetic Diversity (PD)\nFaith. 1992. Conservation evaluation and phylogenetic diversity. Biological Conservation 61: 1-10\nFaith DP and Baker AM. Phylogenetic diversity (PD) and biodiversity conservation: some bioinformatics challenges (2006) Evol. Bioinform. 2: 121–128.\nUniFrac\nLozupone, C.; Knight, R. (2005). “UniFrac: A New Phylogenetic Method for Comparing Microbial Communities”. Applied and Environmental Microbiology 71 (12): 8228–8235\nhttps://aem.asm.org/content/71/12/8228.short\nUniFrac\nLozupone, Hamady, Kelley & Knight. (2007). “Quantitative and qualitative (beta) diversity measures lead to different insights into factors that structure microbial communities.” Appl Environ Microbiol 73 (5): 1576-85\nANCOM-BC2\nLin, H., & Peddada, S. D. (2024). Multigroup analysis of compositions of microbiomes with covariate adjustments and repeated measures. Nature Methods, 21(1), 83-91.",
-    "crumbs": [
-      "Appendices",
-      "<span class='chapter-number'>B</span>  <span class='chapter-title'>NEOF</span>"
-    ]
-  },
-  {
-    "objectID": "appendix.html#mamba_install",
-    "href": "appendix.html#mamba_install",
-    "title": "Appendix B — NEOF",
-    "section": "D.1 Mamba installation and environment",
-    "text": "D.1 Mamba installation and environment\nMamba is a reimplementation of conda. It is a great tool for installing bioinformatic packages including R packages.\nMamba github: https://github.com/mamba-org/mamba\nThe best way to use Mamba is to install Miniforge. It has both Conda and Mamba commands.\nMiniforge installation: https://github.com/conda-forge/miniforge\nMamba guide: https://mamba.readthedocs.io/en/latest/user_guide/mamba.html\nTo create the mamba environment qiime2-amplicon-2025.10 run the below commands in your bash. You will need to have installed mamba first.\n\n#QIIME2\nconda env create \\\n  --name qiime2-amplicon-2025.10 \\\n  --file https://raw.githubusercontent.com/qiime2/distributions/refs/heads/dev/2025.10/amplicon/released/qiime2-amplicon-ubuntu-latest-conda.yml\n\nNote: You may want to install the most recent version of QIIME2. Please see the following page for installation instructions: https://library.qiime2.org/quickstart/amplicon.",
-    "crumbs": [
-      "Appendices",
-      "<span class='chapter-number'>B</span>  <span class='chapter-title'>NEOF</span>"
-    ]
-  },
-  {
-    "objectID": "appendix.html#alphamet",
-    "href": "appendix.html#alphamet",
-    "title": "Appendix B — NEOF",
-    "section": "E.1 Alpha diversity metrics",
-    "text": "E.1 Alpha diversity metrics\n\n\n\nAlpha diversity measures assess the diversity of each sample separately. Generally a higher value of these indexes/measures indicates higher diversity/evenness.\n\nE.1.1 Observed features\nThe observed number of features is defined as the number of distinct features, such as ASVs, within a sample.\nThe number of observed features can also be known as the feature richness of a sample. A sample with more present features than another would be said to be richer.\n\n\nE.1.2 Evenness\nHow evenly spread the abundances are across all present features.\n\nA sample with 4 ASVs, each with 25% relative abundance would be perfectly even.\nA sample with 4 ASVs, where one ASV has 97% abundance and the other 3 have 1%, would be highly uneven.\n\n\n\nE.1.3 Faith’s PD (phylogenetic diversity)\nFaith’s PD represents the minimum total branch length that covers all taxa within the sample on a phylogenetic tree (Faith, 1992). A smaller PD value indicates a reduced expected taxonomic diversity whilst a large PD value indicates a higher expected diversity.\nA sample with 10 ASVs could have a lower Faith’s PD than a sample with only 2 ASVs. This could occur if the 10 ASV sample only has ASVs from one genus whilst the 2 ASV samples consists of ASVs from 2 different Families.\n\n\n\n\n\nE.1.4 Simpson\nA measure of diversity based on number of features present and the relative abundance of each feature. If richness and evenness increase the diversity score increases.\nEquation: \\[\nD = 1 -\n{(\n\\frac\n{\\sum n{(n-1)}}\n{N{(N-1)}}\n)}\n\\]\n\nD = Simpson diversity index\nn = Abundance of feature\nN = Total feature abundance of sample\n\nThe values range from 0 (no diversity) to 1 (infinite diversity).\n\n\nE.1.5 Simpson evenness measure (simpson_e)\nThis is a measure of evenness based on the Simpson index. It ranges from 0 (lowest eveness) to 1 (complete evenness). It compares the calculated Simpson Index of a sample to its theoretical maximum if the sample was perfectly even but had the same amount of features.\nEquation: \\[\nE_D =\n\\frac{D}\n{D_m}\n\\]\n\nED = Simpson evenness measure\nD = Simpson diversity index\nDm = Max possible Simpson diveristy index given the number of features\n\n\n\nE.1.6 Shannon\nA measure of diversity where a higher number means higher diversity. Shannon’s index accounts for both abundance and evenness of the feaures present.\nEquation:\n\\[\nH =\n-\\sum_{i=1}^{n} p_i lnp_i\n\\]\n\nH = Shannon diversity index\np = n/N\nn = Abundance of feature\nN = Total feature abundance of sample",
-    "crumbs": [
-      "Appendices",
-      "<span class='chapter-number'>B</span>  <span class='chapter-title'>NEOF</span>"
-    ]
-  },
-  {
-    "objectID": "appendix.html#betamet",
-    "href": "appendix.html#betamet",
-    "title": "Appendix B — NEOF",
-    "section": "E.2 Beta diversity metrics",
-    "text": "E.2 Beta diversity metrics\n\n\n\nBeta diversity compares 2 samples at a time. This is measured in terms of dissimilarity:\n\nA lower score indicate the 2 samples are more similar.\nA higher score indicates the 2 samples are more dissimilar.\n\n\nE.2.1 Weighted and unweighted UniFrac distances\nThe UniFrac metric is a phylogenetic distance measure between two samples. It is defined as “the sum of the unshared branch lengths between two samples divided by the total branch length (shared + unshared) of two samples” (Lozupone and Knight, 2005). This results in calculating the fraction of the branch lengths unique to each sample (ie. the higher this value is, the more dissimilar two samples are). The entire phylogenetic tree created for all the sequences of all the analysed samples is used for this calculation.\n\nUnweighted UniFrac: Only considers feature presence/absence.\nWeighted UniFrac: Takes into account feature presence/absence & abundance. I.e. the value is weighted by the abundances.\n\n\n\nE.2.2 Bray-Curtis\nThe Bray-Curtis metric is a dissimilarity measure that can quantify the level of difference between two samples. Two identical samples would have a Bray-Curtis measure of 0 (i.e. they have 0 dissimilarity).\nThere are 2 versions but the one used by QIIME2 looks at the number of features shared by the 2 samples.\nEquation:\n\\[\nCBC = 1 –\n(\\frac{2c}\n{a + b})\n\\]\n\nc = # features present in both samples\na = # features present in sample a\nb = # features present in sample b",
-    "crumbs": [
-      "Appendices",
-      "<span class='chapter-number'>B</span>  <span class='chapter-title'>NEOF</span>"
-    ]
-  },
-  {
-    "objectID": "appendix.html#diversity-resources",
-    "href": "appendix.html#diversity-resources",
-    "title": "Appendix B — NEOF",
-    "section": "E.3 Diversity Resources",
-    "text": "E.3 Diversity Resources\nFor more diveristy measure please see: https://forum.qiime2.org/t/alpha-and-beta-diversity-explanations-and-commands/2282",
-    "crumbs": [
-      "Appendices",
-      "<span class='chapter-number'>B</span>  <span class='chapter-title'>NEOF</span>"
-    ]
-  },
-  {
-    "objectID": "neof.html",
-    "href": "neof.html",
-    "title": "Appendix A — NEOF",
-    "section": "",
-    "text": "NEOF is a centre of excellence that allows the UK to maintain and develop its world-leading position in environmental omics.\n\nNEOF website\nSubscribe to the NEOF email newsletter\nRegister for other NEOF workshops\nNEOF Bioinformatics resources",
-    "crumbs": [
-      "Appendices",
-      "<span class='chapter-number'>A</span>  <span class='chapter-title'>NEOF</span>"
-    ]
-  },
-  {
-    "objectID": "resources.html",
-    "href": "resources.html",
-    "title": "Appendix B — Resources",
-    "section": "",
-    "text": "B.1 Suggested readings\nThe QIIME2 tutorials page contains many useful protocols and possible usage for these scripts (https://docs.qiime2.org/2024.10/tutorials/).\nThe QIIME scripts collection (http://qiime.org/scripts/index.html) includes many other useful scripts that we have not described, each script with its own description and tips for using it. We encourage you to explore this resource.\nDiversity of 16S rRNA Genes within Individual Prokaryotic Genomes Anna Y. Pei, William E. Oberdorf, Carlos W. Nossa, Ankush Agarwal, Pooja Chokshi, Erika A. Gerz, Zhida Jin, Peng Lee, Liying Yang, Michael Poles, Stuart M. Brown, Steven Sotero, Todd DeSantis, Eoin Brodie, Karen Nelson, and Zhiheng Pei (2010) APPLIED AND ENVIRONMENTAL MICROBIOLOGY.\nhttp://www.ncbi.nlm.nih.gov/pmc/articles/PMC2893482/\nAnalysis, Optimization and Verification of Illumina- Generated 16S rRNA Gene Amplicon Surveys Michael C. Nelson, Hilary G. Morrison, Jacquelynn Benjamino, Sharon L. Grim, Joerg Graf. (2014) PlosONE\nhttp://journals.plos.org/plosone/article?id=10.1371/journal.pone.0094249\nInterpreting 16S metagenomic data without clustering to achieve sub-OTU resolution Mikhail Tikhonov, Robert W Leach and Ned S Wingreen (2015) ISME\nhttp://www.nature.com/ismej/journal/v9/n1/full/ismej2014117a.html\nDe novo clustering methods outperform reference-based methods for assigning 16S rRNA gene sequences to operational taxonomic units Sarah L. Westcott and Patrick D. Schloss (2015) PeerJ\nhttp://www.ncbi.nlm.nih.gov/pmc/articles/PMC4675110/\nTo rarefy or not to rarefy: robustness and efficiency trade-offs of rarefying microbiome data, Johnny Hong, Ulas Karaoz, Perry de Valpine, William Fithian (2022) Oxford academic Bioinformatics\nhttps://academic.oup.com/bioinformatics/article/38/9/2389/6536959\nWaste Not, Want Not: Why Rarefying Microbiome Data Is Inadmissible. Paul J. McMurdie, Susan Holmes (2014) Plos ONE.\nhttp://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1003531\nNormalization and microbial differential abundance strategies depend upon data characteristics. Sophie Weiss, Zhenjiang Zech Xu, Shyamal Peddada, Amnon Amir, Kyle Bittinger, Antonio Gonzalez, Catherine Lozupone, Jesse R. Zaneveld, Yoshiki Vázquez-Baeza, Amanda Birmingham, Embriette R. Hyde and Rob Knight (2017) Microbiome\nhttps://microbiomejournal.biomedcentral.com/articles/10.1186/s40168-017-0237-y\nApplication of multivariate statiastical techniques in microbial ecology. Paliy O, Shankar V (2016) Molecular Ecology\nhttp://onlinelibrary.wiley.com/doi/10.1111/mec.13536/abstract\nExact sequence variants should replace operational taxonomic units in marker-gene data analysis. Benjamin J Callahan, Paul J McMurdie & Susan P Holmes (2017).\nhttps://www.nature.com/articles/ismej2017119\nOptimizing taxonomic classification of marker gene amplicon sequences Nicholas A Bokulich, Benjamin D Kaehler, Jai Ram Rideout, Matthew Dillon, Evan Bolyen, Rob Knight, Gavin A. Huttley, J. Gregory Caporaso\nhttps://microbiomejournal.biomedcentral.com/articles/10.1186/s40168-018-0470-z\nDenoising the Denoisers: An independent evaluation of microbiome 3 sequence error-correction methods. Nearing Jacob, Douglas Gavin, Comeau Andre, Langille Morngan\nhttps://peerj.com/articles/5364/\nCompositional data analysis of the microbiome: fundamentals, tools, and challenges. Tsilimigras, M.C. and Fodor, A.A.\nhttps://www.sciencedirect.com/science/article/pii/S1047279716300722",
-    "crumbs": [
-      "Appendices",
-      "<span class='chapter-number'>B</span>  <span class='chapter-title'>Resources</span>"
-    ]
-  },
-  {
-    "objectID": "resources.html#other-useful-resources",
-    "href": "resources.html#other-useful-resources",
-    "title": "Appendix B — Resources",
-    "section": "B.2 Other useful resources",
-    "text": "B.2 Other useful resources\nA list of very useful site to look at for questions, suggestion and protocols\nQIIME2 forum: https://forum.qiime2.org\nSEQanswers: http://seqanswers.com\nResearchGate: https://www.researchgate.net/topics",
-    "crumbs": [
-      "Appendices",
-      "<span class='chapter-number'>B</span>  <span class='chapter-title'>Resources</span>"
-    ]
-  },
-  {
-    "objectID": "resources.html#references",
-    "href": "resources.html#references",
-    "title": "Appendix B — Resources",
-    "section": "B.3 References",
-    "text": "B.3 References\n\nAitchison J., (1982). The statistical analysis of compositional data. Journal of the Royal Statistical Society. Series B (Methodological), pp.139-177.\nCaporaso, J. G. et al. Global patterns of 16S rRNA diversity at a depth of millions of sequences per sample. Proc Natl Acad Sci USA 108, 4516–4522 (2011)\nGloor GB, Macklaim JM, Pawlowsky-Glahn V, and Egozcue, JJ. (2017). Microbiome datasets are compositional: and this is not optional. Frontiers in microbiology, 8, p.2224.\nHugerth, L.W. and Andersson, A.F., 2017. Analysing microbial community composition through amplicon sequencing: from sampling to hypothesis testing. Frontiers in microbiology, 8, p.1561.\nPollock J, Glendinning L, Wisedchanwet T, and Watson M. The madness of microbiome: Attempting to find consensus “best practice” for 16S microbiome studies. (2018) Appl Env Microbiology\nRivers, A.R., Weber, K.C., Gardner, T.G., Liu, S. and Armstrong, S.D., 2018. ITSxpress: Software to rapidly trim internally transcribed spacer sequences with quality scores for marker gene analysis. F1000Research, 7.\nShannon, C.E., 1948. A mathematical theory of communication. Bell system technical journal, 27(3), pp.379-423.\nWeiss S, Zech Xu ZZ, Peddada S, Amir A, Bittinger K, Gonzalez A, Lozupone C, Zaneveld JR, Vázquez-Baeza Y, Birmingham A, Hydev ER, and Knight R. Normalization and microbial differential abundance strategies depend upon data characteristics. (2017) Microbiome. 3;5(1):27\nWerner JJ, Koren O, Hugenholtz P, DeSantis TZ, Walters WA, Caporaso JG, Angenent LT, Knight R, Ley RE. Impact of training sets on classification of high-throughput bacterial 16s rRNA gene surveys. (2012) ISME J. 6(1):94-103.\nYarza, P., Yilmaz, P., Pruesse, E., Glöckner, F.O., Ludwig, W., Schleifer, K.H., Whitman, W.B., Euzéby, J., Amann, R. and Rosselló-Móra, R., 2014. Uniting the classification of cultured and uncultured bacteria and archaea using 16S rRNA gene sequences. Nature Reviews Microbiology, 12(9), p.635.\n\nCutadapt\nMartin M. Cutadapt removes adapter sequences from high-throughput sequencing reads. EMBnet.journal, 17(1):10-12, May 2011.\nQIIME2 (Quantative Insights Into Microbial Ecology)\nBolyen E, Rideout JR, Dillon MR, Bokulich NA, Abnet C, Al-Ghalith GA, Alexander H, Alm EJ, Arumugam M, Asnicar F, Bai Y, Bisanz JE, Bittinger K, Brejnrod A, Brislawn CJ, Titus Brown C, Callahan BJ,Caraballo-Rodríguez AM, Chase J, Cope E, Da Silva R, Dorrestein PC, Douglas GM, Durall DM, Duvallet C, Edwardson CF, Ernst M, Estaki M, Fouquier J, Gauglitz JM, Gibson DL, Gonzalez A, Gorlick K, Guo J, Hillmann B, Holmes S, Holste H, Huttenhower C, Huttley G, Janssen S, Jarmusch AK, Jiang L, Kaehler B, Kang K, Keefe CR, Keim P, Kelley ST, Knights D, Koester I, Kosciolek T, Kreps J, Langille MGI, Lee J, Ley R, Liu Y, Loftfield E, Lozupone C, Maher M, Marotz C, Martin BD, McDonald D, McIver LJ, Melnik AV, Metcalf JL, Morgan SC, Morton J, Naimey AT, Navas-Molina JA, Nothias LF, Orchanian SB, Pearson T, Peoples SL, Petras D, Preuss ML, Pruesse E, Rasmussen LB, Rivers A, Robeson MS, Rosenthal P, Segata N, Shaffer M, Shiffer A, Sinha R, Song SJ, Spear JR, Swafford AD, Thompson LR, Torres PJ, Trinh P, Tripathi A, Turnbaugh PJ, Ul-Hasan S, van der Hooft JJJ, Vargas F, Vázquez-Baeza Y, Vogtmann E, von Hippel M, Walters W, Wan Y, Wang M, Warren J, Weber KC, Williamson CHD, Willis AD, Xu ZZ, Zaneveld JR, Zhang Y, Knight R, Caporaso JG (2018) QIIME 2: Reproducible, interactive, scalable, and extensible microbiome data science. PeerJ pre-prints\nhttps://www.nature.com/articles/s41587-019-0209-9\nBLAST\nAltschul S.F., Gish W., Miller W., Myers E.W. and Lipman D.J. (1990). Basic local alignment search tool. J. Mol. Biol. 215: 403-410.\nhttp://blast.ncbi.nlm.nih.gov/Blast.cgi\nBray-Curtis\nBray, J. R. and J. T. Curtis. (1957). An ordination of upland forest communities of southern Wisconsin. Ecological Monographs 27:325-349\nChao1\nChao, A. 1984. Non-parametric estimation of the number of classes in a population. Scandinavian Journal ofStatistics, 11:265-270. Colwell, R.K. and Coddington, J.A. 1994. Estimating terrestrial biodiversity through extrapolation. Philosophical Transactions of the Royal Society B: Biological Sciences, 345:101-118.\nDADA2\nCallahan BJ, McMurdie PJ, Rosen MJ, Han AW, Johnson AJA. DADA2: High-resolution sample inference from Illumina amplicon data. Nat Methods. 2016. 13, 581-583.\nGNEISS\nMorton JT, Sanders J, Quinn RA, McDonald D, Gonzalez A, Vázquez-Baeza Y, Navas-Molina JA, Song SJ, Metcalf JL, Hyde ER, Lladser M, Dorrestein PC, Knight R. (2017). Balance Trees Reveal Microbial Niche Differentiation mSystem 17;2(1)\nGreengenes\nDeSantis, T. Z., P. Hugenholtz, N. Larsen, M. Rojas, E. L. Brodie, K. Keller, T. Huber, D. Dalevi, P. Hu, and G. L. Andersen. (2006). Greengenes, a Chimera-Checked 16S rRNA Gene Database and Workbench Compatible with ARB. Appl Environ Microbiol 72:5069-72.\nFaith’s Phylogenetic Diversity (PD)\nFaith. 1992. Conservation evaluation and phylogenetic diversity. Biological Conservation 61: 1-10\nFaith DP and Baker AM. Phylogenetic diversity (PD) and biodiversity conservation: some bioinformatics challenges (2006) Evol. Bioinform. 2: 121–128.\nUniFrac\nLozupone, C.; Knight, R. (2005). “UniFrac: A New Phylogenetic Method for Comparing Microbial Communities”. Applied and Environmental Microbiology 71 (12): 8228–8235\nhttps://aem.asm.org/content/71/12/8228.short\nUniFrac\nLozupone, Hamady, Kelley & Knight. (2007). “Quantitative and qualitative (beta) diversity measures lead to different insights into factors that structure microbial communities.” Appl Environ Microbiol 73 (5): 1576-85\nANCOM-BC2\nLin, H., & Peddada, S. D. (2024). Multigroup analysis of compositions of microbiomes with covariate adjustments and repeated measures. Nature Methods, 21(1), 83-91.",
-    "crumbs": [
-      "Appendices",
-      "<span class='chapter-number'>B</span>  <span class='chapter-title'>Resources</span>"
-    ]
-  },
-  {
-    "objectID": "mamba.html",
-    "href": "mamba.html",
-    "title": "Appendix C — Mamba installs",
-    "section": "",
-    "text": "C.1 Mamba installation and environment\nMamba is a reimplementation of conda. It is a great tool for installing bioinformatic packages including R packages.\nMamba github: https://github.com/mamba-org/mamba\nThe best way to use Mamba is to install Miniforge. It has both Conda and Mamba commands.\nMiniforge installation: https://github.com/conda-forge/miniforge\nMamba guide: https://mamba.readthedocs.io/en/latest/user_guide/mamba.html\nTo create the mamba environment qiime2-amplicon-2025.10 run the below commands in your bash. You will need to have installed mamba first.\n#QIIME2\nconda env create \\\n  --name qiime2-amplicon-2025.10 \\\n  --file https://raw.githubusercontent.com/qiime2/distributions/refs/heads/dev/2025.10/amplicon/released/qiime2-amplicon-ubuntu-latest-conda.yml\nNote: You may want to install the most recent version of QIIME2. Please see the following page for installation instructions: https://library.qiime2.org/quickstart/amplicon.",
-    "crumbs": [
-      "Appendices",
-      "<span class='chapter-number'>C</span>  <span class='chapter-title'>Mamba installs</span>"
-    ]
-  },
-  {
-    "objectID": "diversity_values.html",
-    "href": "diversity_values.html",
-    "title": "Appendix D — Diversity metrics",
-    "section": "",
-    "text": "D.1 Alpha diversity metrics\nAlpha diversity measures assess the diversity of each sample separately. Generally a higher value of these indexes/measures indicates higher diversity/evenness.",
-    "crumbs": [
-      "Appendices",
-      "<span class='chapter-number'>D</span>  <span class='chapter-title'>Diversity metrics</span>"
-    ]
-  },
-  {
-    "objectID": "diversity_values.html#alphamet",
-    "href": "diversity_values.html#alphamet",
-    "title": "Appendix D — Diversity metrics",
-    "section": "",
-    "text": "D.1.1 Observed features\nThe observed number of features is defined as the number of distinct features, such as ASVs, within a sample.\nThe number of observed features can also be known as the feature richness of a sample. A sample with more present features than another would be said to be richer.\n\n\nD.1.2 Evenness\nHow evenly spread the abundances are across all present features.\n\nA sample with 4 ASVs, each with 25% relative abundance would be perfectly even.\nA sample with 4 ASVs, where one ASV has 97% abundance and the other 3 have 1%, would be highly uneven.\n\n\n\nD.1.3 Faith’s PD (phylogenetic diversity)\nFaith’s PD represents the minimum total branch length that covers all taxa within the sample on a phylogenetic tree (Faith, 1992). A smaller PD value indicates a reduced expected taxonomic diversity whilst a large PD value indicates a higher expected diversity.\nA sample with 10 ASVs could have a lower Faith’s PD than a sample with only 2 ASVs. This could occur if the 10 ASV sample only has ASVs from one genus whilst the 2 ASV samples consists of ASVs from 2 different Families.\n\n\n\n\n\n\n\nD.1.4 Simpson\nA measure of diversity based on number of features present and the relative abundance of each feature. If richness and evenness increase the diversity score increases.\nEquation: \\[\nD = 1 -\n{(\n\\frac\n{\\sum n{(n-1)}}\n{N{(N-1)}}\n)}\n\\]\n\nD = Simpson diversity index\nn = Abundance of feature\nN = Total feature abundance of sample\n\nThe values range from 0 (no diversity) to 1 (infinite diversity).\n\n\nD.1.5 Simpson evenness measure (simpson_e)\nThis is a measure of evenness based on the Simpson index. It ranges from 0 (lowest eveness) to 1 (complete evenness). It compares the calculated Simpson Index of a sample to its theoretical maximum if the sample was perfectly even but had the same amount of features.\nEquation: \\[\nE_D =\n\\frac{D}\n{D_m}\n\\]\n\nED = Simpson evenness measure\nD = Simpson diversity index\nDm = Max possible Simpson diveristy index given the number of features\n\n\n\nD.1.6 Shannon\nA measure of diversity where a higher number means higher diversity. Shannon’s index accounts for both abundance and evenness of the feaures present.\nEquation:\n\\[\nH =\n-\\sum_{i=1}^{n} p_i lnp_i\n\\]\n\nH = Shannon diversity index\np = n/N\nn = Abundance of feature\nN = Total feature abundance of sample",
-    "crumbs": [
-      "Appendices",
-      "<span class='chapter-number'>D</span>  <span class='chapter-title'>Diversity metrics</span>"
-    ]
-  },
-  {
-    "objectID": "diversity_values.html#betamet",
-    "href": "diversity_values.html#betamet",
-    "title": "Appendix D — Diversity metrics",
-    "section": "D.2 Beta diversity metrics",
-    "text": "D.2 Beta diversity metrics\n\n\n\n\n\nBeta diversity compares 2 samples at a time. This is measured in terms of dissimilarity:\n\nA lower score indicate the 2 samples are more similar.\nA higher score indicates the 2 samples are more dissimilar.\n\n\nD.2.1 Weighted and unweighted UniFrac distances\nThe UniFrac metric is a phylogenetic distance measure between two samples. It is defined as “the sum of the unshared branch lengths between two samples divided by the total branch length (shared + unshared) of two samples” (Lozupone and Knight, 2005). This results in calculating the fraction of the branch lengths unique to each sample (ie. the higher this value is, the more dissimilar two samples are). The entire phylogenetic tree created for all the sequences of all the analysed samples is used for this calculation.\n\nUnweighted UniFrac: Only considers feature presence/absence.\nWeighted UniFrac: Takes into account feature presence/absence & abundance. I.e. the value is weighted by the abundances.\n\n\n\nD.2.2 Bray-Curtis\nThe Bray-Curtis metric is a dissimilarity measure that can quantify the level of difference between two samples. Two identical samples would have a Bray-Curtis measure of 0 (i.e. they have 0 dissimilarity).\nThere are 2 versions but the one used by QIIME2 looks at the number of features shared by the 2 samples.\nEquation:\n\\[\nCBC = 1 –\n(\\frac{2c}\n{a + b})\n\\]\n\nc = # features present in both samples\na = # features present in sample a\nb = # features present in sample b",
-    "crumbs": [
-      "Appendices",
-      "<span class='chapter-number'>D</span>  <span class='chapter-title'>Diversity metrics</span>"
-    ]
-  },
-  {
-    "objectID": "diversity_values.html#diversity-resources",
-    "href": "diversity_values.html#diversity-resources",
-    "title": "Appendix D — Diversity metrics",
-    "section": "D.3 Diversity Resources",
-    "text": "D.3 Diversity Resources\nFor more diversity measure please see: https://forum.qiime2.org/t/alpha-and-beta-diversity-explanations-and-commands/2282",
-    "crumbs": [
-      "Appendices",
-      "<span class='chapter-number'>D</span>  <span class='chapter-title'>Diversity metrics</span>"
-    ]
-  },
-  {
     "objectID": "supp_intro.html",
     "href": "supp_intro.html",
     "title": "18  Supplemental introduction",
     "section": "",
     "text": "Table of contents\nThis is a supplemental part of this course. It contains some workflows and tools that are not part of the core QIIME2 workflow. However, they may prove useful depending on your needs.\nThe sections in this supplement will cover:\nEnsure you have the QIIME2 environment activated for all of these materials. For convenience the command is:",
+    "crumbs": [
+      "Supplemental",
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Supplemental introduction</span>"
+    ]
+  },
+  {
+    "objectID": "supp_intro.html#table-of-contents",
+    "href": "supp_intro.html#table-of-contents",
+    "title": "18  Supplemental introduction",
+    "section": "",
+    "text": "Exporting QIIME2 artifacts\n\n\n\nHandy QIIME2 commands",
     "crumbs": [
       "Supplemental",
       "<span class='chapter-number'>18</span>  <span class='chapter-title'>Supplemental introduction</span>"
@@ -1213,6 +1007,105 @@
     ]
   },
   {
+    "objectID": "neof.html",
+    "href": "neof.html",
+    "title": "Appendix A — NEOF",
+    "section": "",
+    "text": "NEOF is a centre of excellence that allows the UK to maintain and develop its world-leading position in environmental omics.\n\nNEOF website\nSubscribe to the NEOF email newsletter\nRegister for other NEOF workshops\nNEOF Bioinformatics resources",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>NEOF</span>"
+    ]
+  },
+  {
+    "objectID": "resources.html",
+    "href": "resources.html",
+    "title": "Appendix B — Resources",
+    "section": "",
+    "text": "B.1 Suggested readings\nThe QIIME2 tutorials page contains many useful protocols and possible usage for these scripts (https://docs.qiime2.org/2024.10/tutorials/).\nThe QIIME scripts collection (http://qiime.org/scripts/index.html) includes many other useful scripts that we have not described, each script with its own description and tips for using it. We encourage you to explore this resource.\nDiversity of 16S rRNA Genes within Individual Prokaryotic Genomes Anna Y. Pei, William E. Oberdorf, Carlos W. Nossa, Ankush Agarwal, Pooja Chokshi, Erika A. Gerz, Zhida Jin, Peng Lee, Liying Yang, Michael Poles, Stuart M. Brown, Steven Sotero, Todd DeSantis, Eoin Brodie, Karen Nelson, and Zhiheng Pei (2010) APPLIED AND ENVIRONMENTAL MICROBIOLOGY.\nhttp://www.ncbi.nlm.nih.gov/pmc/articles/PMC2893482/\nAnalysis, Optimization and Verification of Illumina- Generated 16S rRNA Gene Amplicon Surveys Michael C. Nelson, Hilary G. Morrison, Jacquelynn Benjamino, Sharon L. Grim, Joerg Graf. (2014) PlosONE\nhttp://journals.plos.org/plosone/article?id=10.1371/journal.pone.0094249\nInterpreting 16S metagenomic data without clustering to achieve sub-OTU resolution Mikhail Tikhonov, Robert W Leach and Ned S Wingreen (2015) ISME\nhttp://www.nature.com/ismej/journal/v9/n1/full/ismej2014117a.html\nDe novo clustering methods outperform reference-based methods for assigning 16S rRNA gene sequences to operational taxonomic units Sarah L. Westcott and Patrick D. Schloss (2015) PeerJ\nhttp://www.ncbi.nlm.nih.gov/pmc/articles/PMC4675110/\nTo rarefy or not to rarefy: robustness and efficiency trade-offs of rarefying microbiome data, Johnny Hong, Ulas Karaoz, Perry de Valpine, William Fithian (2022) Oxford academic Bioinformatics\nhttps://academic.oup.com/bioinformatics/article/38/9/2389/6536959\nWaste Not, Want Not: Why Rarefying Microbiome Data Is Inadmissible. Paul J. McMurdie, Susan Holmes (2014) Plos ONE.\nhttp://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1003531\nNormalization and microbial differential abundance strategies depend upon data characteristics. Sophie Weiss, Zhenjiang Zech Xu, Shyamal Peddada, Amnon Amir, Kyle Bittinger, Antonio Gonzalez, Catherine Lozupone, Jesse R. Zaneveld, Yoshiki Vázquez-Baeza, Amanda Birmingham, Embriette R. Hyde and Rob Knight (2017) Microbiome\nhttps://microbiomejournal.biomedcentral.com/articles/10.1186/s40168-017-0237-y\nApplication of multivariate statiastical techniques in microbial ecology. Paliy O, Shankar V (2016) Molecular Ecology\nhttp://onlinelibrary.wiley.com/doi/10.1111/mec.13536/abstract\nExact sequence variants should replace operational taxonomic units in marker-gene data analysis. Benjamin J Callahan, Paul J McMurdie & Susan P Holmes (2017).\nhttps://www.nature.com/articles/ismej2017119\nOptimizing taxonomic classification of marker gene amplicon sequences Nicholas A Bokulich, Benjamin D Kaehler, Jai Ram Rideout, Matthew Dillon, Evan Bolyen, Rob Knight, Gavin A. Huttley, J. Gregory Caporaso\nhttps://microbiomejournal.biomedcentral.com/articles/10.1186/s40168-018-0470-z\nDenoising the Denoisers: An independent evaluation of microbiome 3 sequence error-correction methods. Nearing Jacob, Douglas Gavin, Comeau Andre, Langille Morngan\nhttps://peerj.com/articles/5364/\nCompositional data analysis of the microbiome: fundamentals, tools, and challenges. Tsilimigras, M.C. and Fodor, A.A.\nhttps://www.sciencedirect.com/science/article/pii/S1047279716300722",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>B</span>  <span class='chapter-title'>Resources</span>"
+    ]
+  },
+  {
+    "objectID": "resources.html#other-useful-resources",
+    "href": "resources.html#other-useful-resources",
+    "title": "Appendix B — Resources",
+    "section": "B.2 Other useful resources",
+    "text": "B.2 Other useful resources\nA list of very useful site to look at for questions, suggestion and protocols\nQIIME2 forum: https://forum.qiime2.org\nSEQanswers: http://seqanswers.com\nResearchGate: https://www.researchgate.net/topics",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>B</span>  <span class='chapter-title'>Resources</span>"
+    ]
+  },
+  {
+    "objectID": "resources.html#references",
+    "href": "resources.html#references",
+    "title": "Appendix B — Resources",
+    "section": "B.3 References",
+    "text": "B.3 References\n\nAitchison J., (1982). The statistical analysis of compositional data. Journal of the Royal Statistical Society. Series B (Methodological), pp.139-177.\nCaporaso, J. G. et al. Global patterns of 16S rRNA diversity at a depth of millions of sequences per sample. Proc Natl Acad Sci USA 108, 4516–4522 (2011)\nGloor GB, Macklaim JM, Pawlowsky-Glahn V, and Egozcue, JJ. (2017). Microbiome datasets are compositional: and this is not optional. Frontiers in microbiology, 8, p.2224.\nHugerth, L.W. and Andersson, A.F., 2017. Analysing microbial community composition through amplicon sequencing: from sampling to hypothesis testing. Frontiers in microbiology, 8, p.1561.\nPollock J, Glendinning L, Wisedchanwet T, and Watson M. The madness of microbiome: Attempting to find consensus “best practice” for 16S microbiome studies. (2018) Appl Env Microbiology\nRivers, A.R., Weber, K.C., Gardner, T.G., Liu, S. and Armstrong, S.D., 2018. ITSxpress: Software to rapidly trim internally transcribed spacer sequences with quality scores for marker gene analysis. F1000Research, 7.\nShannon, C.E., 1948. A mathematical theory of communication. Bell system technical journal, 27(3), pp.379-423.\nWeiss S, Zech Xu ZZ, Peddada S, Amir A, Bittinger K, Gonzalez A, Lozupone C, Zaneveld JR, Vázquez-Baeza Y, Birmingham A, Hydev ER, and Knight R. Normalization and microbial differential abundance strategies depend upon data characteristics. (2017) Microbiome. 3;5(1):27\nWerner JJ, Koren O, Hugenholtz P, DeSantis TZ, Walters WA, Caporaso JG, Angenent LT, Knight R, Ley RE. Impact of training sets on classification of high-throughput bacterial 16s rRNA gene surveys. (2012) ISME J. 6(1):94-103.\nYarza, P., Yilmaz, P., Pruesse, E., Glöckner, F.O., Ludwig, W., Schleifer, K.H., Whitman, W.B., Euzéby, J., Amann, R. and Rosselló-Móra, R., 2014. Uniting the classification of cultured and uncultured bacteria and archaea using 16S rRNA gene sequences. Nature Reviews Microbiology, 12(9), p.635.\n\nCutadapt\nMartin M. Cutadapt removes adapter sequences from high-throughput sequencing reads. EMBnet.journal, 17(1):10-12, May 2011.\nQIIME2 (Quantative Insights Into Microbial Ecology)\nBolyen E, Rideout JR, Dillon MR, Bokulich NA, Abnet C, Al-Ghalith GA, Alexander H, Alm EJ, Arumugam M, Asnicar F, Bai Y, Bisanz JE, Bittinger K, Brejnrod A, Brislawn CJ, Titus Brown C, Callahan BJ,Caraballo-Rodríguez AM, Chase J, Cope E, Da Silva R, Dorrestein PC, Douglas GM, Durall DM, Duvallet C, Edwardson CF, Ernst M, Estaki M, Fouquier J, Gauglitz JM, Gibson DL, Gonzalez A, Gorlick K, Guo J, Hillmann B, Holmes S, Holste H, Huttenhower C, Huttley G, Janssen S, Jarmusch AK, Jiang L, Kaehler B, Kang K, Keefe CR, Keim P, Kelley ST, Knights D, Koester I, Kosciolek T, Kreps J, Langille MGI, Lee J, Ley R, Liu Y, Loftfield E, Lozupone C, Maher M, Marotz C, Martin BD, McDonald D, McIver LJ, Melnik AV, Metcalf JL, Morgan SC, Morton J, Naimey AT, Navas-Molina JA, Nothias LF, Orchanian SB, Pearson T, Peoples SL, Petras D, Preuss ML, Pruesse E, Rasmussen LB, Rivers A, Robeson MS, Rosenthal P, Segata N, Shaffer M, Shiffer A, Sinha R, Song SJ, Spear JR, Swafford AD, Thompson LR, Torres PJ, Trinh P, Tripathi A, Turnbaugh PJ, Ul-Hasan S, van der Hooft JJJ, Vargas F, Vázquez-Baeza Y, Vogtmann E, von Hippel M, Walters W, Wan Y, Wang M, Warren J, Weber KC, Williamson CHD, Willis AD, Xu ZZ, Zaneveld JR, Zhang Y, Knight R, Caporaso JG (2018) QIIME 2: Reproducible, interactive, scalable, and extensible microbiome data science. PeerJ pre-prints\nhttps://www.nature.com/articles/s41587-019-0209-9\nBLAST\nAltschul S.F., Gish W., Miller W., Myers E.W. and Lipman D.J. (1990). Basic local alignment search tool. J. Mol. Biol. 215: 403-410.\nhttp://blast.ncbi.nlm.nih.gov/Blast.cgi\nBray-Curtis\nBray, J. R. and J. T. Curtis. (1957). An ordination of upland forest communities of southern Wisconsin. Ecological Monographs 27:325-349\nChao1\nChao, A. 1984. Non-parametric estimation of the number of classes in a population. Scandinavian Journal ofStatistics, 11:265-270. Colwell, R.K. and Coddington, J.A. 1994. Estimating terrestrial biodiversity through extrapolation. Philosophical Transactions of the Royal Society B: Biological Sciences, 345:101-118.\nDADA2\nCallahan BJ, McMurdie PJ, Rosen MJ, Han AW, Johnson AJA. DADA2: High-resolution sample inference from Illumina amplicon data. Nat Methods. 2016. 13, 581-583.\nGNEISS\nMorton JT, Sanders J, Quinn RA, McDonald D, Gonzalez A, Vázquez-Baeza Y, Navas-Molina JA, Song SJ, Metcalf JL, Hyde ER, Lladser M, Dorrestein PC, Knight R. (2017). Balance Trees Reveal Microbial Niche Differentiation mSystem 17;2(1)\nGreengenes\nDeSantis, T. Z., P. Hugenholtz, N. Larsen, M. Rojas, E. L. Brodie, K. Keller, T. Huber, D. Dalevi, P. Hu, and G. L. Andersen. (2006). Greengenes, a Chimera-Checked 16S rRNA Gene Database and Workbench Compatible with ARB. Appl Environ Microbiol 72:5069-72.\nFaith’s Phylogenetic Diversity (PD)\nFaith. 1992. Conservation evaluation and phylogenetic diversity. Biological Conservation 61: 1-10\nFaith DP and Baker AM. Phylogenetic diversity (PD) and biodiversity conservation: some bioinformatics challenges (2006) Evol. Bioinform. 2: 121–128.\nUniFrac\nLozupone, C.; Knight, R. (2005). “UniFrac: A New Phylogenetic Method for Comparing Microbial Communities”. Applied and Environmental Microbiology 71 (12): 8228–8235\nhttps://aem.asm.org/content/71/12/8228.short\nUniFrac\nLozupone, Hamady, Kelley & Knight. (2007). “Quantitative and qualitative (beta) diversity measures lead to different insights into factors that structure microbial communities.” Appl Environ Microbiol 73 (5): 1576-85\nANCOM-BC2\nLin, H., & Peddada, S. D. (2024). Multigroup analysis of compositions of microbiomes with covariate adjustments and repeated measures. Nature Methods, 21(1), 83-91.",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>B</span>  <span class='chapter-title'>Resources</span>"
+    ]
+  },
+  {
+    "objectID": "mamba.html",
+    "href": "mamba.html",
+    "title": "Appendix C — Mamba installs",
+    "section": "",
+    "text": "C.1 Mamba installation and environment\nMamba is a reimplementation of conda. It is a great tool for installing bioinformatic packages including R packages.\nMamba github: https://github.com/mamba-org/mamba\nThe best way to use Mamba is to install Miniforge. It has both Conda and Mamba commands.\nMiniforge installation: https://github.com/conda-forge/miniforge\nMamba guide: https://mamba.readthedocs.io/en/latest/user_guide/mamba.html\nTo create the mamba environment qiime2-amplicon-2025.10 run the below commands in your bash. You will need to have installed mamba first.\n#QIIME2\nconda env create \\\n  --name qiime2-amplicon-2025.10 \\\n  --file https://raw.githubusercontent.com/qiime2/distributions/refs/heads/dev/2025.10/amplicon/released/qiime2-amplicon-ubuntu-latest-conda.yml\nNote: You may want to install the most recent version of QIIME2. Please see the following page for installation instructions: https://library.qiime2.org/quickstart/amplicon.",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>C</span>  <span class='chapter-title'>Mamba installs</span>"
+    ]
+  },
+  {
+    "objectID": "diversity_values.html",
+    "href": "diversity_values.html",
+    "title": "Appendix D — Diversity metrics",
+    "section": "",
+    "text": "D.1 Alpha diversity metrics\nAlpha diversity measures assess the diversity of each sample separately. Generally a higher value of these indexes/measures indicates higher diversity/evenness.",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>D</span>  <span class='chapter-title'>Diversity metrics</span>"
+    ]
+  },
+  {
+    "objectID": "diversity_values.html#alphamet",
+    "href": "diversity_values.html#alphamet",
+    "title": "Appendix D — Diversity metrics",
+    "section": "",
+    "text": "D.1.1 Observed features\nThe observed number of features is defined as the number of distinct features, such as ASVs, within a sample.\nThe number of observed features can also be known as the feature richness of a sample. A sample with more present features than another would be said to be richer.\n\n\nD.1.2 Evenness\nHow evenly spread the abundances are across all present features.\n\nA sample with 4 ASVs, each with 25% relative abundance would be perfectly even.\nA sample with 4 ASVs, where one ASV has 97% abundance and the other 3 have 1%, would be highly uneven.\n\n\n\nD.1.3 Faith’s PD (phylogenetic diversity)\nFaith’s PD represents the minimum total branch length that covers all taxa within the sample on a phylogenetic tree (Faith, 1992). A smaller PD value indicates a reduced expected taxonomic diversity whilst a large PD value indicates a higher expected diversity.\nA sample with 10 ASVs could have a lower Faith’s PD than a sample with only 2 ASVs. This could occur if the 10 ASV sample only has ASVs from one genus whilst the 2 ASV samples consists of ASVs from 2 different Families.\n\n\n\n\n\n\n\nD.1.4 Simpson\nA measure of diversity based on number of features present and the relative abundance of each feature. If richness and evenness increase the diversity score increases.\nEquation: \\[\nD = 1 -\n{(\n\\frac\n{\\sum n{(n-1)}}\n{N{(N-1)}}\n)}\n\\]\n\nD = Simpson diversity index\nn = Abundance of feature\nN = Total feature abundance of sample\n\nThe values range from 0 (no diversity) to 1 (infinite diversity).\n\n\nD.1.5 Simpson evenness measure (simpson_e)\nThis is a measure of evenness based on the Simpson index. It ranges from 0 (lowest eveness) to 1 (complete evenness). It compares the calculated Simpson Index of a sample to its theoretical maximum if the sample was perfectly even but had the same amount of features.\nEquation: \\[\nE_D =\n\\frac{D}\n{D_m}\n\\]\n\nED = Simpson evenness measure\nD = Simpson diversity index\nDm = Max possible Simpson diveristy index given the number of features\n\n\n\nD.1.6 Shannon\nA measure of diversity where a higher number means higher diversity. Shannon’s index accounts for both abundance and evenness of the feaures present.\nEquation:\n\\[\nH =\n-\\sum_{i=1}^{n} p_i lnp_i\n\\]\n\nH = Shannon diversity index\np = n/N\nn = Abundance of feature\nN = Total feature abundance of sample",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>D</span>  <span class='chapter-title'>Diversity metrics</span>"
+    ]
+  },
+  {
+    "objectID": "diversity_values.html#betamet",
+    "href": "diversity_values.html#betamet",
+    "title": "Appendix D — Diversity metrics",
+    "section": "D.2 Beta diversity metrics",
+    "text": "D.2 Beta diversity metrics\n\n\n\n\n\nBeta diversity compares 2 samples at a time. This is measured in terms of dissimilarity:\n\nA lower score indicate the 2 samples are more similar.\nA higher score indicates the 2 samples are more dissimilar.\n\n\nD.2.1 Weighted and unweighted UniFrac distances\nThe UniFrac metric is a phylogenetic distance measure between two samples. It is defined as “the sum of the unshared branch lengths between two samples divided by the total branch length (shared + unshared) of two samples” (Lozupone and Knight, 2005). This results in calculating the fraction of the branch lengths unique to each sample (ie. the higher this value is, the more dissimilar two samples are). The entire phylogenetic tree created for all the sequences of all the analysed samples is used for this calculation.\n\nUnweighted UniFrac: Only considers feature presence/absence.\nWeighted UniFrac: Takes into account feature presence/absence & abundance. I.e. the value is weighted by the abundances.\n\n\n\nD.2.2 Bray-Curtis\nThe Bray-Curtis metric is a dissimilarity measure that can quantify the level of difference between two samples. Two identical samples would have a Bray-Curtis measure of 0 (i.e. they have 0 dissimilarity).\nThere are 2 versions but the one used by QIIME2 looks at the number of features shared by the 2 samples.\nEquation:\n\\[\nCBC = 1 –\n(\\frac{2c}\n{a + b})\n\\]\n\nc = # features present in both samples\na = # features present in sample a\nb = # features present in sample b",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>D</span>  <span class='chapter-title'>Diversity metrics</span>"
+    ]
+  },
+  {
+    "objectID": "diversity_values.html#diversity-resources",
+    "href": "diversity_values.html#diversity-resources",
+    "title": "Appendix D — Diversity metrics",
+    "section": "D.3 Diversity Resources",
+    "text": "D.3 Diversity Resources\nFor more diversity measure please see: https://forum.qiime2.org/t/alpha-and-beta-diversity-explanations-and-commands/2282",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>D</span>  <span class='chapter-title'>Diversity metrics</span>"
+    ]
+  },
+  {
     "objectID": "qiime2_resources.html",
     "href": "qiime2_resources.html",
     "title": "Appendix E — QIIME2 resources",
@@ -1312,14 +1205,33 @@
     ]
   },
   {
-    "objectID": "supp_intro.html#table-of-contents",
-    "href": "supp_intro.html#table-of-contents",
-    "title": "18  Supplemental introduction",
-    "section": "",
-    "text": "Exporting QIIME2 artifacts\n\n\n\nHandy QIIME2 commands",
+    "objectID": "index.html#learning-outcomes",
+    "href": "index.html#learning-outcomes",
+    "title": "NEOF Bacterial 16S metabarcoding",
+    "section": "Learning outcomes",
+    "text": "Learning outcomes\n\n\n\n\n\nAt the end of the course learners will be able to:\n\nUtilise and understand the use of QIIME2 with 16S rRNA data.\nImport sequencing data and metadata into QIIME2 artifacts.\nCluster and denoise 16S sequences with DADA2.\nAssign taxonomies to ASVs and produce a phylogenetic tree.\nEvaluate and normalise sequencing depth across their samples.\nProduce alpha and beta diversity metrics and statistics.\nCarry out differential abundance analysis.",
     "crumbs": [
-      "Supplemental",
-      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Supplemental introduction</span>"
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Introduction</span>"
+    ]
+  },
+  {
+    "objectID": "background.html#shotgun-metagenomics",
+    "href": "background.html#shotgun-metagenomics",
+    "title": "2  Background",
+    "section": "2.2 Shotgun metagenomics",
+    "text": "2.2 Shotgun metagenomics\nA different approach to metagenetics/amplicons sequencing is shotgun metagenomic sequencing, where the whole genomic content of a sample is sequenced. In this approach, whole genomes, rather than just representative amplicons, are sequenced (shotgun metagenomics). This DNA can be assembled, or the source of the reads can be identified and quantified in a broadly similar way to 16S analysis. This is not covered in the workshop but we (NEOF) do have a Shotgun Metagenomic workshop. Please check our training page to see if registration is open for our next Shotgun metagenomics course.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Background</span>"
+    ]
+  },
+  {
+    "objectID": "background.html#s-rrna",
+    "href": "background.html#s-rrna",
+    "title": "2  Background",
+    "section": "2.3 16S rRNA",
+    "text": "2.3 16S rRNA\n16S ribosomal RNA is a structural RNA which is a component of the prokaryotic ribosome. Ribosomes are the site of protein synthesis, therefore all prokaryotes have at least a 16S rRNA gene that codes for the 16S ribosomal RNA.\nThe 16S rRNA gene is utilised in reconstructing phylogenies due to its slow rate of evolution, its size and its functional constancy. If the function of 16S rRNA changed then the cell could not synthesise proteins correctly and so will not survive.\nThe 16S rRNA gene is ~1,500bp long and consists of 9 variable regions separated by conserved regions. The variable regions evolve at a faster rate allowing differentiation between bacterial taxa. The conserved regions evolve at a slower rate which allows areas to carry out universal amplification on the gene, allowing for amplicon sequencing. The nine variable regions are generally called V1, V2, V3 etc.\n\nSecondary structure of 16S rRNA of Esherichia coli (Yarza et al, 2014)",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Background</span>"
     ]
   }
 ]

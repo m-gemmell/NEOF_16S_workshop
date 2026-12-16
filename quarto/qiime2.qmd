@@ -5,7 +5,7 @@ Since January 2018, the QIIME project released the QIIME2 (qiime2.org, Bolyen et
 In the following practical we will use the QIIME2 version released on October 2025 (given the active development on the tool this may not be the most recent release at the time of this workshop). 
 
 If you want to install QIIME2 on your own machine, please refer to: 
-https://library.qiime2.org/quickstart/amplicon
+<https://library.qiime2.org/quickstart/amplicon>
 
 ## Artifacts
 ![](images/artefact.png){style="width:150px; background:white; border-radius:5px" fig-align="center"}
@@ -15,7 +15,7 @@ These contain data and metadata and may be of two types: result or visualisation
 
 - __Result files (.qza)__: This file type contains the results of a method, which accepts other <u id='artifact_tip'>artifacts</u> and specific settings as input, in order to apply a procedure creating a new <u id='artifact_tip'>artifact</u> (e.g. loading sequences, error correction, <u id='alpha_tip'>alpha-</u> or <u id='beta_tip'>beta</u>-diversity).
 - __Visualisation files (.qzv)__: This file type contains the results of a specific procedure to obtain an object that can only be used to visualize the results. 
-These files can be loaded into the following web-site https://view.qiime2.org, where the interactive visualisations can be viewed. Please note that only chrome and Firefox are supported by this QIIME2 view website.
+These files can be loaded into the following web-site <https://view.qiime2.org>, where the interactive visualisations can be viewed. Please note that only chrome and Firefox are supported by this QIIME2 view website.
 
 ## Workflow
 ![](images/workflow.png){style="width:150px; background: white; border-radius:5px" fig-align="center"}
@@ -49,12 +49,12 @@ You will be using a raw dataset as the tutorial data. It still includes low qual
 
 The PCR primers used for the amplification may have degenerate positions (required for annealing to the large variety of species in the samples). This adds 'random' variability outside the target region. These unknown sequences may affect the subsequent taxonomy identification as well as the error-correction step. We will use Cutadapt to remove the PCR primers before any other step. 
 
-If the analysis is based on a marker gene different than <u id='s_tip'>16S</u>, other quality trimming may be required. In the case of the ITS marker gene, the common practice is to trim off the conserved regions (SSU, 5.8S or LSU) that may be contained in the final amplicon. The ‘ITSxpress’ software (Rivers _et al_., 2018) is designed for this specific task and it is available as a QIIME2 plug-in,  though it requires specific installation steps because it is not installed with the basic (core) installation process. Plugins page for `ITSxpress`: (https://old-library.qiime2.org/plugins/q2-itsxpress/8/)
+If the analysis is based on a marker gene different than <u id='s_tip'>16S</u>, other quality trimming may be required. In the case of the ITS marker gene, the common practice is to trim off the conserved regions (SSU, 5.8S or LSU) that may be contained in the final amplicon. The ‘ITSxpress’ software (Rivers _et al_., 2018) is designed for this specific task and it is available as a QIIME2 plug-in, though it requires specific installation steps because it is not installed with the basic (core) installation process. Github page for `ITSxpress`: (<https://github.com/USDA-ARS-GBRU/itsxpress>)
 
 For all plugins see the following 2 pages:
 
-- Plugins webpage of new QIIME2 site (not all plugins transferred to new site): https://library.qiime2.org/plugins.
-- Plugins webpage of old QIIME2 site (These should still work for newer version of QIIME2): https://old-library.qiime2.org/plugins/.
+- Plugins webpage of new QIIME2 site (not all plugins transferred to new site): <https://library.rachis.org/plugins>.
+- Plugins webpage of old QIIME2 site (These should still work for newer version of QIIME2): <https://old-library.qiime2.org/plugins/>.
 
 ## Amplicon Sequence Variants identification
 
@@ -137,7 +137,7 @@ Consequently, it is not possible to use any diversity metrics that requires the 
 
 Any further analyses to compare the identified <u id='asv_tip'>ASVs</u> among sample groups (either <u id='alpha_tip'>alpha-</u> or <u id='beta_tip'>beta-</u>diversity or differential abundance) should account for the features of the abundance table that can cause erroneous results (Weiss et al., 2017). These features are:
 
-1. The microbial community in each sample may be represented by different numbers of sequences (i.e. sequencing depth for each sample).
+1. The microbial community in each sample may be represented by different numbers of sequences (i.e. sequencing depth) for each sample.
 2. The abundance table is usually sparse. That is, most of the <u id='asv_tip'>ASVs</u> are present only in a few samples and therefore the abundance table contains many ‘0’ values (it is also possible that a particular species is present in a sample but below the detection limit of the methods).
 3. The total number of sequences obtained reflect the relative abundance of species sequenced rather that the absolute abundance of the species present in the sample (this is commonly referred as ‘compositional nature’ of the data). The relative abundances for the taxa are therefore not independent as in the underlying assumption of many frequently used statistical methods (Gloor _et al_., 2017).
 

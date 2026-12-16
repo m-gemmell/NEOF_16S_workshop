@@ -50,8 +50,8 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-47f2ae2e54c5c894989cc55337f9f4eb.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-498660b020f918e65f148618037890e5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-d73109aa54e095d9ce165cc964a0dbea.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-f29c363af733271790f9735a4e1c27e0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-9af86a17188af01ceb686c1d560e3cc7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -80,21 +80,13 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 <link href="site_libs/htmltools-fill-0.5.9/fill.css" rel="stylesheet">
-
 <script src="site_libs/htmlwidgets-1.6.4/htmlwidgets.js"></script>
-
 <link href="site_libs/tippyjs-3.2.0/themes/google.css" rel="stylesheet">
-
 <link href="site_libs/tippyjs-3.2.0/themes/light-border.css" rel="stylesheet">
-
 <link href="site_libs/tippyjs-3.2.0/themes/light.css" rel="stylesheet">
-
 <link href="site_libs/tippyjs-3.2.0/themes/translucent.css" rel="stylesheet">
-
 <script src="site_libs/tippyjs-3.2.0/tippy.all.min.js"></script>
-
 <script src="site_libs/tippy-binding-0.1.0/tippy.js"></script>
-
 
 
 <link rel="stylesheet" href="include/webex.css">
@@ -525,9 +517,11 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#s-rrna" id="toc-s-rrna" class="nav-link active" data-scroll-target="#s-rrna"><span class="header-section-number">2.1</span> 16S rRNA</a></li>
-  <li><a href="#its-and-other-possible-marker-genes" id="toc-its-and-other-possible-marker-genes" class="nav-link" data-scroll-target="#its-and-other-possible-marker-genes"><span class="header-section-number">2.2</span> ITS and other possible marker genes</a></li>
-  <li><a href="#amplicon-sequencing" id="toc-amplicon-sequencing" class="nav-link" data-scroll-target="#amplicon-sequencing"><span class="header-section-number">2.3</span> Amplicon sequencing</a></li>
+  <li><a href="#amplicons" id="toc-amplicons" class="nav-link active" data-scroll-target="#amplicons"><span class="header-section-number">2.1</span> Amplicons</a></li>
+  <li><a href="#shotgun-metagenomics" id="toc-shotgun-metagenomics" class="nav-link" data-scroll-target="#shotgun-metagenomics"><span class="header-section-number">2.2</span> Shotgun metagenomics</a></li>
+  <li><a href="#s-rrna" id="toc-s-rrna" class="nav-link" data-scroll-target="#s-rrna"><span class="header-section-number">2.3</span> 16S rRNA</a></li>
+  <li><a href="#its-and-other-possible-marker-genes" id="toc-its-and-other-possible-marker-genes" class="nav-link" data-scroll-target="#its-and-other-possible-marker-genes"><span class="header-section-number">2.4</span> ITS and other possible marker genes</a></li>
+  <li><a href="#amplicon-sequencing" id="toc-amplicon-sequencing" class="nav-link" data-scroll-target="#amplicon-sequencing"><span class="header-section-number">2.5</span> Amplicon sequencing</a></li>
   </ul>
 </nav>
     </div>
@@ -560,19 +554,25 @@ ul.task-list li input[type="checkbox"] {
 </figure>
 </div>
 <p>One of the most common aims of metagenomic analyses is to quantify the composition and diversity of a community (usually a community of prokaryotes). This can be done in several ways. A common approach is high-throughput <u id="amplicon_tip">amplicon</u> sequencing, usually of a region of the bacterial <u id="s_tip">16S SSU rRNA</u> gene.</p>
+<section id="amplicons" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="amplicons"><span class="header-section-number">2.1</span> Amplicons</h2>
 <p>In the <u id="amplicon_tip">amplicon</u> sequencing approach, <u id="amplicon_tip">amplicons</u> act as ‘tags’ identifying the different bacterial species present in the sample. These can be both identified and quantified to describe the composition of the bacterial community (also called <em>metagenetics</em> or <em>metaprofiling</em>).</p>
 <p>In this workshop, we will analyse <u id="amplicon_tip">amplicon</u> sequencing data, obtained by amplification of the variable region 4 of the <u id="s_tip">16S gene</u>, using primer 515FB-806RB (Caporaso <em>et al</em>, 2011). The sequences were obtained from the Illumina MiSeq platform, 2x250bp reads, and the analysis process will be based on the software package QIIME2 (“Quantitative Insights Into Microbial Ecology”, https://qiime2.org). We will explore the bacterial populations sampled at various locations in the University of Liverpool’s Bioscience building: toilets and corridors from different floors.</p>
+</section>
+<section id="shotgun-metagenomics" class="level2" data-number="2.2">
+<h2 data-number="2.2" class="anchored" data-anchor-id="shotgun-metagenomics"><span class="header-section-number">2.2</span> Shotgun metagenomics</h2>
 <p>A different approach to metagenetics/<u id="amplicon_tip">amplicons</u> sequencing is shotgun metagenomic sequencing, where the whole genomic content of a sample is sequenced. In this approach, whole genomes, rather than just representative amplicons, are sequenced (<em>shotgun metagenomics</em>). This DNA can be assembled, or the source of the reads can be identified and quantified in a broadly similar way to <u id="s_tip">16S</u> analysis. This is not covered in the workshop but we (NEOF) do have a Shotgun Metagenomic workshop. Please check our <a href="https://neof.org.uk/training/">training page</a> to see if registration is open for our next Shotgun metagenomics course.</p>
-<section id="s-rrna" class="level2" data-number="2.1">
-<h2 data-number="2.1" class="anchored" data-anchor-id="s-rrna"><span class="header-section-number">2.1</span> 16S rRNA</h2>
+</section>
+<section id="s-rrna" class="level2" data-number="2.3">
+<h2 data-number="2.3" class="anchored" data-anchor-id="s-rrna"><span class="header-section-number">2.3</span> 16S rRNA</h2>
 <p>16S ribosomal RNA is a structural RNA which is a component of the prokaryotic ribosome. Ribosomes are the site of protein synthesis, therefore all prokaryotes have at least a <u id="s_tip">16S rRNA</u> gene that codes for the <u id="s_tip">16S ribosomal RNA</u>.</p>
 <p>The <u id="s_tip">16S rRNA</u> gene is utilised in reconstructing phylogenies due to its slow rate of evolution, its size and its functional constancy. If the function of <u id="s_tip">16S rRNA</u> changed then the cell could not synthesise proteins correctly and so will not survive.</p>
 <p>The <u id="s_tip">16S rRNA</u> gene is ~1,500bp long and consists of 9 variable regions separated by conserved regions. The variable regions evolve at a faster rate allowing differentiation between bacterial taxa. The conserved regions evolve at a slower rate which allows areas to carry out universal amplification on the gene, allowing for <u id="amplicon_tip">amplicon</u> sequencing. The nine variable regions are generally called V1, V2, V3 etc.</p>
 <p><img src="images/16srna.png" class="img-fluid" style="width: 600px; border-radius:5px" data-fig.align="center"></p>
 <p>Secondary structure of <u id="s_tip">16S rRNA</u> of Esherichia coli (Yarza <em>et al</em>, 2014)</p>
 </section>
-<section id="its-and-other-possible-marker-genes" class="level2" data-number="2.2">
-<h2 data-number="2.2" class="anchored" data-anchor-id="its-and-other-possible-marker-genes"><span class="header-section-number">2.2</span> ITS and other possible marker genes</h2>
+<section id="its-and-other-possible-marker-genes" class="level2" data-number="2.4">
+<h2 data-number="2.4" class="anchored" data-anchor-id="its-and-other-possible-marker-genes"><span class="header-section-number">2.4</span> ITS and other possible marker genes</h2>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="images/ITS.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width: 200px; border-radius:15px; background:white; border: white solid 5px"></p>
@@ -581,8 +581,8 @@ ul.task-list li input[type="checkbox"] {
 <p>It is very common to perform analysis with marker genes other than <u id="s_tip">16S</u>, e.g.&nbsp;to study communities of fungi, insects or other eukaryote species. From the perspective of the bioinformatics analysis, the same overall pipeline can be used for most of the marker genes.</p>
 <p>ITS (Internal Transcribed Spacer) is a commonly used marker alternative to <u id="s_tip">16S</u>. QIIME2 can be used to analyse ITS with a few steps and commands required which are unnecessary for <u id="s_tip">16S rRNA</u> data. In this tutorial, locations will be highlighted where you should consider a pipeline variation if you are using ITS. In general, we recommend searching the literature so you can be aware of the state-of-the-art methods for the analysis of your marker of interest.</p>
 </section>
-<section id="amplicon-sequencing" class="level2" data-number="2.3">
-<h2 data-number="2.3" class="anchored" data-anchor-id="amplicon-sequencing"><span class="header-section-number">2.3</span> Amplicon sequencing</h2>
+<section id="amplicon-sequencing" class="level2" data-number="2.5">
+<h2 data-number="2.5" class="anchored" data-anchor-id="amplicon-sequencing"><span class="header-section-number">2.5</span> Amplicon sequencing</h2>
 <p>The use of high-throughput <u id="amplicon_tip">amplicon</u>-sequencing has proven to be powerful and accurate for microbial community analysis. It is currently the preferred choice used to investigate biological communities (bacterial or eukaryotic) in many samples and conditions.</p>
 <p>Some of the reasons for this method’s popularity are:</p>
 <ul>
@@ -618,32 +618,32 @@ ul.task-list li input[type="checkbox"] {
 </ol>
 <div class="cell">
 <div class="cell-output-display">
-<span class="tippy html-widget html-fill-item" height="464px" id="htmlwidget-59060860879c01828c22" width="100%"></span>
-<script type="application/json" data-for="htmlwidget-59060860879c01828c22">{"x":{"element":"s_tip","opts":{"content":"16S ribosomal RNA","arrow":true,"placement":"bottom"}},"evals":[],"jsHooks":[]}</script>
+<span class="tippy html-widget html-fill-item" height="464px" id="htmlwidget-c17f4b933cbda25f55f1" width="100%"></span>
+<script type="application/json" data-for="htmlwidget-c17f4b933cbda25f55f1">{"x":{"element":"s_tip","opts":{"content":"16S ribosomal RNA","arrow":true,"placement":"bottom"}},"evals":[],"jsHooks":[]}</script>
 </div>
 <div class="cell-output-display">
-<span class="tippy html-widget html-fill-item" height="464px" id="htmlwidget-b51b2cf928997e4d6017" width="100%"></span>
-<script type="application/json" data-for="htmlwidget-b51b2cf928997e4d6017">{"x":{"element":"otu_tip","opts":{"content":"Operational Taxonomy Unit","arrow":true,"placement":"bottom"}},"evals":[],"jsHooks":[]}</script>
+<span class="tippy html-widget html-fill-item" height="464px" id="htmlwidget-ff4dc324b716fd61bc13" width="100%"></span>
+<script type="application/json" data-for="htmlwidget-ff4dc324b716fd61bc13">{"x":{"element":"otu_tip","opts":{"content":"Operational Taxonomy Unit","arrow":true,"placement":"bottom"}},"evals":[],"jsHooks":[]}</script>
 </div>
 <div class="cell-output-display">
-<span class="tippy html-widget html-fill-item" height="464px" id="htmlwidget-b4f5b5f67748177e58fe" width="100%"></span>
-<script type="application/json" data-for="htmlwidget-b4f5b5f67748177e58fe">{"x":{"element":"asv_tip","opts":{"content":"Amplicon Sequence Variant","arrow":true,"placement":"bottom"}},"evals":[],"jsHooks":[]}</script>
+<span class="tippy html-widget html-fill-item" height="464px" id="htmlwidget-23000d018ebe6d807c52" width="100%"></span>
+<script type="application/json" data-for="htmlwidget-23000d018ebe6d807c52">{"x":{"element":"asv_tip","opts":{"content":"Amplicon Sequence Variant","arrow":true,"placement":"bottom"}},"evals":[],"jsHooks":[]}</script>
 </div>
 <div class="cell-output-display">
-<span class="tippy html-widget html-fill-item" height="464px" id="htmlwidget-c592f6d691882edd56cd" width="100%"></span>
-<script type="application/json" data-for="htmlwidget-c592f6d691882edd56cd">{"x":{"element":"alpha_tip","opts":{"content":"Alpha diversity values are based on single samples","arrow":true,"placement":"bottom"}},"evals":[],"jsHooks":[]}</script>
+<span class="tippy html-widget html-fill-item" height="464px" id="htmlwidget-a1dd190d02a468664fda" width="100%"></span>
+<script type="application/json" data-for="htmlwidget-a1dd190d02a468664fda">{"x":{"element":"alpha_tip","opts":{"content":"Alpha diversity values are based on single samples","arrow":true,"placement":"bottom"}},"evals":[],"jsHooks":[]}</script>
 </div>
 <div class="cell-output-display">
-<span class="tippy html-widget html-fill-item" height="464px" id="htmlwidget-18b55e97593b08e00a49" width="100%"></span>
-<script type="application/json" data-for="htmlwidget-18b55e97593b08e00a49">{"x":{"element":"beta_tip","opts":{"content":"Beta diversity values based on pairwise comparisons","arrow":true,"placement":"bottom"}},"evals":[],"jsHooks":[]}</script>
+<span class="tippy html-widget html-fill-item" height="464px" id="htmlwidget-4dc39cead4b1b4625f01" width="100%"></span>
+<script type="application/json" data-for="htmlwidget-4dc39cead4b1b4625f01">{"x":{"element":"beta_tip","opts":{"content":"Beta diversity values based on pairwise comparisons","arrow":true,"placement":"bottom"}},"evals":[],"jsHooks":[]}</script>
 </div>
 <div class="cell-output-display">
-<span class="tippy html-widget html-fill-item" height="464px" id="htmlwidget-61bd32d1c7517b310e46" width="100%"></span>
-<script type="application/json" data-for="htmlwidget-61bd32d1c7517b310e46">{"x":{"element":"artifact_tip","opts":{"content":"Artifact files are specific to QIIME2 and can contain data (.qza) or visualisations (.qzv)","arrow":true,"placement":"bottom"}},"evals":[],"jsHooks":[]}</script>
+<span class="tippy html-widget html-fill-item" height="464px" id="htmlwidget-05fde4b695371ebf0516" width="100%"></span>
+<script type="application/json" data-for="htmlwidget-05fde4b695371ebf0516">{"x":{"element":"artifact_tip","opts":{"content":"Artifact files are specific to QIIME2 and can contain data (.qza) or visualisations (.qzv)","arrow":true,"placement":"bottom"}},"evals":[],"jsHooks":[]}</script>
 </div>
 <div class="cell-output-display">
-<span class="tippy html-widget html-fill-item" height="464px" id="htmlwidget-ffeda2dbb2b6afeeeb5e" width="100%"></span>
-<script type="application/json" data-for="htmlwidget-ffeda2dbb2b6afeeeb5e">{"x":{"element":"amplicon_tip","opts":{"content":"Sequences created by amplifying (e.g. PCR) and sequencing (e.g. Illumina) a targeted region of DNA (e.g. 16S rRNA region)","arrow":true,"placement":"bottom"}},"evals":[],"jsHooks":[]}</script>
+<span class="tippy html-widget html-fill-item" height="464px" id="htmlwidget-1a29d5c8ab34eb123b6e" width="100%"></span>
+<script type="application/json" data-for="htmlwidget-1a29d5c8ab34eb123b6e">{"x":{"element":"amplicon_tip","opts":{"content":"Sequences created by amplifying (e.g. PCR) and sequencing (e.g. Illumina) a targeted region of DNA (e.g. 16S rRNA region)","arrow":true,"placement":"bottom"}},"evals":[],"jsHooks":[]}</script>
 </div>
 </div>
 
@@ -653,416 +653,210 @@ ul.task-list li input[type="checkbox"] {
 </main> <!-- /main -->
 <script>
 
-
-
 /* update total correct if #webex-total_correct exists */
-
 update_total_correct = function() {
-
   console.log("webex: update total_correct");
 
-
-
   var t = document.getElementsByClassName("webex-total_correct");
-
   for (var i = 0; i < t.length; i++) {
-
     p = t[i].parentElement;
-
     var correct = p.getElementsByClassName("webex-correct").length;
-
     var solvemes = p.getElementsByClassName("webex-solveme").length;
-
     var radiogroups = p.getElementsByClassName("webex-radiogroup").length;
-
     var selects = p.getElementsByClassName("webex-select").length;
 
-
-
     t[i].innerHTML = correct + " of " + (solvemes + radiogroups + selects) + " correct";
-
   }
-
 }
-
-
 
 /* webex-solution button toggling function */
-
 b_func = function() {
-
   console.log("webex: toggle hide");
 
-
-
   var cl = this.parentElement.classList;
-
   if (cl.contains('open')) {
-
     cl.remove("open");
-
   } else {
-
     cl.add("open");
-
   }
-
 }
-
-
 
 /* check answers */
-
 check_func = function() {
-
   console.log("webex: check answers");
 
-
-
   var cl = this.parentElement.classList;
-
   if (cl.contains('unchecked')) {
-
     cl.remove("unchecked");
-
     this.innerHTML = "Hide Answers";
-
   } else {
-
     cl.add("unchecked");
-
     this.innerHTML = "Show Answers";
-
   }
-
 }
-
-
 
 /* function for checking solveme answers */
-
 solveme_func = function(e) {
-
   console.log("webex: check solveme");
 
-
-
   var real_answers = JSON.parse(this.dataset.answer);
-
   var my_answer = this.value;
-
   var cl = this.classList;
-
   if (cl.contains("ignorecase")) {
-
     my_answer = my_answer.toLowerCase();
-
   }
-
   if (cl.contains("nospaces")) {
-
     my_answer = my_answer.replace(/ /g, "")
-
   }
-
-
 
   if (my_answer == "") {
-
     cl.remove("webex-correct");
-
     cl.remove("webex-incorrect");
-
   } else if (real_answers.includes(my_answer)) {
-
     cl.add("webex-correct");
-
     cl.remove("webex-incorrect");
-
   } else {
-
     cl.add("webex-incorrect");
-
     cl.remove("webex-correct");
-
   }
-
-
 
   // match numeric answers within a specified tolerance
-
   if(this.dataset.tol > 0){
-
     var tol = JSON.parse(this.dataset.tol);
-
     var matches = real_answers.map(x => Math.abs(x - my_answer) < tol)
-
     if (matches.reduce((a, b) => a + b, 0) > 0) {
-
       cl.add("webex-correct");
-
     } else {
-
       cl.remove("webex-correct");
-
     }
-
   }
-
-
 
   // added regex bit
-
   if (cl.contains("regex")){
-
     answer_regex = RegExp(real_answers.join("|"))
-
     if (answer_regex.test(my_answer)) {
-
       cl.add("webex-correct");
-
     }
-
   }
 
-
-
   update_total_correct();
-
 }
 
-
-
 /* function for checking select answers */
-
 select_func = function(e) {
-
   console.log("webex: check select");
-
-
 
   var cl = this.classList
 
-
-
   /* add style */
-
   cl.remove("webex-incorrect");
-
   cl.remove("webex-correct");
-
   if (this.value == "answer") {
-
     cl.add("webex-correct");
-
   } else if (this.value != "blank") {
-
     cl.add("webex-incorrect");
-
   }
 
-
-
   update_total_correct();
-
 }
-
-
 
 /* function for checking radiogroups answers */
-
 radiogroups_func = function(e) {
-
   console.log("webex: check radiogroups");
 
-
-
   var checked_button = document.querySelector('input[name=' + this.id + ']:checked');
-
   var cl = checked_button.parentElement.classList;
-
   var labels = checked_button.parentElement.parentElement.children;
 
-
-
   /* get rid of styles */
-
   for (i = 0; i < labels.length; i++) {
-
     labels[i].classList.remove("webex-incorrect");
-
     labels[i].classList.remove("webex-correct");
-
   }
-
-
 
   /* add style */
-
   if (checked_button.value == "answer") {
-
     cl.add("webex-correct");
-
   } else {
-
     cl.add("webex-incorrect");
-
   }
 
-
-
   update_total_correct();
-
 }
-
-
 
 window.onload = function() {
-
   console.log("webex onload");
-
   /* set up solution buttons */
-
   var buttons = document.getElementsByTagName("button");
 
-
-
   for (var i = 0; i < buttons.length; i++) {
-
     if (buttons[i].parentElement.classList.contains('webex-solution')) {
-
       buttons[i].onclick = b_func;
-
     }
-
   }
-
-
 
   var check_sections = document.getElementsByClassName("webex-check");
-
   console.log("check:", check_sections.length);
-
   for (var i = 0; i < check_sections.length; i++) {
-
     check_sections[i].classList.add("unchecked");
 
-
-
     let btn = document.createElement("button");
-
     btn.innerHTML = "Show Answers";
-
     btn.classList.add("webex-check-button");
-
     btn.onclick = check_func;
-
     check_sections[i].appendChild(btn);
 
-
-
     let spn = document.createElement("span");
-
     spn.classList.add("webex-total_correct");
-
     check_sections[i].appendChild(spn);
-
   }
-
-
 
   /* set up webex-solveme inputs */
-
   var solveme = document.getElementsByClassName("webex-solveme");
 
-
-
   for (var i = 0; i < solveme.length; i++) {
-
     /* make sure input boxes don't auto-anything */
-
     solveme[i].setAttribute("autocomplete","off");
-
     solveme[i].setAttribute("autocorrect", "off");
-
     solveme[i].setAttribute("autocapitalize", "off");
-
     solveme[i].setAttribute("spellcheck", "false");
-
     solveme[i].value = "";
 
-
-
     /* adjust answer for ignorecase or nospaces */
-
     var cl = solveme[i].classList;
-
     var real_answer = solveme[i].dataset.answer;
-
     if (cl.contains("ignorecase")) {
-
       real_answer = real_answer.toLowerCase();
-
     }
-
     if (cl.contains("nospaces")) {
-
       real_answer = real_answer.replace(/ /g, "");
-
     }
-
     solveme[i].dataset.answer = real_answer;
 
-
-
     /* attach checking function */
-
     solveme[i].onkeyup = solveme_func;
-
     solveme[i].onchange = solveme_func;
 
-
-
     solveme[i].insertAdjacentHTML("afterend", " <span class='webex-icon'></span>")
-
   }
-
-
 
   /* set up radiogroups */
-
   var radiogroups = document.getElementsByClassName("webex-radiogroup");
-
   for (var i = 0; i < radiogroups.length; i++) {
-
     radiogroups[i].onchange = radiogroups_func;
-
   }
-
-
 
   /* set up selects */
-
   var selects = document.getElementsByClassName("webex-select");
-
   for (var i = 0; i < selects.length; i++) {
-
     selects[i].onchange = select_func;
-
     selects[i].insertAdjacentHTML("afterend", " <span class='webex-icon'></span>")
-
   }
 
-
-
   update_total_correct();
-
 }
 
-
-
 </script>
-
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right

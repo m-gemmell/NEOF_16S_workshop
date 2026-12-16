@@ -16,6 +16,10 @@ This course will give you the ability to describe the advantages and disadvantag
 Sessions will start with a brief presentation followed by self-paced computer practicals guided by this online interactive book. 
 This book will contain theory and practice code. Multiple choice questions will guide the interpretation of results.
 
+## Learning outcomes{-}
+
+![](images/chalkboard.png){style="width:200px; background: white; border-radius: 5px" fig-align="center"}
+
 At the end of the course learners will be able to:
 
 - Utilise and understand the use of QIIME2 with <u id='s_tip'>16S rRNA</u> data.
@@ -25,8 +29,6 @@ At the end of the course learners will be able to:
 - Evaluate and normalise sequencing depth across their samples.
 - Produce <u id='alpha_tip'>alpha</u> and <u id='beta_tip'>beta</u> diversity metrics and statistics.
 - Carry out differential abundance analysis.
-
-There are [supplementary materials](https://neof-workshops.github.io/16S_yg84o9/Supplemental/01-16S_supplemental.html) including exporting of QIIME2 <u id='artifact_tip'>artifacts</u>, various handy QIIME2 commands, and introduction to some useful R packages. These can be run through after the course.
 
 ## Table of contents {-}
 

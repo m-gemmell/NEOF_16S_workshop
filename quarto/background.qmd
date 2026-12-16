@@ -3,12 +3,16 @@
 
 One of the most common aims of metagenomic analyses is to quantify the composition and diversity of a community (usually a community of prokaryotes). This can be done in several ways. A common approach is high-throughput <u id='amplicon_tip'>amplicon</u> sequencing, usually of a region of the bacterial <u id='s_tip'>16S SSU rRNA</u> gene. 
 
+## Amplicons
+
 In the <u id='amplicon_tip'>amplicon</u> sequencing approach, <u id='amplicon_tip'>amplicons</u> act as ‘tags’ identifying the different bacterial species present in the sample.
 These can be both identified and quantified to describe the composition of the bacterial community (also called _metagenetics_ or _metaprofiling_). 
 
 In this workshop, we will analyse <u id='amplicon_tip'>amplicon</u> sequencing data, obtained by amplification of the variable region 4 of the <u id='s_tip'>16S gene</u>, using primer 515FB-806RB (Caporaso _et al_, 2011). 
 The sequences were obtained from the Illumina MiSeq platform, 2x250bp reads, and the analysis process will be based on the software package QIIME2 ("Quantitative Insights Into Microbial Ecology", https://qiime2.org). 
 We will explore the bacterial populations sampled at various locations in the University of Liverpool's Bioscience building: toilets and corridors from different floors.
+
+## Shotgun metagenomics
 
 A different approach to metagenetics/<u id='amplicon_tip'>amplicons</u> sequencing is shotgun metagenomic sequencing, where the whole genomic content of a sample is sequenced.
 In this approach, whole genomes, rather than just representative amplicons, are sequenced (_shotgun metagenomics_). This DNA can be assembled, or the source of the reads can be identified and quantified in a broadly similar way to <u id='s_tip'>16S</u> analysis.
